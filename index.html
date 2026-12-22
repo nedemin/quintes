@@ -1,0 +1,562 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quintes · Visita 3D V62 · GLB/PBR</title><style>body{margin:0;background:#b9c9d1;font:14px system-ui;color:#fff;overflow:hidden}canvas{display:block}#ui{position:absolute;top:15px;left:15px;background:#202927e8;padding:15px;border-radius:12px;max-width:330px}button{background:#fff;color:#26332e;border:0;border-radius:6px;padding:10px;margin:4px;cursor:pointer}#hint{position:absolute;bottom:15px;left:15px;background:#202927dd;padding:10px;border-radius:8px}#touch{position:absolute;bottom:65px;right:15px;display:grid;grid-template-columns:repeat(3,48px)}#touch button{touch-action:none}#cross{position:absolute;left:50%;top:50%;pointer-events:none;color:white}small{color:#cbd7d1}#lighting{margin-top:12px;border-top:1px solid #ffffff30;padding-top:10px}#lighting input{width:100%;accent-color:#e8bc78}#timeRow{display:flex;justify-content:space-between;align-items:center}#timeMarks{display:flex;justify-content:space-between;font-size:11px;color:#cbd7d1}#lighting button{padding:5px 8px;font-size:11px}#ui{z-index:2}#hint{pointer-events:none}@media(max-width:600px){#ui{max-width:260px;padding:10px;top:8px;left:8px}#hint{font-size:11px;max-width:65%}}#tourLabel{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);width:min(440px,78vw);background:#17221eea;padding:16px 20px;border-radius:12px;pointer-events:none;opacity:0;transition:opacity .45s}#tourLabel.show{opacity:1}#tourLabel h2{margin:4px 0;font-size:23px}#tourLabel p{margin:5px 0;color:#e5e9e3}#tourProgress{height:3px;background:#ffffff30;margin-top:12px}#tourBar{height:100%;background:#e8bc78;width:0}#tourStart{background:#e8bc78;font-weight:bold}body.touring #touch,body.touring #hint,body.touring #cross{display:none!important}canvas{touch-action:none}#welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(120deg,#172b25f5,#30463cdb);padding:24px;box-sizing:border-box;overflow:auto}#welcome[hidden],#contactPanel[hidden]{display:none}#welcome article{width:min(490px,100%);box-sizing:border-box;padding:32px;border:1px solid #ffffff35;border-radius:20px;background:#17241f;color:#fff;box-shadow:0 20px 70px #0005}#welcome h1{font-size:clamp(28px,6vw,48px);line-height:1.05;margin:18px 0}#welcome p{line-height:1.5;color:#d4ded7}#welcome .primary{background:#e8bc78;width:100%;margin:12px 0;font-weight:700;font-size:17px}#contactPanel{position:fixed;inset:0;z-index:21;background:#0009;display:grid;place-items:center;padding:20px}#contactPanel article{background:#20302a;padding:24px;border-radius:16px;width:min(340px,85vw)}#levelSelect{padding:9px;border-radius:7px;max-width:100%}#touch{z-index:4}#touch button{min-height:44px;user-select:none}#ui{max-height:65dvh;overflow:auto}#ui.collapsed #tools{display:none}#toggleTools{float:right;padding:5px 9px}#hint{max-width:55vw}@media(pointer:coarse){#cross{display:none!important}#touch{bottom:18px;right:12px}#hint{bottom:12px;max-width:42vw}#ui{max-width:calc(100vw - 32px);max-height:48dvh}#tourLabel{bottom:12px;width:75vw}button,select{min-height:40px}}@media(pointer:fine){#touch{display:none}} #vrButton{position:absolute!important;right:16px!important;bottom:16px!important;left:auto!important;top:auto!important;background:#e8bc78!important;color:#26332e!important;border:0!important;border-radius:999px!important;padding:12px 18px!important;font:700 14px system-ui!important;opacity:.96!important;z-index:25!important}body.xr #welcome,body.xr #contactPanel{display:none!important}</style></head><body><section id="welcome"><article><small>VISITA PRIVADA · QUINTES</small><h1>Quintes<br>Vivienda contemporánea</h1><p id="projectAddress">Quintes, Villaviciosa · Asturias</p><p><strong>319,09 m²</strong> útiles · 3 dormitorios · 2 despachos</p><p id="projectPrice">Precio pendiente de confirmar</p><button class="primary" id="welcomeStart">Comenzar visita</button><button id="welcomeFree">Explorar libremente</button><button id="welcomeContact">Contacto</button><p><small>Visualización arquitectónica orientativa · materiales y mobiliario de propuesta</small></p></article></section><section id="contactPanel" hidden><article><h2>Contacto</h2><p id="contactName">Contacto comercial pendiente</p><p id="contactPhone">Teléfono pendiente de confirmar</p><a id="callLink" hidden style="color:#e8bc78">Llamar</a><button id="closeContact">Cerrar</button></article></section><div id="ui"><button id="toggleTools" aria-label="Mostrar u ocultar controles">☰</button><b>QUINTES / V56 · GLB/PBR</b><br><small>A01–A03 · 319,09 m² útiles</small><br><div id="tools"><button id="contact">Contacto</button><button id="mode">Casa de muñecas</button><button id="level" hidden>Planta baja</button><select id="levelSelect" aria-label="Seleccionar planta"><option value="-1">Sótano</option><option value="0">Planta baja</option><option value="1">Bajocubierta</option><option value="2">Tres plantas</option></select><button id="exterior">Exterior</button><button id="reset">Entrada</button><button id="tourStart">Iniciar visita / Start Tour</button><button id="mute" aria-pressed="false">Silenciar música</button><label>Calidad <select id="quality"><option value="1">Fluida</option><option value="2" selected>Cine · escritorio</option><option value="3">Ultra · GPU potente</option></select></label><small id="visualStatus">Preparando materiales…</small><small id="assetStatus" style="display:block;color:#f1d0a0;margin:6px 0" role="status">Recursos GLB/PBR pendientes</small><button id="assetDetails" type="button">Estado de recursos</button><details id="assetReport"><summary>Detalle de carga</summary><div id="assetLog" style="font-size:11px;overflow-wrap:anywhere"></div></details><label>Vista <select id="shot"><option value="">Elegir encuadre</option><option value="living">Salón y TV</option><option value="dining">Comedor</option><option value="kitchen">Cocina</option><option value="reading">Zona de lectura</option><option value="bed">Dormitorio principal</option><option value="office">Despacho</option></select></label><button id="photo">Guardar imagen</button><div id="status">Primera persona · pulsa en la escena</div><div id="lighting"><div id="timeRow"><b>Hora del día</b><output id="timeValue">10:00</output></div><input id="daytime" aria-label="Hora del día" type="range" min="7" max="24" step="0.05" value="10"><div id="timeMarks"><span>07:00</span><span>Mediodía</span><span>Ocaso</span><span>00:00</span></div><button data-time="8">Mañana</button><button data-time="19.5">Atardecer</button><button data-time="23">Noche</button><small id="lightState"></small><br><label>Iluminación interior <select id="lightMode"><option value="auto">Automática</option><option value="on">Encendida</option><option value="off">Apagada</option></select></label></div></div></div><section id="tourLabel" aria-live="polite"><small id="tourCount"></small><h2 id="tourName"></h2><p id="tourArea"></p><p id="tourPoint"></p><div id="tourProgress"><div id="tourBar"></div></div></section><div id="cross">+</div><div id="hint">WASD / flechas · ratón · Esc libera el cursor · arrastra para mirar en móvil · Quest 2: botón Entrar en VR</div><div id="touch"><span></span><button data-k="w">▲</button><span></span><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div><style>#ui{backdrop-filter:blur(16px);background:#172420d9;max-width:345px}#tools select{border:1px solid #ffffff45;border-radius:6px;padding:7px;background:#23332d;color:#fff}#visualStatus{display:block;color:#cad9cc;font-size:11px;margin:6px 0}#errorBox{position:fixed;inset:auto 16px 16px;z-index:30;background:#42251e;color:white;padding:16px;border-radius:10px;display:none}body.photo #ui,body.photo #hint,body.photo #cross,body.photo #touch,body.photo #tourLabel{display:none!important}</style><div id="errorBox" role="alert"></div><script>window.addEventListener('error',function(e){if(!document.querySelector('canvas')){const b=document.querySelector('#errorBox');b.style.display='block';b.textContent='No se pudo iniciar el visor. Comprueba WebGL 2 y la conexión a Internet.';}});</script><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script type="module">
+import * as T from 'three';
+import { VRButton } from 'three/addons/webxr/VRButton.js';
+import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
+const scene=new T.Scene();scene.background=new T.Color(0xc5d5df);scene.fog=new T.Fog(0xc5d5df,35,100);const renderer=new T.WebGLRenderer({antialias:true,powerPreference:"high-performance",alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');document.body.appendChild(renderer.domElement);const vrButton=VRButton.createButton(renderer,{optionalFeatures:['local-floor']});vrButton.id='vrButton';vrButton.textContent='Entrar en VR';document.body.appendChild(vrButton);const camera=new T.PerspectiveCamera(58,innerWidth/innerHeight,.04,150);camera.rotation.order='YXZ';const xrRig=new T.Group();scene.add(xrRig);xrRig.add(camera);
+const basement=new T.Group(),ground=new T.Group(),upper=new T.Group(),roof=new T.Group(),garden=new T.Group();scene.add(basement,ground,upper,roof,garden);const controllerModelFactory=new XRControllerModelFactory();const controller1=renderer.xr.getController(0),controller2=renderer.xr.getController(1),controllerGrip1=renderer.xr.getControllerGrip(0),controllerGrip2=renderer.xr.getControllerGrip(1);controllerGrip1.add(controllerModelFactory.createControllerModel(controllerGrip1));controllerGrip2.add(controllerModelFactory.createControllerModel(controllerGrip2));const rayGeometry=new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(0,0,-1)]),rayMaterial=new T.LineBasicMaterial({color:0xe8bc78,transparent:true,opacity:.8});[controller1,controller2].forEach(c=>{const ray=new T.Line(rayGeometry,rayMaterial);ray.name='ray';ray.scale.z=3.5;c.add(ray);xrRig.add(c);});xrRig.add(controllerGrip1,controllerGrip2);let group=ground;const coll=[];const mat=(c,r=.85,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});const RAL9010=0xf1ece1;const white=mat(RAL9010),dark=mat(0x383e42),steel=mat(0xa6a9a8,.32,.75),beige=mat(0xc9bca9),ginger=mat(0xa99279),stone=mat(0xe4ded0),black=mat(0x151719),glass=new T.MeshPhysicalMaterial({color:0xbad9e2,transparent:true,opacity:.19,roughness:.13,depthWrite:false,side:T.DoubleSide});
+// Procedural PBR surfaces. The patterns are embedded in this HTML, not manufacturer scans.
+function random(seed){return ()=>((seed=seed*16807%2147483647)/2147483647)}
+function surfaceCanvas(n){const c=document.createElement('canvas');c.width=c.height=n;return c}
+function texture(c,srgb=true){const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());return t}
+function timber(pale=false,entrance=false){const n=2048,c=surfaceCanvas(n),h=surfaceCanvas(n),ctx=c.getContext('2d'),hc=h.getContext('2d'),rnd=random(entrance?91:pale?33:61);let plank=n/8;ctx.fillStyle=pale?'#eeeae1':'#b9a17f';ctx.fillRect(0,0,n,n);hc.fillStyle='#808080';hc.fillRect(0,0,n,n);for(let i=0;i<8;i++){let start=-((i*331)%900),length=pale?2048:1024;for(let j=start;j<n;j+=length){let tone=(pale?239:entrance?138:181)+(rnd()-.5)*(pale?9:30),x=i*plank;ctx.save();ctx.beginPath();ctx.rect(x,j,plank,length);ctx.clip();ctx.fillStyle=pale?`rgb(${tone+5},${tone+3},${tone-1})`:`rgb(${tone+13},${tone+4},${tone-10})`;ctx.fillRect(x,j,plank,length);let gradient=ctx.createLinearGradient(x,0,x+plank,0);gradient.addColorStop(0,'#00000012');gradient.addColorStop(.4,'#ffffff0d');gradient.addColorStop(1,'#00000009');ctx.fillStyle=gradient;ctx.fillRect(x,j,plank,length);for(let k=0;k<220;k++){let xx=x+rnd()*plank,wig=(rnd()-.5)*24,yy=j+rnd()*length;ctx.strokeStyle=`rgba(87,58,33,${(pale?.040:.09)*rnd()})`;ctx.lineWidth=.5+rnd()*2.2;ctx.beginPath();ctx.moveTo(xx,yy);ctx.bezierCurveTo(xx+wig,yy+length*.18,xx-wig*.6,yy+length*.32,xx+wig*.2,yy+length*.74);ctx.stroke();hc.strokeStyle='rgba(30,30,30,.09)';hc.lineWidth=1;hc.beginPath();hc.moveTo(xx,yy);hc.bezierCurveTo(xx+wig,yy+length*.18,xx-wig*.6,yy+length*.32,xx+wig*.2,yy+length*.74);hc.stroke()}if((!pale&&rnd()>.45)||(pale&&rnd()>.73)){let kx=x+plank*(.2+.6*rnd()),ky=j+length*(.2+.6*rnd());for(let k=0;k<14;k++){ctx.strokeStyle=`rgba(85,51,28,${(pale?.020:.055)*(1-k/16)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(kx,ky,4+k*3,11+k*9,-.08,0,Math.PI*2);ctx.stroke()}}ctx.restore();ctx.fillStyle=pale?'#a7a29a38':'#8c796a80';ctx.fillRect(x,j,pale?2:3,length);if(!pale&&!entrance){ctx.fillRect(x,j,plank,3);hc.fillStyle='#484848';hc.fillRect(x,j,plank,3)}hc.fillStyle='#505050';hc.fillRect(x,j,2,length)}}const m=new T.MeshPhysicalMaterial({map:texture(c),bumpMap:texture(h,false),bumpScale:pale?.00065:.0015,roughness:pale?.79:.46,metalness:0,clearcoat:pale?0:.15,clearcoatRoughness:.48,side:T.DoubleSide});m.userData.worldUV=true;return m}
+function grain(kind,base,roughness,scale){const n=1024,c=surfaceCanvas(n),h=surfaceCanvas(n),ctx=c.getContext('2d'),hc=h.getContext('2d'),rnd=random(99+kind.length),d=ctx.createImageData(n,n),b=hc.createImageData(n,n);
+const r=(base>>16)&255,g=(base>>8)&255,bl=base&255;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=4*(y*n+x),noise=(rnd()-.5)*(kind==='grass'?42:kind==='fabric'?14:12),wave=kind==='fabric'?5*Math.cos(x*Math.PI/2)*Math.cos(y*Math.PI/2):kind==='stone'?4*Math.sin(x*.021+y*.009+2*Math.sin(y*.015)):kind==='grass'?8*Math.sin(x*.08)*Math.sin(y*.07):0;for(let j=0;j<3;j++){d.data[i+j]=Math.max(0,Math.min(255,[r,g,bl][j]+noise+wave));b.data[i+j]=128+noise*2+wave*2;}d.data[i+3]=b.data[i+3]=255}ctx.putImageData(d,0,0);hc.putImageData(b,0,0);let m=new T.MeshStandardMaterial({map:texture(c),bumpMap:texture(h,false),bumpScale:scale,roughness});m.userData.worldUV=true;return m}
+const floor=timber(),ceiling=timber(true),iroko=timber(false,true),tile=grain('stone',0xc5c1b8,.64,.0015);
+// V56: RAL 9010 (digital approximation); surface maps add only neutral micro-texture.
+const plaster=grain('plaster',0xfdfdfd,.92,.0006);white.map=plaster.map;white.bumpMap=plaster.bumpMap;white.bumpScale=.0006;white.color.set(RAL9010);white.userData.worldUV=true;
+white.name='Pintura RAL 9010 · mate';ceiling.name='Abeto · lasur blanco translúcido';
+// Small material-based bounce fill for ceiling undersides, where no global illumination is available.
+const paintedCeiling=white.clone();paintedCeiling.name='Techo liso RAL 9010 · mate';paintedCeiling.emissive.set(RAL9010);paintedCeiling.emissiveMap=paintedCeiling.map;paintedCeiling.emissiveIntensity=.28;
+ceiling.emissive.set(0xfaf8f5);ceiling.emissiveMap=ceiling.map;ceiling.emissiveIntensity=.32;
+function nordicWardrobeMaterial(){const n=1024,c=surfaceCanvas(n),ctx=c.getContext('2d'),rnd=random(541),gr=ctx.createLinearGradient(0,0,n,0);gr.addColorStop(0,'#e1cfb5');gr.addColorStop(.24,'#e4d4bd');gr.addColorStop(.51,'#dfcdb2');gr.addColorStop(.83,'#e4d3ba');gr.addColorStop(1,'#e1cfb5');ctx.fillStyle=gr;ctx.fillRect(0,0,n,n);for(let i=0;i<1000;i++){const x=rnd()*n,w=rnd()*12-6,phase=rnd()*n;ctx.strokeStyle=rnd()>.57?`rgba(255,251,238,${.035+rnd()*.12})`:`rgba(126,100,66,${.025+rnd()*.09})`;ctx.lineWidth=.4+rnd()*1.7;ctx.beginPath();ctx.moveTo(x,0);ctx.bezierCurveTo(x+w,phase*.7,x-w*.5,n*.68,x+w*.15,n);ctx.stroke();}const m=new T.MeshStandardMaterial({map:texture(c),roughness:.72,metalness:0});m.name='Armarios · madera nórdica clara';m.userData.worldUV=true;return m;}
+const nordicWardrobe=nordicWardrobeMaterial();
+// V56: honey-brown iroko, finely textured satin wood for the actual front-door slats.
+function irokoSlatMaterial(){
+ const c=document.createElement('canvas');c.width=128;c.height=1024;const ctx=c.getContext('2d'),rnd=random(551);
+ const grad=ctx.createLinearGradient(0,0,c.width,0);grad.addColorStop(0,'#a87544');grad.addColorStop(.30,'#b7834e');grad.addColorStop(.73,'#ae7b47');grad.addColorStop(1,'#a87544');ctx.fillStyle=grad;ctx.fillRect(0,0,c.width,c.height);
+ for(let i=0;i<380;i++){const x=rnd()*c.width,w=(rnd()-.5)*7;ctx.strokeStyle=rnd()>.7?`rgba(242,200,145,${.03+rnd()*.12})`:`rgba(65,39,19,${.025+rnd()*.13})`;ctx.lineWidth=.25+rnd()*1.25;ctx.beginPath();ctx.moveTo(x,0);ctx.bezierCurveTo(x+w,300,x-w*.6,720,x+w*.25,1024);ctx.stroke();}
+ const m=new T.MeshPhysicalMaterial({map:texture(c),roughness:.57,clearcoat:.10,clearcoatRoughness:.65});m.name='Iroko · listones verticales satinados';return m;
+}
+const irokoSlat=irokoSlatMaterial(),irokoGrooves=mat(0x885a36,.64);
+const irokoSlatVariations=[0xffffff,0xf4ebe1,0xfbf5e9,0xf1dfc8,0xfff9ee].map(c=>{const m=irokoSlat.clone();m.color.set(c);return m;});
+let entryDoor=null;
+
+const doorWhite=mat(0xf4f4f4,.53);// V56: Beissier 31409-C1 Champanhe, sampled from Beissier catalogue p.17.
+const BEISSIER_31409=0xfffdea;
+const facade=grain('render',0xfcfcfc,.96,.0015);facade.color.set(BEISSIER_31409);facade.name='Beissier 31409-C1 · champán (aproximación digital)';const stoneGrain=grain('stone',0xe6e1d7,.42,.0012);stone.map=stoneGrain.map;stone.bumpMap=stoneGrain.bumpMap;stone.bumpScale=.001;stone.color.set(0xffffff);stone.userData.worldUV=true;
+const upholstery=grain('fabric',0xb7aa9c,.91,.002);beige.map=upholstery.map;beige.bumpMap=upholstery.bumpMap;beige.bumpScale=.002;beige.color.set(0xffffff);beige.userData.worldUV=true;
+glass.color.set(0xd8e6e9);glass.opacity=.13;glass.roughness=.08;glass.metalness=.10;glass.clearcoat=1;glass.clearcoatRoughness=.08;dark.roughness=.38;dark.metalness=.55;steel.roughness=.23;
+function rounded(w,h,d,r){const geo=new T.BoxGeometry(w,h,d,6,6,6),p=geo.attributes.position;const q=new T.Vector3(),inner=new T.Vector3();r=Math.min(r,w*.45,h*.45,d*.45);for(let i=0;i<p.count;i++){q.fromBufferAttribute(p,i);inner.set(T.MathUtils.clamp(q.x,-w/2+r,w/2-r),T.MathUtils.clamp(q.y,-h/2+r,h/2-r),T.MathUtils.clamp(q.z,-d/2+r,d/2-r));q.sub(inner).normalize().multiplyScalar(r).add(inner);p.setXYZ(i,q.x,q.y,q.z)}geo.computeVertexNormals();return geo}
+function scaleUV(geo,w,h,d,m,x,z,y){if(!m.userData.worldUV)return;const uv=geo.attributes.uv,p=geo.attributes.position,n=geo.attributes.normal;const isWood=m===floor||m===ceiling||m===iroko,scale=isWood?1.44:m===nordicWardrobe?.78:m===beige? .48:m===stone?.9:1.5;for(let i=0;i<uv.count;i++){let nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));let u=nx>ny&&nx>nz?p.getZ(i)+z:p.getX(i)+x;let v=ny>=nx&&ny>=nz?p.getZ(i)+z:p.getY(i)+y;uv.setXY(i,u/scale,v/(isWood||m===nordicWardrobe?2.45:scale))}}
+function box(x,z,w,d,y,h,m=white,solid=false,g=group){let geo=((m===beige||m.userData.soft)&&Math.min(w,h,d)>.035)?rounded(w,h,d,.075):new T.BoxGeometry(w,h,d);scaleUV(geo,w,h,d,m,x,z,y+h/2);let o=new T.Mesh(geo,m);o.position.set(x,y+h/2,z);o.castShadow=m!==glass;o.receiveShadow=true;g.add(o);if(solid)coll.push({x,z,w,d,y,h});return o}function slab(x1,z1,x2,z2,y,m=floor){return box((x1+x2)/2,(z1+z2)/2,x2-x1,z2-z1,y-.13,.13,m)}
+// Plan coordinates traced from dimensioned drawings, metres, origin upper left.
+const X=p=>(p-89)/75.1,Z=p=>(p-64)/75.1,U=p=>(p-94)/75.1,V=p=>(p-79)/75.1;
+function wall(x1,z1,x2,z2,y,h,t=.12,m=white){let w=Math.abs(x2-x1),d=Math.abs(z2-z1);return box((x1+x2)/2,(z1+z2)/2,w||t,d||t,y,h,m,true)}
+const facadeFacesGround=new Map([
+ ['102,77,466,77',5],['102,77,102,1124',1],['102,1124,466,1124',4],
+ ['466,77,466,469',0],['466,916,466,1124',0],['466,456,568,456',5],
+ ['568,261,568,456',1],['568,261,906,261',5],['906,261,906,636',0],
+ ['906,636,1131,636',5],['1131,636,1131,1019',0],['466,1019,1131,1019',4]
+]);
+const facadeFacesUpper=new Map([
+ ['107,92,471,92',5],['107,92,107,1139',1],['107,1139,471,1139',4],
+ ['471,92,471,484',0],['471,692,471,1139',0],['471,471,573,471',5]
+]);
+function finishOuter(o,face){const materials=Array(6).fill(white);materials[face]=facade;o.material=materials;return o;}
+function finishSlabEdges(o,faces){const materials=Array(6).fill(o.material);for(const face of faces)materials[face]=facade;o.material=materials;return o;}
+function segment(x1,z1,x2,z2,y,h,t,open=[],exteriorFace=null){let horizontal=Math.abs(z2-z1)<.001,L=horizontal?x2-x1:z2-z1;let at=0;function part(a,b,base,height,m=white,solid=true){if(b-a<.001||height<=0)return;let x=horizontal?x1+(a+b)/2:x1,z=horizontal?z1:z1+(a+b)/2;const o=box(x,z,horizontal?b-a:t,horizontal?t:b-a,base,height,m,solid);if(m===white&&exteriorFace!==null)finishOuter(o,exteriorFace);}for(let [a,b,sill,head,type] of open){part(at,a,y,h);part(a,b,y,sill);part(a,b,y+head,h-head);if(type==='garage'){const panel=mat(0x45494c,.68,.25), seam=mat(0x292d30,.85), frame=mat(0x383c40,.65,.25);const H=head-sill, row=H/5, base=y+sill, edge=.065;for(let i=0;i<4;i++){part(a+edge,b-edge,base+i*row+.008,row-.016,panel,false);part(a+edge,b-edge,base+i*row,.008,seam,false);}const top=base+4*row, rim=.085, gap=.11, pane=(b-a-2*edge-2*rim-2*gap)/3;part(a+edge,b-edge,top,rim,panel,false);part(a+edge,b-edge,top+row-rim,rim,panel,false);let start=a+edge+rim;part(a+edge,start,top+rim,row-2*rim,panel,false);for(let i=0;i<3;i++){let l=start+i*(pane+gap),r=l+pane;part(l,r,top+rim,row-2*rim,glass,false);if(i<2)part(r,r+gap,top+rim,row-2*rim,panel,false);}part(start+3*pane+2*gap,b-edge,top+rim,row-2*rim,panel,false);part(a,a+edge,base,H,frame,false);part(b-edge,b,base,H,frame,false);}else if(type==='entry'&&horizontal){
+ // A02 gives a 2.15 m opening containing a pivoting wooden leaf and a single fixed sidelight.
+ const start=x1+a+.043,end=x1+b-.043,split=x1+a+(b-a)*.66,doorEnd=split-.025,leafW=doorEnd-start,leafH=head-.07,pivotX=start+leafW*.30;
+ const f=.043;
+ for(const xx of [start-.018,split,end+.017])box(xx,z1,f,.10,y,head,dark,false);
+ box((start+end)/2,z1,end-start+f,.10,y+head-.041,.041,dark,false);
+ const glassW=end-(split+.026);
+ box(split+.026+glassW/2,z1,glassW,.018,y+.025,head-.07,glass,true).name='Fijo acristalado sin divisiones junto a puerta principal';
+ box(split+.026+glassW/2,z1,glassW,.09,y+.007,.024,dark,false);
+ const pivot=new T.Group();pivot.position.set(pivotX,y,z1);pivot.name='Puerta pivotante de iroko listonado';group.add(pivot);
+ const center=start+leafW/2-pivotX;
+ box(center,0,leafW,.047,.02,leafH,irokoGrooves,false,pivot);
+ const count=Math.round(leafW/.085),pitch=leafW/count;
+ for(let i=0;i<count;i++){const cx=start-pivotX+(i+.5)*pitch,m=irokoSlatVariations[(i*3+i%2)%irokoSlatVariations.length];box(cx,.029,pitch-.003,.014,.025,leafH-.01,m,false,pivot);box(cx,-.029,pitch-.003,.014,.025,leafH-.01,m,false,pivot);}
+ // Integrated full-length matte-black pull, within the final exterior slat.
+ const pullX=doorEnd-pivotX-pitch*.50;
+ box(pullX,.045,.026,.038,.44,1.44,black,false,pivot);
+ box(pullX,-.045,.026,.038,.91,.26,black,false,pivot);
+ entryDoor={pivot,mid:(start+doorEnd)/2,z:z1};
+}else if(type==='kitchenPorchSlide'&&!horizontal){
+ // Separate two thin glazed panels, anthracite runners and stiles instead of a window with a solid sill.
+ // Traversable, just as the other sliding patio door in this interactive model.
+ const door=new T.Group();door.name='kitchenPorchGlazedSlidingDoor';door.position.set(x1,y,z1);group.add(door);
+ const start=a+.035,end=b-.035,mid=(start+end)/2,H=head-.06,frame=.045;
+ for(const zz of [start-.012,end+.012])box(0,zz,.11,.050,0,head,dark,false,door);
+ box(0,(start+end)/2,.115,end-start+.04,head-.04,.04,dark,false,door);
+ box(0,(start+end)/2,.115,end-start+.04,0,.025,dark,false,door);
+ for(const [xx,lo,hi] of [[-.027,start,mid+.014],[.027,mid-.014,end]]){
+  const pane=box(xx,(lo+hi)/2,.018,hi-lo-2*frame,.052,head-.112,glass,false,door);pane.name='glazedDoorPanel';
+  for(const zz of [lo+frame/2,hi-frame/2])box(xx,zz,.045,frame,.025,H,dark,false,door);
+  box(xx,(lo+hi)/2,.045,hi-lo,.025,.040,dark,false,door);
+  box(xx,(lo+hi)/2,.045,hi-lo,head-.065,.040,dark,false,door);
+ }
+ // A narrow black pull on the interior face, marking the operable panel.
+ box(-.061,mid-.075,.026,.026,.90,.245,black,false,door).name='kitchenPorchDoorHandle';
+}else if(type==='win'||type==='fixed'||type==='slide'){part(a,b,y+sill,head-sill,glass,type!=='slide');for(let p of (type==='fixed'?[a+.035,b-.035]:[a+.035,b-.035,(a+b)/2]))part(p-.025,p+.025,y+sill,head-sill,dark,false);part(a,b,y+sill,.045,dark,false);part(a,b,y+head-.045,.045,dark,false)}else{part(a,a+.045,y,head,dark,false);part(b-.045,b,y,head,dark,false);part(a,b,y+head-.045,.045,white,false);let len=b-a-.1;const leaf=type==='entry'?iroko:doorWhite;let reverse=type==='doorReverse';if(type==='upperBathDoor'&&!horizontal){const o=box(x1-len/2-.025,z1+b-.05,len,.045,y+.02,head-.07,leaf,false);o.name='Puerta aseo superior · apertura interior A03';box(x1-len+.04,z1+b-.05,.08,.09,y+1,.05,black);at=b;continue;}let o=box(horizontal?x1+(reverse?b-.05:a+.05):x1+len/2,horizontal?z1+len/2:z1+a+.05,horizontal?.045:len,horizontal?len:.045,y+.02,head-.07,leaf,false);box(o.position.x+(horizontal?0:len*.38),o.position.z+(horizontal?len*.38:0),.09,.09,y+1,.05,black)}at=b}part(at,L,y,h)}
+function pwall(a,b,c,d,h,t,opens=[],up=false){let f=up?U:X,k=up?V:Z;let horizontal=b===d;let origin=horizontal?a:b;segment(f(a),k(b),f(c),k(d),up?2.97:0,h,t,opens.map(([s,e,l,j,type])=>[(s-origin)/75.1,(e-origin)/75.1,l,j,type]),(up?facadeFacesUpper:facadeFacesGround).get([a,b,c,d].join(','))??null)}
+// Ground floor slabs and walls. Exterior 350 mm, interior partitions traced.
+finishSlabEdges(slab(X(89),Z(64),X(479),Z(1137),0),[0, 1, 4, 5]);finishSlabEdges(slab(X(479),Z(443),X(555),Z(840)-4.05,0),[5]);finishSlabEdges(slab(X(479),Z(840),X(555),Z(1032),0),[4]);finishSlabEdges(slab(X(555),Z(248),X(919),Z(840)-4.05,0),[0, 1, 5]);finishSlabEdges(slab(X(555),Z(840),X(919),Z(1032),0),[4]);slab(X(479)+1.05,Z(840)-4.05,X(919),Z(840),0);finishSlabEdges(slab(X(919),Z(623),X(1144),Z(1032),0),[0, 4, 5]);const porchSlab=slab(X(919),Z(248),X(1144),Z(623),-.025,tile);porchSlab.material=[tile,tile,tile,paintedCeiling,tile,tile];porchSlab.name='Porche · cara inferior blanca hacia garaje';
+pwall(102,77,466,77,2.55,.35,[[335,466,.85,2.45,'win']]);pwall(102,77,102,1124,2.55,.35,[[181,233,.9,2.1,'win'],[443,496,.9,2.1,'win'],[597,732,.9,2.1,'win'],[833,886,.9,2.1,'win']]);pwall(102,1124,466,1124,2.55,.35,[[224,344,.8,2.25,'win']]);pwall(466,77,466,469,2.55,.35,[[77,158,.85,2.45,'win']]);pwall(466,916,466,1124,2.55,.35);pwall(466,456,568,456,2.97,.35,[[479,554,.85,2.35,'fixed']]);pwall(568,261,568,456,4.65,.35);pwall(568,261,906,261,4.65,.35,[[769,892,.95,2.35,'win']]);pwall(906,261,906,636,4.65,.35,[[274,473,0,2.35,'kitchenPorchSlide']]);pwall(906,636,1131,636,4.65,.35,[[919,1131,0,2.45,'slide']]);pwall(1131,636,1131,1019,4.65,.35,[[741,940,0,2.55,'fixed']]);pwall(466,1019,1131,1019,4.65,.35,[[481,642,0,2.35,'entry'],[994,1039,.10,2.35,'fixed']]);box(X(1131),Z(261),.35,.35,0,4.79,facade,true).name='Pilar del porche Beissier 31409';
+pwall(115,289,378,289,2.55,.10);pwall(115,439,375,439,2.55,.10,[[300,366,0,2.05,'door']]);pwall(375,439,375,920,2.55,.10,[[680,746,0,2.05,'door'],[806,872,0,2.05,'door']]);pwall(115,559,375,559,2.55,.10);pwall(115,799,375,799,2.55,.10);pwall(115,920,466,920,2.55,.10,[[383,449,0,2.05,'door']]);pwall(375,439,466,439,2.55,.10,[[383,449,0,2.05,'door']]);
+// V35: continuous opaque facade band at the bedroom/office intermediate floor.
+// Match the existing exterior wall faces; keep the stair aperture and interior heights unchanged.
+{const x0=X(102),x1=X(466),z0=Z(77),z1=Z(1124),t=.35,y=2.55,h=2.97-y;
+finishOuter(box(x0,(z0+z1)/2,t,z1-z0+t,y,h,white,false,upper),1).name="facadeBand";
+finishOuter(box(x1,(z0+z1)/2,t,z1-z0+t,y,h,white,false,upper),0).name="facadeBand";
+finishOuter(box((x0+x1)/2,z0,x1-x0-t,t,y,h,white,false,upper),5).name="facadeBand";
+finishOuter(box((x0+x1)/2,z1,x1-x0-t,t,y,h,white,false,upper),4).name="facadeBand";
+}
+// Upper floor footprint and landing, open to living room.
+group=upper;finishSlabEdges(slab(U(94),V(79),U(484),V(1152),2.97),[0, 1, 4, 5]);finishSlabEdges(slab(U(484),V(458),U(560),Z(840)-4.05,2.97),[5]);pwall(107,92,471,92,1.95,.35,[[230,350,.65,1.95,'win']],true);pwall(107,92,107,1139,1.75,.35,[],true);pwall(107,1139,471,1139,1.95,.35,[[230,350,.65,1.95,'win']],true);pwall(471,92,471,484,1.75,.35,[],true);pwall(471,692,471,1139,1.75,.35,[],true);pwall(471,471,573,471,1.75,.35,[[484,559,.2,1.55,'fixed']],true);pwall(120,480,279,480,2.25,.10,[],true);pwall(279,480,471,480,2.35,.10,[[301,365,0,2.05,'door']],true);pwall(279,480,279,692,2.25,.10,[[553,618,0,2.05,'upperBathDoor']],true);pwall(120,691,471,691,2.35,.10,[[301,365,0,2.05,'door']],true);
+// Stair rises toward top of plan. Landing and guardrails.
+group=ground;const sx=X(479),sw=1.05,sz=Z(840),run=4.05;for(let i=0;i<17;i++){let h=(i+1)*2.97/17;box(sx+sw/2,sz-(i+.5)*run/17,sw,run/17+.012,h-.17,.17,floor)}function rail(x,z1,z2,y1,y2,g){let len=Math.hypot(z2-z1,y2-y1);let o=box(x,(z1+z2)/2,.045,len,(y1+y2)/2-.025,.05,steel,false,g);o.rotation.x=-Math.atan2(y2-y1,z2-z1);for(let i=0;i<=Math.ceil(Math.abs(z2-z1)/.8);i++){let t=i/Math.ceil(Math.abs(z2-z1)/.8);box(x,z1+(z2-z1)*t,.035,.035,y1+(y2-y1)*t-.95,.95,steel,false,g)}}rail(sx+sw,sz,sz-run,1,3.97,ground);rail(sx+sw+.025,sz-run,sz,1.05,1.05,ground);rail(sx,Z(552),Z(692),3.97,3.97,upper);
+// V56: track exact furniture meshes, not spatial guesses. Retain all V51 collision volumes.
+const substitutions=[];
+function recordAsset(key,g,x,z,y,w,h,d,rot,build){const before=new Set(g.children);build();const old=g.children.filter(o=>!before.has(o));const entry={key,g,x,z,y,w,h,d,rot,old};substitutions.push(entry);return entry;}
+const ceramic53=new T.MeshPhysicalMaterial({color:0xf8f8f6,roughness:.19,clearcoat:1,clearcoatRoughness:.1});
+function wc53(x,z,y,g,back,oldY=0){const prev=group;group=g;const backZ=z+back*.30;const frontRot=back===1?Math.PI:0;
+ recordAsset('wc',g,x,z,y+.14,.42,.34,.60,frontRot,()=>{const bowl=new T.Mesh(rounded(.40,.27,.54,.11),ceramic53);bowl.position.set(x,y+.29,z);bowl.castShadow=bowl.receiveShadow=true;g.add(bowl);const lid=new T.Mesh(rounded(.39,.045,.51,.019),ceramic53);lid.position.set(x,y+.446,z);lid.castShadow=true;g.add(lid);});
+ box(x,backZ,.17,.014,y+.91,.085,steel,false,g);coll.push({x,z,w:.42,d:.65,y,h:.42});group=prev;
+}
+// Furniture helpers
+function bed(x,z,w,d,y=0,dir=1){box(x,z,w,d,y,.27,ginger,true);box(x,z,w-.06,d-.06,y+.27,.22,white);box(x,z-dir*(d/2-.06),w,.12,y,.95,beige);for(let s of [-1,1])box(x+s*w*.23,z-dir*d*.31,w*.42,.45,y+.49,.12,white);box(x,z+dir*d*.17,w-.05,d*.59,y+.49,.055,beige)}function cabinet(x,z,w,d,y,h,m=ginger,front=1){box(x,z,w,d,y,h,m,true);for(let i=1;i<Math.ceil(w/.6);i++)box(x-w/2+i*w/Math.ceil(w/.6),z+front*(d/2+.002),.008,.01,y+.03,h-.06,dark)}function table(x,z,w,d,y=0){box(x,z,w,d,y+.73,.055,stone);for(let a of [-1,1])for(let b of [-1,1])box(x+a*(w/2-.12),z+b*(d/2-.12),.055,.055,y,.73,dark,true)}function chair(x,z,y=0,rot=0){let g=new T.Group();group.add(g);let prev=group;group=g;for(let a of [-1,1])for(let b of [-1,1])box(a*.17,b*.17,.032,.032,0,.43,dark);box(0,0,.47,.47,.41,.075,beige);box(0,-.21,.46,.085,.46,.40,beige);group=prev;g.position.set(x,y,z);g.rotation.y=rot}function sofa(x,z,w,d,y=0){box(x,z,w,d,y,.27,beige,true);box(x,z,w-.16,d-.12,y+.27,.19,beige);box(x,z-d/2+.1,w,.2,y+.46,.43,beige);for(let s of [-1,1])box(x+s*(w/2-.09),z,.18,d,y+.27,.35,beige)}function bath(x,z,y=0){box(x,z,.85,.85,y,.07,tile);box(x+.42,z,.018,.85,y+.07,1.95,glass);box(x+1.25,z,.42,.65,y,.42,white,true);box(x+1.25,z-.24,.42,.18,y,.75,white);cabinet(x+2.05,z,.7,.45,y+.25,.55,white);box(x+2.05,z,.72,.47,y+.8,.08,stone)}
+const baseBed=bed,baseChair=chair,baseSofa=sofa;
+bed=function(x,z,w,d,y=0,dir=1){recordAsset('bed',group,x,z,y,w,.98,d,dir===1?0:Math.PI,()=>baseBed(x,z,w,d,y,dir));};
+chair=function(x,z,y=0,rot=0){recordAsset('chair',group,x,z,y,.47,.86,.47,rot,()=>baseChair(x,z,y,rot));};
+sofa=function(x,z,w,d,y=0){recordAsset('sofa',group,x,z,y,w,.90,d,0,()=>baseSofa(x,z,w,d,y));};
+bed(1.9,1.90,1.8,2,0,-1);cabinet(1.9,3.2,2.8,.58,0,2.35,nordicWardrobe);bed(1.65,7.8,1.35,1.9);cabinet(3.05,9.45,1.10,.55,0,2.3,nordicWardrobe,-1);bed(1.80,12.42,1.35,1.9);cabinet(.76,13.05,.48,1.65,0,2.3,nordicWardrobe);// Suite bathroom: shower left, basin and WC against opposite long wall.
+box(.88,5.80,.85,1.38,0,.07,tile);box(1.31,5.80,.018,1.38,.07,1.95,glass);wc53(2.02,6.18,0,ground,1);recordAsset('vanity',ground,2.96,6.29,.25,.72,.75,.47,Math.PI,()=>{cabinet(2.96,6.29,.70,.45,.25,.55,white,-1);box(2.96,6.29,.72,.47,.80,.08,stone);});
+// Shared bathroom: fixtures along the wall closest to the main entrance (south).
+box(.88,10.90,.85,.85,0,.07,tile);box(1.31,10.90,.018,.85,.07,1.95,glass);wc53(2.05,10.99,0,ground,1);recordAsset('vanity',ground,2.95,11.10,.25,.72,.75,.47,Math.PI,()=>{cabinet(2.95,11.10,.70,.45,.25,.55,white,-1);box(2.95,11.10,.72,.47,.80,.08,stone);});// V62: iroko bookshelf, warm satin wood matched to the entrance door, preserving the existing partition geometry.
+const irokoBookcase62=irokoSlat.clone();irokoBookcase62.name='Librería · iroko satinado, veta vertical';
+const irokoShelfEdge62=irokoBookcase62.clone();irokoShelfEdge62.name='Librería · iroko, veta horizontal';irokoShelfEdge62.map=irokoBookcase62.map.clone();irokoShelfEdge62.map.center.set(.5,.5);irokoShelfEdge62.map.rotation=Math.PI/2;irokoShelfEdge62.map.needsUpdate=true;
+function bookshelfBoard62(x,z,w,d,y,h,horizontal=false){const o=box(x,z,w,d,y,h,irokoBookcase62);o.name='irokoBookshelfBoard';if(horizontal)o.material=[irokoShelfEdge62,irokoShelfEdge62,irokoBookcase62,irokoBookcase62,irokoShelfEdge62,irokoShelfEdge62];return o;}
+for(let i=0;i<=14;i++)bookshelfBoard62(4.95,6.2+i*4.05/14,.30,.03,.10,2.40);
+for(let i=0;i<14;i++)for(let j=0;j<4;j++)bookshelfBoard62(4.95,6.2+(i+.5)*4.05/14,.30,4.05/14-.03,.12+j*.58+(i%3)*.10,.03,true);
+bookshelfBoard62(4.95,7.6,.30,.28,.1,2.4);bookshelfBoard62(4.95,8.225,.30,4.05,0,.1,true);bookshelfBoard62(4.95,8.225,.30,4.05,2.50,.05,true);
+// Kitchen, dining and lounge
+cabinet(8.65,3.05,3.9,.62,0,.87);box(8.65,3.05,3.95,.66,.87,.045,stone);cabinet(6.88,4.15,.62,1.65,0,2.05,ginger);cabinet(9.4,5.2,2.35,.92,0,.88);box(9.4,5.2,2.42,.98,.88,.045,stone);box(8.0,3.05,.6,.5,.92,.025,black);box(10.05,3.05,.75,.45,.92,.025,steel);for(let i=0;i<3;i++)chair(8.65+i*.72,5.95,0,Math.PI);table(9.1,7.9,1.8,1);for(let i=0;i<3;i++){chair(8.5+i*.6,7.1);chair(8.5+i*.6,8.7,0,Math.PI)}chair(7.85,7.9,0,Math.PI/2);chair(10.35,7.9,0,-Math.PI/2);sofa(9.1,10.05,3,.95);box(8.0,10.65,.85,1.2,.09,.37,beige,true);box(9.1,12.48,2.4,.39,.12,.32,ginger,true);for(let i=1;i<4;i++)box(7.9+i*.6,12.275,.004,.008,.13,.29,dark);table(12.5,4.85,1.55,.85);for(let i=0;i<3;i++){chair(11.9+i*.6,4.1);chair(11.9+i*.6,5.6,0,Math.PI)}
+group=upper;for(let z of [2.4,10.8]){table(2.6,z,1.8,.8,2.97);chair(2.6,z-.75,2.97);chair(2.05,z+.85,2.97,Math.PI);chair(3.15,z+.85,2.97,Math.PI);box(2.6,z-.2,.65,.08,3.68,.4,black);cabinet(.65,z,.55,2.2,2.97,.85,white)}
+// V56: A03 bathroom 2.07 x 2.70 m. Enter from east (right on A03).
+// Shower south (left on entering); basin north near the door; WC west, facing entrance.
+{
+ const Y=2.97,west=U(107)+.175,east=U(279)-.05,north=V(480)+.05,south=V(691)-.05;
+ const showerDepth=.80,showerFront=south-showerDepth,showerZ=south-showerDepth/2;
+ const showerTray=box((west+east)/2,showerZ,east-west-.012,showerDepth-.012,Y,.035,tile,false,upper);
+ showerTray.name='Aseo superior · plato de ducha de pared a pared';
+ // Retain a clear walk-in opening at the left side of the screen; the tap is on the door wall.
+ const screenStart=west+1.04,screenEnd=east-.014;
+ box((screenStart+screenEnd)/2,showerFront+.012,screenEnd-screenStart,.018,Y+.035,1.92,glass,true,upper).name='Aseo superior · mampara fija';
+ box((screenStart+screenEnd)/2,showerFront+.012,screenEnd-screenStart,.024,Y+.035,.018,steel,false,upper);
+ box(screenEnd,showerFront+.012,.025,.025,Y+.035,1.92,steel,false,upper);
+ const mixerX=east-.035;
+ box(east-.008,showerZ,.014,.19,Y+.99,.08,steel,false,upper).name='Aseo superior · grifo en pared de entrada';
+ function pipe(a,b,r,material=steel){const A=new T.Vector3(...a),B=new T.Vector3(...b),dir=new T.Vector3().subVectors(B,A);const o=new T.Mesh(new T.CylinderGeometry(r,r,dir.length(),16),material);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());o.position.copy(A).add(B).multiplyScalar(.5);o.castShadow=o.receiveShadow=true;upper.add(o);return o;}
+ pipe([east-.012,Y+1.035,showerZ],[east-.11,Y+1.035,showerZ],.023);
+ pipe([mixerX,Y+1.04,showerZ-.065],[mixerX,Y+1.96,showerZ-.065],.012);
+ pipe([mixerX,Y+1.96,showerZ-.065],[east-.40,Y+1.96,showerZ-.065],.012);
+ roundPiece(east-.40,showerZ-.065,Y+1.925,.115,.115,.026,steel,upper);
+ roundPiece(east-.12,showerZ,Y+.035,.048,.048,.009,dark,upper);
+ // Suspended WC with its back in contact with the west wall; original GLB faces +Z.
+ const wcX=west+.28,wcZ=north+1.10;
+ const wcEntry=recordAsset('wc',upper,wcX,wcZ,Y+.14,.42,.34,.60,Math.PI/2,()=>{
+  const bowl=new T.Mesh(rounded(.54,.27,.40,.11),ceramic53);bowl.position.set(wcX,Y+.29,wcZ);bowl.castShadow=bowl.receiveShadow=true;upper.add(bowl);
+  const lid=new T.Mesh(rounded(.51,.045,.39,.019),ceramic53);lid.position.set(wcX,Y+.446,wcZ);lid.castShadow=true;upper.add(lid);
+ });
+ wcEntry.anchor={axis:'x',side:'min',value:west+.008};
+ box(west+.008,wcZ,.016,.17,Y+.91,.085,steel,false,upper).name='Aseo superior · pulsador WC';
+ coll.push({x:wcX,z:wcZ,w:.56,d:.42,y:Y,h:.48});
+ // Vanity near the north-east corner. Front (drawers and basin) faces the room (+Z).
+ const basinX=east-.60,basinZ=north+.235;
+ const basinEntry=recordAsset('vanity',upper,basinX,basinZ,Y+.18,.70,.82,.46,0,()=>{
+  cabinet(basinX,basinZ,.68,.45,Y+.18,.60,white,1);
+  box(basinX,basinZ,.70,.46,Y+.78,.065,stone,false,upper);
+ });
+ basinEntry.anchor={axis:'z',side:'min',value:north+.008};
+}
+
+// Roof: approximate hip geometry, whitewashed timber interior. Separate removable ceiling group.
+const red=grain('terracotta',0xa44e39,.86,.006);red.side=T.DoubleSide;const rc=surfaceCanvas(1024),rx=rc.getContext('2d'),rr=random(68);rx.fillStyle='#a4513b';rx.fillRect(0,0,1024,1024);for(let row=0;row<8;row++)for(let col=-1;col<8;col++){let x=col*128+(row%2)*64,y=row*128,shade=155+rr()*33;const grad=rx.createLinearGradient(x,y,x+128,y);grad.addColorStop(0,`rgb(${shade-30},${shade*.40},${shade*.30})`);grad.addColorStop(.5,`rgb(${shade+10},${shade*.52},${shade*.40})`);grad.addColorStop(1,`rgb(${shade-24},${shade*.37},${shade*.28})`);rx.fillStyle=grad;rx.fillRect(x,y,128,128);rx.fillStyle='#49261c65';rx.fillRect(x,y+124,128,4)}red.map=texture(rc);red.map.repeat.set(3,3);function roofFace(points,m=ceiling,offset=0){let geo=new T.BufferGeometry(),pos=[],uv=[];for(let i=1;i<points.length-1;i++)for(let p of [points[0],points[i],points[i+1]]){pos.push(p[0],p[1]+offset,p[2]);uv.push(p[0]/1.44,p[2]/2.45)}geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();let o=new T.Mesh(geo,m);o.receiveShadow=true;o.castShadow=true;roof.add(o)}
+function beam(a,b,w=.08,h=.12,m=ceiling){let A=new T.Vector3(...a),B=new T.Vector3(...b),o=new T.Mesh(new T.BoxGeometry(w,A.distanceTo(B),h),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());o.castShadow=true;roof.add(o);return o}
+const e=4.52,r=e+3.4*.45, A=[-.8,e,-.8],B=[2.6,r,-.8],C=[6,e,-.8],D=[-.8,e,15.1],E=[2.6,r,15.1],F=[6,e,15.1],J=[2.6,r,7.15],N=[6,e,1.65],S=[6,e,13.2],NE=[14.85,e,1.65],SE=[14.85,e,13.2],K=[10.4,r,7.15];for(const face of [[A,B,E,D],[B,C,N,J],[J,S,F,E],[J,N,NE,K],[J,K,SE,S],[K,NE,SE]]){roofFace(face);roofFace(face,red,.19);for(let i=0;i<face.length;i++){const member=beam(face[i],face[(i+1)%face.length],.20,.24);if(face[i]===B&&face[(i+1)%face.length]===E)member.name='officeRidgeBeam';}}for(let z=-.5;z<15;z+=.6)beam([-.8,e,z],[2.6,r,z]);for(let z=-.5;z<1.6;z+=.6)beam([2.6,r,z],[6,e,z]);for(let z=13.3;z<15;z+=.6)beam([2.6,r,z],[6,e,z]);for(let x=6;x<10.4;x+=.6){beam([x,r,7.15],[x,e,1.65]);const p=beam([x,r,7.15],[x,e,13.2]);if(Math.abs(x-9)<.001)p.name='diningPendantPonton';if(Math.abs(x-7.8)<.001)p.name='tvTrackPontonLeft';if(Math.abs(x-10.2)<.001)p.name='tvTrackPontonRight';}
+// E04: continue the 8 cm wide, 60 cm spaced rafters toward the diagonal hip to support the reading-zone lighting.
+for(let x=10.8;x<14.85;x+=.6){const t=(x-10.4)/(14.85-10.4),h=r+(e-r)*t,zn=7.15+(1.65-7.15)*t,zs=7.15+(13.2-7.15)*t;beam([x,h,zn],[x,e,1.65]);const p=beam([x,h,zs],[x,e,13.2]);if(Math.abs(x-12)<.001)p.name='readingTrackPonton';}
+box(2.6,7.15,5.2,14.3,2.55,.12,paintedCeiling,false,roof);box(5.7,5.55,1,1,2.55,.12,paintedCeiling,false,roof);
+// V51: kitchen plasterboard ceiling at corridor height; opaque closure to sloping roof.
+{const x0=X(568),x1=X(906),z0=Z(261),z1=6.35,y=2.55;
+ box((x0+x1)/2,(z0+z1)/2,x1-x0,z1-z0,y,.12,paintedCeiling,false,roof).name='kitchenFalseCeiling';
+ const faces=[[A,B,E,D],[B,C,N,J],[J,S,F,E],[J,N,NE,K],[J,K,SE,S],[K,NE,SE]];
+ const tris=faces.flatMap(f=>f.slice(1,-1).map((p,i)=>[f[0],p,f[i+2]]));
+ function height(x,z){for(const [a,b,c] of tris){const d=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2]);if(Math.abs(d)<1e-8)continue;const u=((b[2]-c[2])*(x-c[0])+(c[0]-b[0])*(z-c[2]))/d,v=((c[2]-a[2])*(x-c[0])+(a[0]-c[0])*(z-c[2]))/d;if(u>=-1e-6&&v>=-1e-6&&u+v<=1.000001)return u*a[1]+v*b[1]+(1-u-v)*c[1];}return e;}
+ function closure(ax,az,bx,bz){const n=Math.ceil(Math.hypot(bx-ax,bz-az)/.035),p=[];for(let i=0;i<n;i++){let t=i/n,q=(i+1)/n,a=ax+(bx-ax)*t,b=az+(bz-az)*t,c=ax+(bx-ax)*q,d=az+(bz-az)*q;let A=[a,y+.12,b],B=[c,y+.12,d],C=[c,height(c,d)+.015,d],D=[a,height(a,b)+.015,b];p.push(...A,...B,...C,...A,...C,...D);}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.computeVertexNormals();const m=white.clone();m.map=null;m.bumpMap=null;m.side=T.DoubleSide;const mesh=new T.Mesh(geo,m);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='kitchenUpperClosure';roof.add(mesh);}
+ closure(x0,z1,x1,z1);closure(x0,Z(456),x0,z1);
+}
+// V36: opaque wall heads fitted to the timber roof in the office wing.
+{
+ const faces=[[A,B,E,D],[B,C,N,J],[J,S,F,E],[J,N,NE,K],[J,K,SE,S],[K,NE,SE]];
+ const triangles=faces.flatMap(f=>f.slice(1,-1).map((p,i)=>[f[0],p,f[i+2]]));
+ function roofY(x,z){let ys=[];for(const [a,b,c] of triangles){const det=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2]);if(Math.abs(det)<1e-8)continue;const u=((b[2]-c[2])*(x-c[0])+(c[0]-b[0])*(z-c[2]))/det,v=((c[2]-a[2])*(x-c[0])+(a[0]-c[0])*(z-c[2]))/det;if(u>=-1e-6&&v>=-1e-6&&u+v<=1.000001)ys.push(u*a[1]+v*b[1]+(1-u-v)*c[1]);}return ys.length?Math.min(...ys):r-.45*Math.abs(x-2.6);}
+ const material=white.clone();material.map=null;material.bumpMap=null;material.side=T.DoubleSide;
+ function head(x1,z1,x2,z2,t,base,externalFace=null){const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz),nx=-dz/L*t/2,nz=dx/L*t/2;const n=Math.ceil(L/.045),verts=[],outerVerts=[];const horizontal=Math.abs(dz)<.001,plusOutside=externalFace===(horizontal?4:1),minusOutside=externalFace===(horizontal?5:0);function quad(a,b,c,d,outside=false){(outside?outerVerts:verts).push(...a,...b,...c,...a,...c,...d)}let prev=null;for(let i=0;i<=n;i++){let x=x1+dx*i/n,z=z1+dz*i/n;let cur=[ [x+nx,base-.012,z+nz],[x-nx,base-.012,z-nz],[x+nx,Math.max(base-.012,roofY(x+nx,z+nz)+.008),z+nz],[x-nx,Math.max(base-.012,roofY(x-nx,z-nz)+.008),z-nz] ];if(prev){quad(prev[0],cur[0],cur[2],prev[2],plusOutside);quad(prev[1],prev[3],cur[3],cur[1],minusOutside);quad(prev[2],cur[2],cur[3],prev[3]);quad(prev[0],prev[1],cur[1],cur[0]);}else quad(cur[0],cur[2],cur[3],cur[1]);if(i===n)quad(cur[0],cur[1],cur[3],cur[2]);prev=cur;}const geo=new T.BufferGeometry();const positions=verts.concat(outerVerts);geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));const uv=[];for(let i=0;i<positions.length;i+=3)uv.push((horizontal?positions[i]:positions[i+2])/1.5,positions[i+1]/1.5);geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();if(outerVerts.length){geo.addGroup(0,verts.length/3,0);geo.addGroup(verts.length/3,outerVerts.length/3,1);}const mesh=new T.Mesh(geo,outerVerts.length?[material,facade]:material);mesh.name='officeRoofWallHead';mesh.castShadow=true;mesh.receiveShadow=true;upper.add(mesh);}
+ for(const [a,b,c,d,h,t] of [[107,92,471,92,1.95,.35],[107,1139,471,1139,1.95,.35],[107,92,107,1139,1.75,.35],[471,92,471,484,1.75,.35],[471,692,471,1139,1.75,.35],[471,471,573,471,1.75,.35],[120,480,279,480,2.25,.10],[279,480,471,480,2.35,.10],[279,480,279,692,2.25,.10],[120,691,471,691,2.35,.10]])head(U(a),V(b),U(c),V(d),t,2.97+h,facadeFacesUpper.get([a,b,c,d].join(','))??null);
+}
+
+// V28: continuous basement ceiling, including garage areas outside the ground-floor footprint.
+// Keep the stair opening clear; ceiling belongs to ground group so basement dollhouse remains open.
+{const previous=group;group=ground;const ceilingBottom=-.145,ceilingThickness=.115,garagePlaster=paintedCeiling;
+function garageCeiling(x1,z1,x2,z2){if(x2>x1&&z2>z1)box((x1+x2)/2,(z1+z2)/2,x2-x1,z2-z1,ceilingBottom,ceilingThickness,garagePlaster,false);}
+// Partition the basement envelope around the exact descending stair aperture.
+garageCeiling(0,0,sx,14.3);
+garageCeiling(sx,0,5.2,sz-run);
+garageCeiling(sx,sz,5.2,14.3);
+garageCeiling(5.2,2.45,sx+sw,sz-run);
+garageCeiling(5.2,sz,sx+sw,12.9);
+garageCeiling(sx+sw,2.45,14.05,12.9);
+group=previous;}
+// Basement traced from A01, 14.05 x 14.30 envelope.
+group=basement;const by=-3.0, bh=2.87, concrete=grain("concrete",0xa6a5a0,.44,.002);slab(0,0,5.2,14.3,by,concrete);slab(5.2,2.45,14.05,12.9,by,concrete);segment(.15,.15,5.05,.15,by,bh,.30,[],5);segment(.15,.15,.15,14.15,by,bh,.30,[[2.8,6.95,0,2.4,'garage']],1);segment(5.05,.15,5.05,2.6,by,bh,.30,[],0);segment(5.05,2.6,13.9,2.6,by,bh,.30,[],5);segment(13.9,2.6,13.9,12.75,by,bh,.30,[],0);segment(5.05,12.75,13.9,12.75,by,bh,.30,[],4);segment(5.05,12.75,5.05,14.15,by,bh,.30,[],0);segment(.15,14.15,5.05,14.15,by,bh,.30,[],4);segment(.3,11.4,4.9,11.4,by,bh,.12,[[.75,1.59,0,2.05,'door']]);// Leave the basement stair passage completely open, including its collision volume.
+// V20: right-hand side when descending (+Z): close the upper section up to the former cross wall, outside the clear stair width.
+wall(sx-.075,7.6,sx-.075,sz,by,2.87,.15,white);
+// V23: continue the full stair-side wall to the ground-floor ceiling (2.55 m), without narrowing the stairs.
+group=ground;
+// V45: guardrail on the side opposite the bookcase; existing full-length ground guard retained.
+group=basement;
+// V21: guard and sloping handrail moved to the opposite side; wall unchanged.
+// Ground-floor guard is continuous above; no overlapping duplicate.
+// V49: railing on hall side of transverse partition, not garage side.
+rail(sx+sw+.025,7.6,sz,1.05-3/17-(7.6-(sz-run))*3/run,1.05-3,basement);
+
+segment(sx+sw,7.6,13.75,7.6,by,2.87,.15,[[6.75-(sx+sw),7.59-(sx+sw),0,2.05,'door']]);
+// V25: close the garage partition beneath the descending stair, joining the right-side wall.
+{const z=7.6,t=.15,step=Math.floor((z+t/2-(sz-run))/(run/17)),underside=-(step+1)*3/17-.17;wall(sx-.075,z,sx+sw,z,by,underside-by,t,white);}
+segment(sx-.075,sz,sx-.075,12.75,by,bh,.15);segment(7.9,7.6,7.9,12.75,by,bh,.12,[[.4,1.24,0,2.05,'door'],[2.8,3.64,0,2.05,'door']]);segment(7.9,10.15,13.75,10.15,by,bh,.12);segment(5.05,11.4,7.9,11.4,by,bh,.12,[[1.8,2.64,0,2.05,'doorReverse']]);// V56: monolithic white concrete stair soffit, not a row of wooden blocks.
+{
+ const n=17,d=run/n,r=3/n,z0=sz-run,finish=.022;
+ const profile=new T.Shape();profile.moveTo(z0,-r-finish);
+ for(let i=0;i<n;i++){const z=z0+(i+1)*d,top=-(i+1)*r;profile.lineTo(z,top-finish);if(i<n-1)profile.lineTo(z,top-r-finish);
+  const tread=box(sx+sw/2,z-d/2,sw,d,top-finish,finish,floor,false,basement);tread.name='Huella porcelánica · escalera sótano';
+ }
+ // A single smooth plastered underside, extending below the bottom tread into the slab.
+ profile.lineTo(sz,-3-r-.17);profile.lineTo(z0,-r-.17);profile.closePath();
+ const geo=new T.ExtrudeGeometry(profile,{depth:sw,bevelEnabled:false,steps:1});geo.rotateY(-Math.PI/2);geo.translate(sx+sw,0,0);
+ const m=paintedCeiling;const stair=new T.Mesh(geo,m);stair.name='Escalera sótano · intradós blanco continuo';stair.castShadow=true;stair.receiveShadow=true;basement.add(stair);
+}
+for(let i=0;i<4;i++)cabinet(11,8.0+i*.52,4.8,.35,by,.35+i*.42,white);for(let i=0;i<3;i++){box(9+i*.65,12.3,.60,.60,by,.85,white);box(9+i*.65,12.0,.38,.025,by+.23,.38,dark)}for(let x of [1.1,2.1]){let o=new T.Mesh(new T.CylinderGeometry(.36,.36,1.65,24),white);o.position.set(x,by+.825,13.6);basement.add(o)}// V42: basement WC, right-hand hinge per A01; vanity clear of open leaf.
+box(5.55,12.175,.85,.85,by,.07,tile);box(5.97,12.175,.018,.85,by+.07,1.95,glass);wc53(6.40,12.275,by,basement,1);recordAsset('vanity',basement,7.25,12.36,by+.25,.72,.75,.47,Math.PI,()=>{cabinet(7.25,12.36,.70,.45,by+.25,.55,white);box(7.25,12.36,.72,.47,by+.8,.08,stone);});group=ground;
+// V30: close the triangular side openings ABOVE the descending treads, up to the garage ceiling.
+{const previous=group;group=basement;const stepDepth=run/17,t=.12,ceiling=-.13,z0=sz-run,z1=7.6;
+ // Preserve the established side-wall collision volumes and the hall-side railing.
+ for(let i=0;i<17;i++){const a=z0+i*stepDepth,b=a+stepDepth,top=-(i+1)*3/17,end=Math.min(b,z1);
+  if(top>=ceiling||end<=a)continue;
+  coll.push({x:sx-t/2,z:(a+end)/2,w:t,d:end-a,y:top,h:ceiling-top});
+  coll.push({x:sx+sw+t/2,z:(a+end)/2,w:t,d:end-a,y:top,h:ceiling-top});
+ }
+ // In the garage, make each opaque side continuous from ceiling to the white soffit.
+ // This hides the tread edges without narrowing the actual stair or closing the hall guardrail.
+ const soffit=z=>-(3/17)-.17-(z-z0)*3/run,profile=new T.Shape();
+ profile.moveTo(z0,ceiling);profile.lineTo(z1,ceiling);profile.lineTo(z1,soffit(z1));profile.lineTo(z0,soffit(z0));profile.closePath();
+ for(const x of [sx+.003,sx+sw+t]){const geo=new T.ExtrudeGeometry(profile,{depth:t+.003,bevelEnabled:false,steps:1});geo.rotateY(-Math.PI/2);geo.translate(x,0,0);const side=new T.Mesh(geo,paintedCeiling);side.name='Escalera sótano · cierre lateral blanco del intradós';side.castShadow=side.receiveShadow=true;basement.add(side);}
+ group=previous;}
+// V31: opaque stair risers and overlapping upper side joints, without changing tread surfaces.
+{const previous=group;group=basement;const d=run/17,r=3/17;
+// White risers are part of the continuous V56 stair structure; only the first joint to the ground slab needs closure.
+box(sx+sw/2,sz-run+.002,sw,.025,-r-.17,r+.174,white,false).name='Cierre blanco arranque escalera';
+// Close the narrow joint between the uppermost tread and the underside of the slab on both sides.
+for(const x of [sx-.06])box(x,sz-run+d/2,.12,d+.018,-r-.018,r-.13+.036,white,false);
+group=previous;}
+// Simon matte black switches and outlets, indicative locations.
+for(let [x,z,y] of [[4.0,5.05,1.05],[3.75,8.15,1.05],[3.75,10.8,1.05],[6.4,12.68,1.05],[9.1,12.65,.45],[9.1,12.65,1.15],[8.2,2.8,1.1]])box(x,z,.085,.025,y,.085,black);group=upper;for(let z of [5.1,8.2])box(3.6,z,.085,.025,4.02,.085,black);group=ground;
+// Garden and soft lighting
+// Exterior terrain only: exclude the entire L-shaped basement footprint.
+const grassMat=grain("grass",0x71884d,.95,.008);
+// V26: west-side driveway, descending toward decreasing Z; garage on right.
+const rampX=-4.5,rampEnd=0,rampFlat=7.15,rampTop=rampFlat+2.75/.18;
+const rampMat=grain("driveway",0x96948e,.92,.004);
+function rampSurface(x,z){return -3+T.MathUtils.clamp((z-rampFlat)/(rampTop-rampFlat),0,1)*2.75;}
+function drivewayMesh(x1,x2,z1,z2,y1,y2){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([x1,y1,z1,x2,y1,z1,x1,y2,z2,x2,y2,z2],3));geo.setAttribute('uv',new T.Float32BufferAttribute([0,0,x2-x1,0,0,z2-z1,x2-x1,z2-z1],2));geo.setIndex([0,2,1,1,2,3]);geo.computeVertexNormals();const mesh=new T.Mesh(geo,rampMat);mesh.receiveShadow=true;garden.add(mesh);}
+drivewayMesh(rampX,0,rampEnd,rampFlat,-3,-3);
+drivewayMesh(rampX,0,rampFlat,rampTop,-3,-.25);
+// Retaining walls, stepped only at their buried lower edges.
+for(let i=0;i<64;i++){const a=rampEnd+(rampTop-rampEnd)*i/64,b=rampEnd+(rampTop-rampEnd)*(i+1)/64,y=rampSurface(rampX,a)-.12,h=-.25-y;if(h>.01){box(rampX-.125,(a+b)/2,.25,b-a+.002,y,h,concrete,true,garden);if(a>=14.3)box(.125,(a+b)/2,.25,b-a+.002,y,h,concrete,true,garden);}}
+box(rampX/2,-.125,-rampX,.25,-3,2.75,concrete,true,garden);
+// Guardrail along the exposed outer edge and lower end.
+for(let z=0;z<=rampTop;z+=1.2)box(rampX-.125,z,.045,.045,-.25,1.05,steel,false,garden);
+for(let y of [.05,.4,.78])box(rampX-.125,rampTop/2,.045,rampTop,y,.045,steel,false,garden);
+for(let x=rampX;x<=0;x+=1.1)box(x,-.125,.045,.045,-.25,1.05,steel,false,garden);
+for(let y of [.05,.4,.78])box(rampX/2,-.125,-rampX,.045,y,.045,steel,false,garden);
+// V37: guardrail on the house-side exposed retaining wall, beyond the facade.
+const innerRailStart=14.3,innerRailEnd=rampTop,innerRailX=.125;
+const innerRailN=Math.ceil((innerRailEnd-innerRailStart)/1.2);
+for(let i=0;i<=innerRailN;i++)box(innerRailX,innerRailStart+(innerRailEnd-innerRailStart)*i/innerRailN,.045,.045,-.25,1.05,steel,false,garden);
+for(const y of [.05,.4,.78])box(innerRailX,(innerRailStart+innerRailEnd)/2,.045,innerRailEnd-innerRailStart,y,.045,steel,false,garden);
+
+
+for(const [x1,z1,x2,z2] of [[-38,-38,-4.75,52],[-4.75,-38,0,-.25],[-4.75,22.4277777778,0,52],[14.05,-38,52,52],[0,-38,14.05,0],[0,14.3,14.05,52],[5.2,0,14.05,2.45],[5.2,12.9,14.05,14.3]]){
+  box((x1+x2)/2,(z1+z2)/2,x2-x1,z2-z1,-.35,.2,grassMat,false,garden);
+}for(let i=0;i<24;i++){let a=i*2.399,x=7+Math.cos(a)*(18+i%4),z=7+Math.sin(a)*(18+i%4);box(x,z,.23,.23,-.15,2.4,iroko,false,garden);let o=new T.Mesh(new T.IcosahedronGeometry(1.6+i%3*.25,2),mat(0x53774b));o.position.set(x,3,z);garden.add(o)}const hemi=new T.HemisphereLight(0xeaf5ff,0xb6a58d,1.5);scene.add(hemi);
+const sun=new T.DirectionalLight(0xffefd7,2.2);sun.target.position.set(7,1,7);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:.1,far:65});sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;sun.shadow.radius=4;renderer.shadowMap.autoUpdate=false;
+// Small procedural environment: broad sky and horizon reflections, no per-frame cubemap capture.
+// Synthetic HDR environment: high luminance broad sky and soft horizon, prefiltered for reflections.
+const ew=512,eh=256,edata=new Float32Array(ew*eh*4);for(let j=0;j<eh;j++){const v=j/(eh-1),up=Math.max(0,Math.cos(v*Math.PI));for(let i=0;i<ew;i++){const u=i/ew,k=4*(j*ew+i),horizon=Math.exp(-Math.pow((v-.48)/.115,2)),soft=Math.exp(-Math.pow((u-.24)/.11,2)-Math.pow((v-.30)/.09,2));edata[k]=.13+up*.64+horizon*.80+soft*2.8;edata[k+1]=.15+up*.79+horizon*.79+soft*2.6;edata[k+2]=.12+up*1.0+horizon*.72+soft*2.3;edata[k+3]=1;}}const et=new T.DataTexture(edata,ew,eh,T.RGBAFormat,T.FloatType);et.mapping=T.EquirectangularReflectionMapping;et.needsUpdate=true;const pm=new T.PMREMGenerator(renderer);const env=pm.fromEquirectangular(et);scene.environment=env.texture;et.dispose();pm.dispose();floor.envMapIntensity=.55;glass.envMapIntensity=.82;steel.envMapIntensity=.9;
+// Warm fixtures, grouped with the existing floors and inexpensive non-shadowing local lights.
+const lamps=[];const glowCanvas=document.createElement('canvas');glowCanvas.width=64;glowCanvas.height=64;const gc=glowCanvas.getContext('2d');const gg=gc.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,220,155,.65)');gg.addColorStop(.3,'rgba(255,205,125,.22)');gg.addColorStop(1,'rgba(255,190,100,0)');gc.fillStyle=gg;gc.fillRect(0,0,64,64);const glowTex=new T.CanvasTexture(glowCanvas);
+function fixture(x,z,y,g,power=18,pendant=false){const m=new T.MeshStandardMaterial({color:0xffe6c6,emissive:0xffbd73,emissiveIntensity:0,roughness:.5});const body=new T.Mesh(new T.CylinderGeometry(pendant?.24:.12,pendant?.30:.12,pendant?.18:.055,20),m);body.position.set(x,y,z);g.add(body);const l=new T.PointLight(0xffd5a0,0,7,2);l.position.set(x,y-.15,z);g.add(l);const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));sp.position.copy(body.position);sp.scale.set(.85,.85,1);g.add(sp);lamps.push({l,m,sp,power});}
+// V61: six recessed kitchen downlights, white trim, no vertical billboard/glow mesh.
+const kitchenDownlights61=[];
+const downlightTrim61=new T.MeshStandardMaterial({color:0xffffff,roughness:.65,metalness:0,emissive:0xffffff,emissiveIntensity:.20});
+function kitchenDownlight61(x,z,power,index){
+ const g=new T.Group();g.name='kitchenRecessedDownlight'+index;g.position.set(x,2.55,z);roof.add(g);
+ // The trim projects only 3 mm below the plasterboard: no exposed body or black baffle.
+ const trim=new T.Mesh(new T.RingGeometry(.066,.088,48),downlightTrim61);trim.name='whiteTrim';trim.rotation.x=Math.PI/2;trim.position.y=-.003;g.add(trim);
+ const lensMaterial=new T.MeshStandardMaterial({color:0xf9f8f6,roughness:.40,emissive:0xffe6c6,emissiveIntensity:0});
+ const lens=new T.Mesh(new T.CircleGeometry(.066,48),lensMaterial);lens.name='flushOpalDiffuser';lens.rotation.x=Math.PI/2;lens.position.y=-.0035;g.add(lens);
+ const l=new T.SpotLight(0xffdfbe,0,4.3,.62,.65,2);l.name='recessedDownwardLight';l.position.set(0,-.015,0);l.target.position.set(0,-2.15,0);l.castShadow=false;g.add(l,l.target);
+ kitchenDownlights61.push({l,lens:lensMaterial,power});
+}
+// I02: two aligned rows of three. Adjust the second row to the front edge of the modeled suspended ceiling as requested.
+for(const [row,z] of [[0,3.72],[1,6.02]])for(const [i,x] of [7.44,8.79,10.13].entries())kitchenDownlight61(x,z,row===0?16:14,row*3+i+1);
+for(const [x,z] of [[2,2],[2,4.3],[2,5.55],[2,7.8],[2,10.35],[2,12.4],[4.4,6.1],[4.4,9.3]])fixture(x,z,2.55,ground,13);for(const [x,z,y] of [[1.6,6.1,4.75],[3.8,6.3,4.8]])fixture(x,z,y,upper,20);
+const slider=document.querySelector('#daytime'),timeValue=document.querySelector('#timeValue'),lightState=document.querySelector('#lightState');let targetTime=10,actualTime=10,lastShadowTime=-100,shadowDirty=true;slider.addEventListener('input',()=>targetTime=Number(slider.value));for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>{slider.value=b.dataset.time;targetTime=Number(b.dataset.time)};
+const smooth=(a,b,x)=>{const t=T.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};const skyDay=new T.Color(0xc5d5df),skyGold=new T.Color(0xd6a184),skyNight=new T.Color(0x17263f),sunDay=new T.Color(0xfff1dc),sunGold=new T.Color(0xffa34e),skyColor=new T.Color();
+function lighting(dt){actualTime+=(targetTime-actualTime)*(1-Math.exp(-dt*9));if(Math.abs(targetTime-actualTime)<.001)actualTime=targetTime;const h=actualTime,day=1-smooth(19.5,21,h),gold=smooth(16.5,19.5,h),night=smooth(18.5,21,h);const arc=T.MathUtils.clamp((h-6.5)/14,0,1)*Math.PI;const elevation=Math.max(.035,Math.sin(arc)*.85);sun.position.set(7+Math.cos(arc)*30,1+elevation*30,7+Math.sin(arc)*15);sun.color.copy(sunDay).lerp(sunGold,gold);sun.intensity=2.65*day*(.35+.65*Math.sin(arc));hemi.intensity=.66*day+.09;hemi.color.set(0xdcecff).lerp(skyNight,night*.55);skyColor.copy(skyDay).lerp(skyGold,gold).lerp(skyNight,night);scene.background.copy(skyColor);scene.fog.color.copy(skyColor);scene.environmentIntensity=.10+.72*day;renderer.toneMappingExposure=1.02+.16*night;const lm=document.querySelector('#lightMode').value,art=lm==='on'?1:lm==='off'?0:night;ceiling.emissiveIntensity=day*(.32-.075*gold)+.025*art;paintedCeiling.emissiveIntensity=day*(.28-.065*gold)+.025*art;for(const {l,m,sp,power} of lamps){l.intensity=power*art*.75;m.emissiveIntensity=2.6*art;if(sp)sp.material.opacity=.12*art;}for(const {l,power} of accentLights){l.intensity=power*art;l.visible=art>.01;}
+ // Keep spotlights on the relevant floor only, with a continuous fade between levels.
+ const viewY=renderer.xr.isPresenting?pos.y+1.65:camera.position.y;
+ const groundWeight=(1-smooth(2.85,3.8,viewY))*smooth(-.2,.65,viewY),upperWeight=smooth(2.85,3.8,viewY);
+ for(const {l,lens,power,floor} of trackLights58){const weight=floor===0?groundWeight:upperWeight;lens.emissiveIntensity=2.2*art;l.intensity=power*art*weight;l.visible=art*weight>.005;}
+ for(const {l,lens,power} of kitchenDownlights61){lens.emissiveIntensity=.08+1.82*art;l.intensity=power*art*groundWeight;l.visible=art*groundWeight>.005;}
+ const mins=Math.round(h*60)%1440;timeValue.value=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');lightState.textContent=art>.7?'Luces interiores':gold>.4?'Luz dorada':'Luz natural';if(shadowDirty||Math.abs(h-lastShadowTime)>.035){renderer.shadowMap.needsUpdate=true;lastShadowTime=h;shadowDirty=false;}}
+// Navigation
+let mode=false,level=0,yaw=0,pitch=0,keys={},pos=new T.Vector3(6.2,1.65,12.25),drag=false,lastX=0,lastY=0;const status=document.querySelector('#status'),canvas=renderer.domElement;function reset(){pos.set(6.2,1.65,12.25);yaw=0;pitch=0;level=0;update()}function update(){shadowDirty=true;roof.visible=!mode;basement.visible=!mode||level===-1||level===2;garden.visible=!mode||level===0;upper.visible=!mode||level===1||level===2;ground.visible=!mode||level===0||level===2;roof.visible=!mode;document.querySelector('#mode').textContent=mode?'Primera persona':'Casa de muñecas';document.querySelector('#levelSelect').value=String(level);document.querySelector('#level').textContent=level===2?'Tres plantas':level?'Bajocubierta':'Planta baja';document.querySelector('#cross').style.display=mode?'none':'block';status.textContent=mode?'Vista superior · cambia de planta':'Primera persona · WASD / ratón';if(mode){camera.position.set(7,25,7.15);camera.up.set(0,0,-1);camera.lookAt(7,0,7.15);if(level===2){camera.position.set(19,22,22);camera.up.set(0,1,0);camera.lookAt(6,1.5,7)}}else{camera.up.set(0,1,0)}}document.querySelector('#mode').onclick=()=>{mode=!mode;if(document.pointerLockElement)document.exitPointerLock();update()};document.querySelector('#level').onclick=()=>{level=1-level;if(!mode){pos.set(level?3.6:6.2,level?4.62:1.65,level?6.3:12.25)}update()};document.querySelector('#reset').onclick=()=>{mode=false;reset()};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('blur',()=>keys={});canvas.addEventListener('pointerdown',e=>{if(mode||tour)return;drag=true;lastX=e.clientX;lastY=e.clientY;if(e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch?.(()=>{});else canvas.setPointerCapture(e.pointerId)});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(mode||tour)return;if(document.pointerLockElement===canvas||drag){let dx=document.pointerLockElement?e.movementX:e.clientX-lastX,dy=document.pointerLockElement?e.movementY:e.clientY-lastY;yaw-=dx*.0025;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*.0025));lastX=e.clientX;lastY=e.clientY}});for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.k]=true};b.onpointerup=b.onpointercancel=()=>keys[b.dataset.k]=false}function blocked(x,z,feet){return coll.some(o=>feet+.22<o.y+o.h&&feet+1.45>o.y&&Math.abs(x-o.x)<o.w/2+.16&&Math.abs(z-o.z)<o.d/2+.16)}
+function walkHeight(x,z,feet){if(x<0&&x>rampX&&z>=rampEnd&&z<=rampTop)return rampSurface(x,z);if((x<0||x>14.05||z<0||z>14.3)&&feet>-.6)return -.25;const inFlight=x>sx-.04&&x<sx+sw+.04&&z>=sz-run-.12&&z<=sz+.12;if(inFlight){const up=T.MathUtils.clamp((sz-z)/run,0,1)*2.97;const down=-T.MathUtils.clamp((z-(sz-run))/run,0,1)*3;return Math.abs(feet-up)<Math.abs(feet-down)?up:down;}return feet< -1.5?-3:feet>1.45?2.97:0;}
+const xrF=new T.Vector3(),xrS=new T.Vector3(),xrUp=new T.Vector3(0,1,0);function floorBaseY(){return level===1?2.97:level===-1?-3:0}function xrAxes(src){const a=src?.gamepad?.axes||[];if(a.length>=4){const m0=Math.hypot(a[0],a[1]),m1=Math.hypot(a[2],a[3]);return m1>m0?[a[2],a[3]]:[a[0],a[1]]}return[a[0]||0,a[1]||0]}function vrTick(dt){let moveX=0,moveY=0;const session=renderer.xr.getSession();if(session)for(const src of session.inputSources){if(!src.gamepad)continue;const [ax,ay]=xrAxes(src);if(src.handedness==='left'){moveX=ax;moveY=ay;break}else if(src.handedness!=='right'&&Math.hypot(ax,ay)>Math.hypot(moveX,moveY)){moveX=ax;moveY=ay}}xrF.set(0,0,-1).applyQuaternion(camera.quaternion);xrF.y=0;if(xrF.lengthSq()<1e-6)xrF.set(0,0,-1);xrF.normalize();xrS.crossVectors(xrF,xrUp).normalize();const speed=1.65,baseY=pos.y;const dx=(xrS.x*moveX+xrF.x*(-moveY))*dt*speed,dz=(xrS.z*moveX+xrF.z*(-moveY))*dt*speed;if(!blocked(pos.x+dx,pos.z,baseY))pos.x+=dx;if(!blocked(pos.x,pos.z+dz,baseY))pos.z+=dz;pos.y=walkHeight(pos.x,pos.z,baseY);const next=pos.y<-.15?-1:pos.y>1.45?1:0;if(next!==level){level=next;update()}xrRig.position.copy(pos)}
+// Guided tour: waypoints in the same plan coordinate system as the existing model.
+const tourButton=document.querySelector('#tourStart'),muteButton=document.querySelector('#mute'),label=document.querySelector('#tourLabel');
+const v=(x,z,y=1.65)=>new T.Vector3(x,y,z),g=(x,z)=>v(X(x),Z(z)),u=(x,z)=>v(U(x),V(z),4.62);
+const stops=[];function stop(name,area,point,path,look){stops.push({name,area,point,path,look});}
+stop('Entrada','', 'Puerta de iroko y primera vista de la doble altura.',[g(575,1060),g(575,985)],v(9,8,2.8));
+stop('Salón','60,78 m² · zona de día compartida','Techo de madera vista y espacio a doble altura.',[g(575,950),g(650,950),g(650,860)],v(10,11,2.6));
+stop('Comedor','Incluido en los 60,78 m²','Espacio abierto conectado con la cocina y el porche.',[g(650,750),g(650,650)],v(9.1,7.9,1.1));
+stop('Cocina','Incluida en los 60,78 m²','Península para desayunos y comidas informales.',[g(650,550),g(650,420)],v(9.4,4.2,1.2));
+stop('Porche','15,00 m²','Comedor exterior cubierto con vistas al jardín.',[g(650,650),g(950,680),g(980,600),g(980,480)],v(12.5,4.8,1));
+stop('Distribuidor','6,30 m²','Zona privada independiente con librería integrada.',[g(980,680),g(650,680),g(650,950),g(420,950),g(420,760)],g(420,450));
+stop('Dormitorio 1','20,35 m²','Suite principal con vestidor y baño privado.',[g(420,460),g(420,410),g(420,245),g(310,220)],v(1.9,1.90,1));
+stop('Baño 1','5,10 m²','Baño privado junto al vestidor.',[g(420,245),g(420,410),g(333,410),g(333,480)],v(1.4,5.55,1));
+stop('Dormitorio 2','10,54 m²','Habitación independiente con luz natural.',[g(333,410),g(420,410),g(420,460),g(420,710),g(340,710)],v(1.65,7.8,1));
+stop('Baño 2','5,10 m²','Baño completo para las habitaciones secundarias.',[g(420,710),g(420,840),g(340,840)],v(1.4,10.35,1));
+stop('Dormitorio 3','11,25 m²','Espacio flexible para invitados o dormitorio juvenil.',[g(420,840),g(420,900),g(420,960),g(310,990)],v(1.80,12.42,1));
+stop('Escalera','4,25 m² · A03','Conecta tres plantas y permite apreciar la doble altura.',[g(420,900),g(540,900),v(sx+sw/2,sz+.1),v(sx+sw/2,sz-run,4.62)],v(3.8,6,4.62));
+stop('Distribuidor superior','7,24 m²','Mirador interior hacia el salón.',[u(420,550),u(390,590)],v(9,9,2.5));
+stop('Despacho 1','22,28 m²','Zona de trabajo bajo la cubierta inclinada.',[u(333,530),u(333,450),u(380,350)],v(2.6,2.4,3.8));
+stop('Aseo superior','5,58 m²','Servicio independiente para los dos despachos.',[u(333,450),u(333,585),u(245,585)],v(1.2,6.1,3.8));
+stop('Despacho 2','25,87 m²','Amplio espacio de trabajo y ocio.',[u(333,585),u(333,730),u(380,850)],v(2.6,10.8,3.8));
+let tour=false,idx=0,leg=0,hold=0,phase='walk',rise=0,from=new T.Vector3(),startQ=new T.Quaternion(),lookM=new T.Matrix4(),desiredQ=new T.Quaternion(),upVec=new T.Vector3(0,1,0),lookTarget=new T.Vector3();
+function aim(target,dt){lookM.lookAt(camera.position,target,upVec);desiredQ.setFromRotationMatrix(lookM);camera.quaternion.slerp(desiredQ,1-Math.exp(-dt*3));}
+function showStop(s){document.querySelector('#tourCount').textContent=`VISITA GUIADA · ${idx+1} / ${stops.length}`;document.querySelector('#tourName').textContent=s.name;document.querySelector('#tourArea').textContent=s.area;document.querySelector('#tourPoint').textContent=s.point;label.classList.add('show');}
+function startTour(){if(tour){endTour(false);return}mode=false;level=0;update();keys={};drag=false;if(document.pointerLockElement)document.exitPointerLock();tour=true;idx=0;leg=0;hold=0;phase='walk';camera.position.copy(stops[0].path[0]);camera.up.set(0,1,0);camera.lookAt(stops[0].path[1]);document.body.classList.add('touring');tourButton.textContent='Detener visita';status.textContent='Visita guiada automática';label.classList.remove('show');startMusic();}
+function endTour(final){tour=false;document.body.classList.remove('touring');tourButton.textContent='Iniciar visita / Start Tour';stopMusic();if(!final){label.classList.remove('show');mode=false;pos.copy(camera.position);const e=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=e.y;pitch=e.x;update();}else{mode=true;level=2;update();status.textContent='Vista completa · tres plantas';}}
+function tourTick(dt){const s=stops[idx];if(phase==='walk'){const dest=s.path[leg];const dist=camera.position.distanceTo(dest);if(dist<.035){camera.position.copy(dest);leg++;if(leg>=s.path.length){phase='hold';hold=0;showStop(s);}return;}lookTarget.copy(dest);lookTarget.y=camera.position.y; if(dist>.15)aim(lookTarget,dt);camera.position.lerp(dest,Math.min(1,dt*.72/dist));}else if(phase==='hold'){hold+=dt;aim(s.look,dt);if(hold>=5){label.classList.remove('show');idx++;leg=0;if(idx>=stops.length){idx=stops.length-1;phase='rise';rise=0;from.copy(camera.position);startQ.copy(camera.quaternion);roof.visible=false;shadowDirty=true;}else phase='walk';}}else{rise+=dt;const t=Math.min(1,rise/7),e=t*t*(3-2*t);camera.position.lerpVectors(from,v(19,22,22),e);lookM.lookAt(v(19,22,22),v(6,7,1.5),new T.Vector3(0,1,0));desiredQ.setFromRotationMatrix(lookM);camera.quaternion.copy(startQ).slerp(desiredQ,e);if(t===1){document.querySelector('#tourName').textContent='Quintes · vivienda completa';document.querySelector('#tourArea').textContent='319,09 m² útiles';document.querySelector('#tourPoint').textContent='Tres plantas conectadas por un espacio a doble altura.';document.querySelector('#tourCount').textContent='FIN DE LA VISITA';label.classList.add('show');endTour(true);}}document.querySelector('#tourBar').style.width=(100*(idx+(phase==='hold'?hold/5:0))/stops.length)+'%';}
+// Original ambient chord progression, synthesized locally with Web Audio.
+let audio=null,bus=null,musicTimer=null,muted=false,voices=[],chordIndex=0;const chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]];
+function playChord(){if(!audio||!bus)return;const now=audio.currentTime;const notes=chords[chordIndex++%chords.length];notes.forEach((note,i)=>{const o=audio.createOscillator(),gain=audio.createGain();o.type=i===0?'sine':'triangle';o.frequency.value=440*Math.pow(2,(note-69)/12);const t=now+i*.38;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(i===0?.12:.045,t+1.1);gain.gain.exponentialRampToValueAtTime(.0001,t+5.8);o.connect(gain);gain.connect(bus);o.start(t);o.stop(t+6);voices.push(o);o.onended=()=>{voices=voices.filter(a=>a!==o);o.disconnect();gain.disconnect();};});}
+function startMusic(){try{if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();bus=audio.createGain();bus.gain.value=0;const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1100;bus.connect(filter);filter.connect(audio.destination);}audio.resume().catch(()=>{});bus.gain.setTargetAtTime(muted?0:.32,audio.currentTime,.25);if(!musicTimer){playChord();musicTimer=setInterval(playChord,4800);}}catch(e){muteButton.textContent='Audio no disponible';}}
+function stopMusic(){clearInterval(musicTimer);musicTimer=null;if(bus)bus.gain.setTargetAtTime(0,audio.currentTime,.25);}
+muteButton.onclick=()=>{muted=!muted;muteButton.textContent=muted?'Activar música':'Silenciar música';muteButton.setAttribute('aria-pressed',String(muted));if(bus)bus.gain.setTargetAtTime(muted||!tour?0:.32,audio.currentTime,.2);};tourButton.onclick=startTour;
+for(const id of ['mode','level','reset']){const el=document.querySelector('#'+id),old=el.onclick;el.onclick=()=>{if(tour)endTour(false);label.classList.remove('show');if(level===2)level=0;old();};}
+addEventListener('keydown',e=>{if(tour&&e.key==='Escape')endTour(false);});
+
+function updateEntryDoor(dt){
+ if(!entryDoor)return;const p=tour?camera.position:pos,feet=renderer.xr.isPresenting?p.y:p.y-1.65;
+ const near=!mode&&Math.abs(feet)<.70&&Math.hypot(p.x-entryDoor.mid,p.z-entryDoor.z)<2.05;
+ const target=near?Math.PI/2:0,old=entryDoor.pivot.rotation.y;let a=old+(target-old)*(1-Math.exp(-dt*7));if(Math.abs(target-a)<.002)a=target;entryDoor.pivot.rotation.y=a;if(Math.abs(a-old)>.002)shadowDirty=true;
+}
+let preXRQuality='1';let clock=new T.Clock();function tick(){let dt=Math.min(.05,clock.getDelta());if(renderer.xr.isPresenting){if(tour){tourTick(dt)}else{vrTick(dt)}}else if(tour){tourTick(dt)}else if(!mode){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*2,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*dt*2;let feet=pos.y-1.65;if(!blocked(pos.x+dx,pos.z,feet))pos.x+=dx;if(!blocked(pos.x,pos.z+dz,feet))pos.z+=dz;let oldLevel=level;feet=walkHeight(pos.x,pos.z,feet);level=feet<-.15?-1:feet>1.45?1:0;if(level!==oldLevel)update();pos.y=feet+1.65;camera.position.copy(pos);camera.rotation.set(pitch,yaw,0,'YXZ')}updateEntryDoor(dt);lighting(dt);drawScene(dt)}addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);resizeFX();});renderer.xr.addEventListener('sessionstart',()=>{if(tour)endTour(false);if(document.pointerLockElement)document.exitPointerLock();document.body.classList.add('xr');mode=false;if(level===2)level=0;update();preXRQuality=quality.value;if(Number(quality.value)>1){quality.value='1';quality.onchange()}pos.y=floorBaseY();xrRig.position.copy(pos);camera.position.set(0,0,0);camera.rotation.set(0,0,0);status.textContent='Quest 2 · mira alrededor y muévete con el stick izquierdo';visualStatus.textContent='Modo Quest 2 · calidad optimizada para VR';shadowDirty=true;});renderer.xr.addEventListener('sessionend',()=>{document.body.classList.remove('xr');xrRig.position.set(0,0,0);quality.value=preXRQuality;quality.onchange();pos.y=level===1?4.62:level===-1?-1.35:1.65;camera.position.set(pos.x,pos.y,pos.z);status.textContent='Primera persona · WASD / ratón';visualStatus.textContent='PBR y sombras · efectos avanzados listos';shadowDirty=true;});// Commercial details: replace these values before sending to a client.
+const project={name:'Quintes — Vivienda contemporánea',address:'Quintes, Villaviciosa · Asturias',price:'',contactName:'',phone:''};
+document.querySelector('#projectAddress').textContent=project.address;document.querySelector('#projectPrice').textContent=project.price||'Precio pendiente de confirmar';document.querySelector('#contactName').textContent=project.contactName||'Contacto comercial pendiente';document.querySelector('#contactPhone').textContent=project.phone||'Teléfono pendiente de confirmar';if(project.phone){const a=document.querySelector('#callLink');a.href='tel:'+project.phone.replace(/[^+0-9]/g,'');a.hidden=false;}
+const welcome=document.querySelector('#welcome'),contactPanel=document.querySelector('#contactPanel');renderer.xr.addEventListener('sessionstart',()=>{welcome.hidden=true;contactPanel.hidden=true;});document.querySelector('#welcomeStart').onclick=()=>{welcome.hidden=true;startTour();};document.querySelector('#welcomeFree').onclick=()=>{welcome.hidden=true;reset();};for(const id of ['contact','welcomeContact'])document.querySelector('#'+id).onclick=()=>{if(document.pointerLockElement)document.exitPointerLock();contactPanel.hidden=false;keys={};};document.querySelector('#closeContact').onclick=()=>contactPanel.hidden=true;document.querySelector('#toggleTools').onclick=()=>document.querySelector('#ui').classList.toggle('collapsed');document.querySelector('#levelSelect').onchange=e=>{const target=Number(e.target.value);if(tour)endTour(false);label.classList.remove('show');level=target;if(target===2)mode=true;if(!mode){if(level===-1)pos.set(2,-1.35,7);else pos.set(level?3.6:6.2,level?4.62:1.65,level?6.3:12.25);}update();};canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('lostpointercapture',()=>drag=false);for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('lostpointercapture',()=>keys[b.dataset.k]=false);document.addEventListener('visibilitychange',()=>{keys={};drag=false;if(document.hidden&&audio)audio.suspend();else if(tour&&audio)audio.resume().catch(()=>{});});for(const [x,z] of [[2,4],[10,4],[2,9],[11,8.8],[11,11.4],[2,13],[6.8,10]])fixture(x,z,-.48,basement,20);document.querySelector('#exterior').onclick=()=>{if(tour)endTour(false);mode=true;level=2;update();roof.visible=true;upper.visible=true;ground.visible=true;basement.visible=true;garden.visible=true;camera.position.set(-23,11,24);camera.up.set(0,1,0);camera.lookAt(6,2,7);shadowDirty=true;};
+const fabric=grain("fabric",0xb5aa9b,.94,.002), linen=grain("fabric",0xe4ded0,.95,.002), olive=mat(0x68735b), bronze=mat(0x806a50,.38,.55);
+function roundPiece(x,z,y,rx,rz,h,m,g=ground){const o=new T.Mesh(new T.CylinderGeometry(1,1,h,48),m);o.scale.set(rx,1,rz);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;}
+function ball(x,y,z,a,b,c,m,g=ground){const o=new T.Mesh(new T.SphereGeometry(1,24,16),m);o.scale.set(a,b,c);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o;}
+fabric.userData.soft=true;linen.userData.soft=true;
+// textile rug, upholstered cushions, organic coffee table and reading chair
+box(9.4,11.05,3.55,2.65,.005,.018,linen,false,ground);
+{const before=new Set(ground.children);for(let i=0;i<3;i++){box(8.15+i*.95,10.12,.88,.68,.46,.085,fabric,false,ground);ball(8.15+i*.95,.76,9.78,.41,.26,.13,fabric);}
+ball(8.0,.73,10.03,.22,.23,.12,olive);ball(10.15,.72,10.02,.22,.22,.12,linen);substitutions.find(e=>e.key==='sofa').old.push(...ground.children.filter(o=>!before.has(o)));}
+roundPiece(9.35,11.35,0,.19,.19,.34,dark);roundPiece(9.35,11.35,.34,.64,.38,.055,stone);roundPiece(10.05,11.7,0,.12,.12,.28,bronze);roundPiece(10.05,11.7,.28,.31,.29,.045,stone);
+roundPiece(12.35,10.25,0,.32,.32,.12,dark);ball(12.35,.43,10.25,.48,.18,.43,fabric);ball(12.65,.78,10.25,.18,.44,.44,fabric);roundPiece(12.35,11.15,0,.13,.13,.53,dark);roundPiece(12.35,11.15,.53,.27,.27,.045,stone);
+// OLED 77, 16:9, flush to the existing model wall
+const tvZ=Z(1019)-.195;box(9.1,tvZ,1.71,.035,.94,.98,black,false,ground);const screenMat=new T.MeshPhysicalMaterial({color:0x070b0e,roughness:.12,metalness:.32,clearcoat:1,clearcoatRoughness:.08});box(9.1,tvZ-.021,1.69,.008,.95,.95,screenMat,false,ground);
+// kitchen tall units, overhead storage and integrated appliances
+// V61: keep the three wall units on the opaque wall only; do not obstruct the kitchen window (x≈9.05–10.69 m).
+// Match the material already used by the base cabinets and peninsula without altering counters or appliances.
+for(let i=0;i<3;i++){
+ const x=7.12+i*.62,z=Z(261)+.175+.17,back=box(x,z,.60,.34,1.52,.68,ginger,false,ground);back.name='kitchenUpperCabinet'+(i+1);
+ // Each upper module has a separate, flat, slightly proud front with a dark hairline reveal,
+ // the same finish and slim black handle language as the existing lower units.
+ const front=box(x,z+.177,.574,.018,1.535,.65,ginger,false,ground);front.name='kitchenUpperDoor'+(i+1);
+ const pull=box(x,z+.194,.32,.014,1.59,.009,dark,false,ground);pull.name='kitchenUpperHandle'+(i+1);
+}box(7.20,3.78,.025,.70,.05,1.96,steel,false,ground);box(7.222,3.78,.008,.67,1.19,.014,black,false,ground);box(7.20,4.52,.025,.59,.78,.58,black,false,ground);box(7.20,4.52,.025,.59,1.39,.38,black,false,ground);
+// decorative objects
+for(let [x,z] of [[11.7,12.0],[7.2,8.9]]){roundPiece(x,z,0,.22,.22,.38,stone);for(let i=0;i<7;i++){let a=i*2.4;ball(x+Math.cos(a)*.17,.60+(i%3)*.17,z+Math.sin(a)*.17,.16,.28,.12,olive);}}
+for(let i=0;i<11;i++)box(4.95,6.35+i*.34,.19,.13,.17+(i%3)*.58,.22, [linen,olive,ginger][i%3],false,ground);
+// suspended dining light, floor reading light and concealed task lighting
+// V60: the dining table receives the opal-glass cascade instead of the two previous black pendant shades.
+function pendant53(x,z,y,top,r,cloth=false){const profile=cloth?[[0,.27],[.65,.27],[1,.08],[1,0]]:[[0,.16],[.24,.16],[.68,.105],[1,.018],[1,0]];const o=new T.Mesh(new T.LatheGeometry(profile.map(([u,v])=>new T.Vector2(Math.max(.001,u*r),v)),48),cloth?linen:new T.MeshStandardMaterial({color:0x242526,roughness:.6,side:T.DoubleSide}));o.position.set(x,y,z);o.material.side=T.DoubleSide;o.castShadow=true;ground.add(o);{let yy=e;const ray=new T.Raycaster(new T.Vector3(x,2.6,z),new T.Vector3(0,1,0));roof.updateMatrixWorld(true);const hits=ray.intersectObjects(roof.children,false).filter(h=>h.point.y>y+.27);if(hits.length)yy=hits[0].point.y;box(x,z,.009,.009,y+(cloth?.27:.16),Math.max(.03,yy-y-(cloth?.27:.16)),dark,false,ground);}const diffuser=new T.Mesh(new T.CircleGeometry(r*.88,40),new T.MeshStandardMaterial({color:0xfff0d7,emissive:0xffc88f,emissiveIntensity:.3,side:T.DoubleSide}));diffuser.rotation.x=Math.PI/2;diffuser.position.set(x,y+.012,z);ground.add(diffuser);fixture(x,z,y-.035,ground,cloth?24:13);}
+// Former twin dining pendants intentionally removed in V60.
+// V60: five opal-glass spheres form a tall cascade over the dining table, carried by a slim canopy on an 8 cm rafter.
+// E04 specifies 8 cm wide cabios. This is a visual proposal, not a structural mounting detail.
+const livingPendant57=new T.Group();livingPendant57.name='diningOpalSpherePendant';roof.add(livingPendant57);
+{
+ const timber=roof.getObjectByName('diningPendantPonton');
+ const down=new T.Vector3(0,0,1).applyQuaternion(timber.quaternion);
+ const along=new T.Vector3(0,1,0).applyQuaternion(timber.quaternion);
+ const width=.06,length=.84,depth=.028;
+ const baseCenter=timber.position.clone().addScaledVector(along,(7.90-timber.position.z-down.z*(timber.geometry.parameters.depth/2+depth/2))/along.z).addScaledVector(down,timber.geometry.parameters.depth/2+depth/2);
+ const graphite=new T.MeshStandardMaterial({color:0x252728,roughness:.48,metalness:.50});
+ const opal=new T.MeshPhysicalMaterial({color:0xfbf9f4,roughness:.30,metalness:0,clearcoat:.32,clearcoatRoughness:.22,emissive:0xffd5aa,emissiveIntensity:0});
+ const canopy=new T.Mesh(new T.BoxGeometry(width,length,depth),graphite);canopy.name='opalCanopy6cm';canopy.position.copy(baseCenter);canopy.quaternion.copy(timber.quaternion);canopy.castShadow=true;livingPendant57.add(canopy);
+ const drops=[[-.36,2.86,.11],[-.18,2.12,.13],[0,3.25,.10],[.18,1.79,.15],[.36,2.49,.12]];
+ for(let i=0;i<drops.length;i++){
+  const [offset,height,radius]=drops[i],anchor=baseCenter.clone().addScaledVector(along,offset).addScaledVector(down,depth/2);
+  const sphere=new T.Mesh(new T.SphereGeometry(radius,32,20),opal);sphere.name='opalSphere'+(i+1);sphere.position.set(anchor.x,height,anchor.z);sphere.castShadow=true;livingPendant57.add(sphere);
+  const capH=.043,capY=height+radius+capH/2-.007;
+  const cap=new T.Mesh(new T.CylinderGeometry(.019,.024,capH,20),graphite);cap.position.set(anchor.x,capY,anchor.z);livingPendant57.add(cap);
+  const low=capY+capH/2,wireH=anchor.y-low;
+  const wire=new T.Mesh(new T.CylinderGeometry(.003,.003,wireH,10),graphite);wire.name='opalWire'+(i+1);wire.position.set(anchor.x,(anchor.y+low)/2,anchor.z);livingPendant57.add(wire);
+  if(i===1||i===3){const l=new T.PointLight(0xffdfbb,0,8,2);l.position.copy(sphere.position);livingPendant57.add(l);lamps.push({l,m:opal,sp:null,power:12});}
+ }
+}
+recordAsset('floorlamp',ground,12.85,10.8,0,.48,1.72,.48,0,()=>{roundPiece(12.85,10.8,0,.22,.22,.035,dark);roundPiece(12.85,10.8,.035,.018,.018,1.55,dark);roundPiece(12.85,10.8,1.52,.24,.24,.20,linen);});fixture(12.85,10.8,1.52,ground,10);
+function strip(x,z,y,w,d,g,power){const m=new T.MeshStandardMaterial({color:0xffe6c6,emissive:0xffbd73,emissiveIntensity:0});box(x,z,w,d,y,.018,m,false,g);const l=new T.PointLight(0xffd5a0,0,4,2);l.position.set(x,y-.07,z);g.add(l);const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,transparent:true,opacity:0,depthWrite:false}));sp.position.copy(l.position);sp.scale.set(.01,.01,1);g.add(sp);lamps.push({l,m,sp,power});}
+for(let x of [7.30,8.17])strip(x,Z(261)+.175+.30,1.50,.83,.035,ground,7);for(let z of [6.65,7.65,8.65,9.65])fixture(4.65,z,2.52,ground,7);strip(9.1,tvZ+.02,1.92,1.65,.03,ground,5);
+// Furniture, details and finish refinement. All geometry is in metres.
+function slender(x,z,y,h,r,m,g=ground){return roundPiece(x,z,y,r,r,h,m,g)}
+function leaf(x,y,z,rx,ry,rz,a,g=ground){let o=ball(x,y,z,rx,ry,rz,olive,g);o.rotation.z=a;return o}
+for(const [x,z] of [[11.7,12.0],[7.2,8.9]]){for(let i=0;i<12;i++){let a=i*2.399;leaf(x+Math.cos(a)*.25,.78+(i%5)*.11,z+Math.sin(a)*.24,.095,.25,.045,Math.sin(a)*.7);}}
+// Simple linen curtains adjacent to living-room glazing, left open.
+function curtain(x,z,y,w,h,axis){const geo=new T.PlaneGeometry(w,h,40,16),p=geo.attributes.position;for(let i=0;i<p.count;i++){let xx=p.getX(i);p.setZ(i,.065*Math.sin(xx*46)+.012*Math.sin(xx*92))}geo.computeVertexNormals();let m=linen.clone();m.side=T.DoubleSide;let o=new T.Mesh(geo,m);o.position.set(x,y+h/2,z);if(axis==='x')o.rotation.y=Math.PI/2;o.castShadow=true;o.receiveShadow=true;ground.add(o);}
+curtain(X(1131)-.22,Z(746),.05,.46,2.55,'x');curtain(X(1131)-.22,Z(937),.05,.46,2.55,'x');
+// Kitchen induction hob, sink and tap, and more precise cabinet hardware.
+for(let dx of [-.15,.15])for(let dz of [-.12,.12]){const ring=new T.Mesh(new T.RingGeometry(.083,.086,48),mat(0x585a5c,.45));ring.rotation.x=-Math.PI/2;ring.position.set(8+dx,.949,3.05+dz);ground.add(ring)}
+for(let i=0;i<6;i++)box(7.04+i*.62,3.367,.38,.014,.77,.009,dark,false,ground);
+slender(10.27,2.91,.945,.30,.015,steel);let tap=box(10.27,3.02,.032,.24,1.23,.032,steel,false,ground);slender(10.27,3.13,1.18,.06,.015,steel);
+// Dining table styling, porcelain crockery and a ceramic vase.
+for(let x of [8.52,9.1,9.68])for(let z of [7.62,8.18]){roundPiece(x,z,.788,.105,.105,.014,doorWhite);roundPiece(x,z,.804,.075,.075,.009,stone);slender(x+.14,z-.08,.79,.09,.032,glass)}
+roundPiece(9.1,7.9,.79,.085,.085,.20,stone);for(let i=0;i<5;i++)leaf(9.1+(i-2)*.025,1.06,7.9,.035,.15,.025,(i-2)*.18);
+// Refine bedrooms with bedding, side tables and framed art.
+for(let [x,z,w,d,dir=1] of [[1.9,1.90,1.8,2,-1],[1.65,7.8,1.35,1.9],[1.80,12.42,1.35,1.9,1]]){const before=new Set(ground.children);box(x,z+dir*d*.20,w+.06,d*.49,.55,.045,linen,false,ground);for(let k of [-1,1]){box(x+k*w*.24,z-dir*d*.29,w*.42,.36,.57,.10,fabric,false,ground)}substitutions.find(e=>e.key==='bed'&&e.x===x&&e.z===z).old.push(...ground.children.filter(o=>!before.has(o)));let nx=x+w/2+.24;if(nx<3.6){box(nx,z-dir*d*.32,.40,.39,.10,.39,ginger,false,ground);roundPiece(nx,z-dir*d*.32,.49,.11,.11,.035,dark);slender(nx,z-dir*d*.32,.52,.24,.015,dark);roundPiece(nx,z-dir*d*.32,.75,.13,.13,.15,linen);}}
+// Exterior finishes assigned directly from outside faces in the A02/A03 wall trace.
+// Warm area-like downlights: shadow-casting spots supplement the existing lamps.
+const accentLights=[];function spot(x,z,y,tx,tz,ty,power,angle=.65){const l=new T.SpotLight(0xffdfb8,0,8,angle,.55,2);l.position.set(x,y,z);l.target.position.set(tx,ty,tz);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0002;l.shadow.normalBias=.018;l.shadow.radius=3;ground.add(l,l.target);accentLights.push({l,power});}
+spot(9.0,8.07,1.63,9.1,7.9,.78,28,.65);spot(12.85,10.8,1.51,12.1,10.5,.35,18,.65);spot(4.65,7.3,2.48,4.95,7.3,1.05,22,.55);spot(4.65,9.1,2.48,4.95,9.1,1.05,22,.55);
+// V58: matte black magnetic track system, coordinated with the existing opal-glass spheres.
+// I02 shows three aligned living-room ceiling points. Two near the sofa inform the track axis;
+// the third near the armchairs informs the reading track; the dining point informs the opal cascade. I03 informs the office track layout.
+const trackLights58=[];
+const trackBlack58=new T.MeshStandardMaterial({color:0x202123,metalness:.38,roughness:.58});
+const trackSlot58=new T.MeshStandardMaterial({color:0x08090a,metalness:.1,roughness:.85});
+function trackBox58(g,w,h,d,center,material=trackBlack58,name=''){
+ const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.position.copy(center);o.name=name;o.castShadow=true;g.add(o);return o;
+}
+function trackHead58(g,anchor,target,floor,index,power,axis){
+ // A small plug, swivel and black cylindrical spotlight with visibly recessed opal lens.
+ const plug=trackBox58(g,.031,.020,.068,anchor.clone().add(new T.Vector3(0,-.013,0)),trackBlack58,'magneticAdapter'+index);if(axis==='x')plug.rotation.y=Math.PI/2;
+ const dir=target.clone().sub(anchor).normalize(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,-1,0),dir);
+ const joint=new T.Mesh(new T.SphereGeometry(.021,12,8),trackBlack58);joint.position.copy(anchor).add(new T.Vector3(0,-.032,0));g.add(joint);
+ const pivot=joint.position.clone(),len=.125,radius=.035;
+ const body=new T.Mesh(new T.CylinderGeometry(radius,radius,len,24),trackBlack58);body.name='orientableSpot'+index;body.quaternion.copy(q);body.position.copy(pivot).addScaledVector(dir,len/2+.016);body.castShadow=true;g.add(body);
+ const lip=new T.Mesh(new T.CylinderGeometry(radius+.002,radius+.002,.011,24),trackSlot58);lip.quaternion.copy(q);lip.position.copy(pivot).addScaledVector(dir,len+.016);g.add(lip);
+ const lensMaterial=new T.MeshStandardMaterial({color:0xfff6e8,roughness:.32,emissive:0xffdbad,emissiveIntensity:0});
+ const lens=new T.Mesh(new T.CylinderGeometry(.026,.026,.004,24),lensMaterial);lens.quaternion.copy(q);lens.position.copy(pivot).addScaledVector(dir,len+.022);g.add(lens);
+ const l=new T.SpotLight(0xffdfb8,0,4.8,.40,.65,2);l.name='trackSpotLight'+index;l.position.copy(pivot).addScaledVector(dir,len+.029);l.target.position.copy(target);l.castShadow=false;g.add(l,l.target);trackLights58.push({l,lens:lensMaterial,power,floor});
+}
+function track58(name,center,length,axis,heads,floor){
+ const g=new T.Group();g.name=name;roof.add(g);
+ const width=.036,height=.043;
+ const rail=trackBox58(g,length,height,width,center,trackBlack58,'rail');
+ const slot=trackBox58(g,length-.014,.002,width*.56,center.clone().add(new T.Vector3(0,-height/2-.001,0)),trackSlot58,'magneticSlot');
+ if(axis==='z'){rail.rotation.y=Math.PI/2;slot.rotation.y=Math.PI/2;}
+ for(let i=0;i<heads.length;i++){
+  const [offset,tx,tz,ty,power]=heads[i];const mount=center.clone().add(new T.Vector3(axis==='x'?offset:0,-height/2,axis==='z'?offset:0));trackHead58(g,mount,new T.Vector3(tx,ty,tz),floor,i+1,power,axis);
+ }
+ return g;
+}
+// Ground floor: I02 aligned sofa points approx. (7.46,10.30), (10.49,10.30), reading point (12.29,10.30).
+// Track spans the two sofa points and uses the closest modeled rafters for mechanical suspension.
+const tvRailCenter58=new T.Vector3(8.975,3.10,10.30);
+const tvRail58=track58('tvMagneticSuspendedTrack',tvRailCenter58,3.20,'x',[
+ [-1.25,7.10,10.45,.45,38],[-.43,8.05,10.65,.45,40],[.43,10.2,11.15,.20,38],[1.25,11.1,10.4,.55,36]
+],0);
+for(const name of ['tvTrackPontonLeft','tvTrackPontonRight']){
+ const timber=roof.getObjectByName(name),down=new T.Vector3(0,0,1).applyQuaternion(timber.quaternion),along=new T.Vector3(0,1,0).applyQuaternion(timber.quaternion);
+ const contact=timber.position.clone().addScaledVector(along,(tvRailCenter58.z-timber.position.z-down.z*(timber.geometry.parameters.depth/2+.007))/along.z).addScaledVector(down,timber.geometry.parameters.depth/2);
+ const rosette=new T.Mesh(new T.BoxGeometry(.046,.060,.014),trackBlack58);rosette.name='pontonMount';rosette.position.copy(contact).addScaledVector(down,.007);rosette.quaternion.copy(timber.quaternion);tvRail58.add(rosette);
+ const lower=tvRailCenter58.y+.043/2,top=rosette.position.y-.007;
+ const cable=new T.Mesh(new T.CylinderGeometry(.0025,.0025,top-lower,12),trackBlack58);cable.name='suspensionCable';cable.position.set(rosette.position.x,(top+lower)/2,rosette.position.z);tvRail58.add(cable);
+}
+// V60: reading zone, where the sphere composition had been placed in V59.
+// This second suspended rail is parallel to the large east-facing window (constant x).
+const readingRailCenter60=new T.Vector3(12.0,3.10,10.30);
+const readingRail60=track58('readingMagneticSuspendedTrack',readingRailCenter60,2.40,'z',[
+ [-.78,11.20,9.65,.50,33],[0,11.75,10.85,.58,36],[.78,12.10,11.45,.40,33]
+],0);
+{
+ const timber=roof.getObjectByName('readingTrackPonton');
+ const down=new T.Vector3(0,0,1).applyQuaternion(timber.quaternion),along=new T.Vector3(0,1,0).applyQuaternion(timber.quaternion);
+ for(const z of [9.58,11.18]){
+  const contact=timber.position.clone().addScaledVector(along,(z-timber.position.z-down.z*(timber.geometry.parameters.depth/2+.007))/along.z).addScaledVector(down,timber.geometry.parameters.depth/2);
+  const rosette=new T.Mesh(new T.BoxGeometry(.046,.060,.014),trackBlack58);rosette.name='pontonMount';rosette.position.copy(contact).addScaledVector(down,.007);rosette.quaternion.copy(timber.quaternion);readingRail60.add(rosette);
+  const lower=readingRailCenter60.y+.043/2,top=rosette.position.y-.007;
+  const cable=new T.Mesh(new T.CylinderGeometry(.0025,.0025,top-lower,12),trackBlack58);cable.name='suspensionCable';cable.position.set(rosette.position.x,(top+lower)/2,rosette.position.z);readingRail60.add(cable);
+ }
+}
+// V59: I03 shows two aligned points in office 1 (z≈1.83,3.83 m), three in office 2
+// (z≈9.20,11.20,13.11 m). Coordinates translated from the PDF's 1:50 plan into model space.
+// Aesthetics: slim continuous rails centered on the intervals, not a series of separate fittings.
+// The electrical feeds are references, not individual physical track head or anchorage requirements.
+const officeRidge58=roof.getObjectByName('officeRidgeBeam');
+const officeRailY58=officeRidge58.position.y-officeRidge58.geometry.parameters.depth/2-.043/2;
+track58('office1MagneticSurfaceTrack',new T.Vector3(officeRidge58.position.x,officeRailY58,2.83),2.70,'z',[
+ [-1.00,2.6,2.4,3.76,39],[0,1.25,2.85,3.72,31],[1.00,3.5,3.65,3.1,31]
+],1);
+track58('office2MagneticSurfaceTrack',new T.Vector3(officeRidge58.position.x,officeRailY58,11.155),4.30,'z',[
+ [-1.72,1.25,9.3,3.67,25],[-.57,2.6,10.8,3.76,35],[.57,3.4,11.85,3.45,25],[1.72,2.7,12.9,3.1,22]
+],1);
+
+const quality=document.querySelector('#quality'),visualStatus=document.querySelector('#visualStatus');let composer=null,gtao=null,fxFailed=false,fxReady=false;
+function resizeFX(){if(composer){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}}
+function drawScene(dt=0){if(renderer.xr.isPresenting){renderer.render(scene,camera);return;}if(composer&&Number(quality.value)>1&&!fxFailed){try{composer.render(dt);return;}catch(err){console.warn('Postprocesado desactivado',err);fxFailed=true;visualStatus.textContent='PBR y sombras · efectos avanzados no disponibles';renderer.setRenderTarget(null);}}renderer.render(scene,camera);}
+quality.onchange=()=>{const q=Number(quality.value),dpr=window.devicePixelRatio||1;renderer.setPixelRatio(q===1?Math.min(dpr,1):q===2?Math.min(Math.max(dpr,1.25),1.6):Math.min(Math.max(dpr,1.75),2.5));renderer.setSize(innerWidth,innerHeight);const size=Math.min(renderer.capabilities.maxTextureSize,q===1?1024:q===2?4096:8192);sun.shadow.mapSize.set(size,size);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}for(const {l} of accentLights){l.castShadow=q>1;l.shadow.mapSize.set(q===3?2048:1024,q===3?2048:1024);if(l.shadow.map){l.shadow.map.dispose();l.shadow.map=null;}}if(gtao){gtao.updateGtaoMaterial({radius:.28,samples:q===3?24:12});gtao.updatePdMaterial({radius:5,samples:q===3?24:12});}resizeFX();shadowDirty=true;visualStatus.textContent=q===1?'Modo rápido · sin oclusión ambiental':fxReady&&!fxFailed?'PBR · GTAO · sombras '+size+'²':'PBR · sombras '+size+'² · efectos en carga';};
+async function loadFX(){try{const [{EffectComposer},{RenderPass},{GTAOPass},{OutputPass}]=await Promise.all([import('three/addons/postprocessing/EffectComposer.js'),import('three/addons/postprocessing/RenderPass.js'),import('three/addons/postprocessing/GTAOPass.js'),import('three/addons/postprocessing/OutputPass.js')]);const target=new T.WebGLRenderTarget(innerWidth,innerHeight,{type:T.HalfFloatType,samples:Math.min(4,renderer.capabilities.maxSamples||0)});composer=new EffectComposer(renderer,target);composer.addPass(new RenderPass(scene,camera));gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);gtao.output=GTAOPass.OUTPUT.Default;gtao.blendIntensity=.72;gtao.updateGtaoMaterial({radius:.28,distanceExponent:1.5,thickness:.8,scale:1,samples:12,screenSpaceRadius:false});gtao.updatePdMaterial({radius:5,samples:12});composer.addPass(gtao);composer.addPass(new OutputPass());fxReady=true;quality.onchange();}catch(e){console.warn(e);fxFailed=true;visualStatus.textContent='PBR · postprocesado opcional no disponible';}}
+document.querySelector('#lightMode').onchange=()=>{shadowDirty=true;};
+const shots={living:[6.75,1.62,10.25,9.1,1.43,12.65,0],dining:[6.8,1.62,9.55,9.1,1.25,7.9,0],kitchen:[6.6,1.55,8.7,8.7,2.0,4.6,0],reading:[10.85,1.58,9.45,12.35,.95,10.5,0],bed:[3.7,1.60,2.8,1.9,.95,1.90,0],office:[3.7,4.57,3.85,2.6,3.9,2.4,1]};
+document.querySelector('#shot').onchange=e=>{const a=shots[e.target.value];if(!a)return;if(tour)endTour(false);mode=false;level=a[6];pos.set(a[0],a[1],a[2]);camera.position.copy(pos);camera.lookAt(a[3],a[4],a[5]);const er=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=er.y;pitch=er.x;update();e.target.value='';};
+document.querySelector('#photo').onclick=()=>{drawScene(0);try{const a=document.createElement('a');a.download='Quintes_V62_'+Date.now()+'.png';a.href=renderer.domElement.toDataURL('image/png');a.click();}catch(e){visualStatus.textContent='No se pudo guardar la captura.';}};
+if(matchMedia("(pointer:coarse)").matches)quality.value="1";quality.onchange();let fxRequested=false;function requestFX(){if(!fxRequested&&Number(quality.value)>1){fxRequested=true;loadFX();}}quality.addEventListener("change",requestFX);requestFX();
+update();renderer.setAnimationLoop(tick);
+
+// V56: actual external GLB and PBR assets. No changes to the architecture or collision geometry.
+const ASSETS53={"wc":{"path":"models/wc.glb","url":"https://cdn.mint.gg/owned-artifacts/32746877d863058dab3257abae7a614874c94edc5da59a8afcab4e295ae0ed52","source":"https://mint.gg/free-3d-models/wall-mounted-toilet","license":"CC0-1.0","kind":"glb"},"vanity":{"path":"models/vanity.glb","url":"https://cdn.mint.gg/owned-artifacts/42e8a2c456a47e0a19520e146522a9937aff7b6c9971aef6d8427d0fc8fff960","source":"https://mint.gg/free-3d-models/wooden-bathroom-vanity","license":"CC0-1.0","kind":"glb"},"sofa":{"path":"models/sofa.glb","url":"https://cdn.mint.gg/owned-artifacts/f1f7c923436819e6b5b1126294127dc9a7738f69599c15080b4e4c28db3a6277","source":"https://mint.gg/free-3d-models/modern-gray-sofa","license":"CC0-1.0","kind":"glb"},"chair":{"path":"models/chair.glb","url":"https://cdn.mint.gg/owned-artifacts/89ffe4f75269ff5171f17dc25fa1fd1eba88c22a0a1c57f2d0e73e8347214396","source":"https://mint.gg/free-3d-models/upholstered-dining-chair","license":"CC0-1.0","kind":"glb"},"bed":{"path":"models/bed.glb","url":"https://cdn.mint.gg/owned-artifacts/730c40081716b12f9a7766a5b7a90cb800f14b50db41fa583c8942bf9f780e98","source":"https://mint.gg/free-3d-models/double-bed-with-headboard","license":"CC0-1.0","kind":"glb"},"floorlamp":{"path":"models/floorlamp.glb","url":"https://cdn.mint.gg/owned-artifacts/65c8bb0a8386fbb3398fba39a65fb52b7163667610d7074b5ca606fb1df8128e","source":"https://mint.gg/free-3d-models/modern-floor-lamp","license":"CC0-1.0","kind":"glb"},"floor_diff":{"path":"textures/floor_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"floor_nor_gl":{"path":"textures/floor_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"floor_rough":{"path":"textures/floor_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"ceiling_diff":{"path":"textures/ceiling_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_diff_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"ceiling_nor_gl":{"path":"textures/ceiling_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"ceiling_rough":{"path":"textures/ceiling_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_rough_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"wall_diff":{"path":"textures/wall_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"wall_nor_gl":{"path":"textures/wall_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"wall_rough":{"path":"textures/wall_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"facade_diff":{"path":"textures/facade_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_diff_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"facade_nor_gl":{"path":"textures/facade_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"facade_rough":{"path":"textures/facade_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_rough_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"sky":{"path":"textures/sky.hdr","url":"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/farmland_overcast_1k.hdr","source":"https://polyhaven.com/a/farmland_overcast","license":"CC0-1.0","kind":"hdr"}};
+const report53=document.querySelector('#assetReport'), log53=document.querySelector('#assetLog'), status53=document.querySelector('#assetStatus');
+document.querySelector('#assetDetails').onclick=()=>report53.open=!report53.open;
+const state53={};
+function assetState53(k,state,detail=''){state53[k]={state,detail};const keys=Object.keys(ASSETS53),ok=keys.filter(k=>state53[k]?.state==='ok').length,bad=keys.filter(k=>state53[k]?.state==='fallback').length;status53.textContent=`GLB/PBR: ${ok}/${keys.length} cargados · ${bad} no disponibles${ok+bad<keys.length?' · cargando…':''}`;log53.replaceChildren(...keys.map(k=>{const el=document.createElement('div');el.textContent=k+': '+(state53[k]?.state==='ok'?'cargado ('+state53[k].detail+')':state53[k]?.state==='fallback'?'no disponible; recurso provisional':'pendiente');return el;}));}
+async function bytes53(k){const a=ASSETS53[k];let err;for(const url of [new URL(a.path,location.href).href,a.url]){const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),18000);try{const r=await fetch(url,{signal:abort.signal,cache:'force-cache'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.arrayBuffer(),b=new Uint8Array(data);if(a.kind==='glb'&&(b.length<20||String.fromCharCode(...b.slice(0,4))!=='glTF'))throw Error('no GLB');if(a.kind==='jpg'&&(b[0]!==255||b[1]!==216))throw Error('no JPG');if(a.kind==='hdr'&&String.fromCharCode(...b.slice(0,10)).indexOf('#?')!==0)throw Error('no HDR');return {data,origin:url===a.url?'biblioteca':'local'};}catch(e){err=e;}finally{clearTimeout(timer)}}throw err;}
+async function model53(k,loader){try{const {data,origin}=await bytes53(k);const gltf=await loader.parseAsync(data,'');const root=gltf.scene;root.updateMatrixWorld(true);const bbox=new T.Box3().setFromObject(root);const dims=bbox.getSize(new T.Vector3());if(Math.min(dims.x,dims.y,dims.z)<.00001||!Number.isFinite(dims.length()))throw Error('modelo vacío');const placed=[];for(const a of substitutions.filter(a=>a.key===k)){const item=root.clone(true), holder=new T.Group();holder.add(item);const scale=Math.min(a.w/dims.x,a.h/dims.y,a.d/dims.z);item.scale.multiplyScalar(scale);holder.rotation.y=a.rot;holder.updateMatrixWorld(true);const b=new T.Box3().setFromObject(holder),c=b.getCenter(new T.Vector3());holder.position.set(a.x-c.x,a.y-b.min.y,a.z-c.z);if(a.anchor){const {axis,side,value}=a.anchor;holder.position[axis]=value-b[side][axis];}holder.name='V56 GLB '+k;holder.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});placed.push([a,holder]);}for(const [a,holder] of placed){a.g.add(holder);a.old.forEach(o=>o.visible=false);}shadowDirty=true;assetState53(k,'ok',origin);}catch(e){console.warn('V56 modelo',k,e);assetState53(k,'fallback');}}
+async function tex53(k,repeatX,repeatY){try{const {data,origin}=await bytes53(k);const url=URL.createObjectURL(new Blob([data],{type:'image/jpeg'}));try{const t=await new T.TextureLoader().loadAsync(url);t.colorSpace=k.endsWith('_diff')?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeatX,repeatY);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());assetState53(k,'ok',origin);return t;}finally{URL.revokeObjectURL(url)}}catch(e){console.warn('V56 textura',k,e);assetState53(k,'fallback');return null;}}
+function finishDiffuse54(source,key){
+ const src=source.image,c=surfaceCanvas(Math.min(1024,Math.max(src.width,src.height))),ctx=c.getContext('2d');
+ ctx.drawImage(src,0,0,c.width,c.height);const im=ctx.getImageData(0,0,c.width,c.height),p=im.data;
+ for(let i=0;i<p.length;i+=4){const l=.2126*p[i]+.7152*p[i+1]+.0722*p[i+2];
+  if(key==='wall'||key==='facade'){const v=248+7*l/255;p[i]=p[i+1]=p[i+2]=v;}
+  else{const v=233+21*l/255;p[i]=v+2+.09*(p[i]-l);p[i+1]=v+.09*(p[i+1]-l);p[i+2]=v-3+.09*(p[i+2]-l);}
+ }ctx.putImageData(im,0,0);
+ if(key==='ceiling'){const rnd=random(5410),n=c.width;for(let i=0;i<760;i++){const x=rnd()*n,y=rnd()*n,h=n*(.2+.65*rnd()),w=(rnd()-.5)*8;ctx.strokeStyle=`rgba(119,104,86,${.018+.042*rnd()})`;ctx.lineWidth=.4+.9*rnd();ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+w,y+h*.32,x-w*.45,y+h*.7,x+w*.25,y+h);ctx.stroke();}}
+ const t=texture(c);t.repeat.copy(source.repeat);return t;
+}
+async function surface53(key,m,rx,ry,rough,normalStrength){
+ const [diff,nor,r]=await Promise.all(['diff','nor_gl','rough'].map(ch=>tex53(key+'_'+ch,rx,ry)));
+ if(diff){if(key==='wall'||key==='ceiling'||key==='facade'){try{m.map=finishDiffuse54(diff,key);diff.dispose();}catch(e){console.warn('Se conserva el acabado local',key,e);}m.color.set(key==='wall'?RAL9010:key==='facade'?BEISSIER_31409:0xffffff);}else{m.map=diff;m.color.set(0xffffff);}}
+ if(nor){m.normalMap=nor;m.normalScale.set(normalStrength,normalStrength);m.bumpMap=null;}
+ if(r){m.roughnessMap=r;m.roughness=rough;}if(key==='wall'){paintedCeiling.map=m.map;paintedCeiling.bumpMap=m.bumpMap;paintedCeiling.normalMap=m.normalMap;paintedCeiling.normalScale.copy(m.normalScale);paintedCeiling.roughnessMap=m.roughnessMap;paintedCeiling.roughness=m.roughness;paintedCeiling.emissiveMap=m.map;paintedCeiling.needsUpdate=true;}if(key==='ceiling')m.emissiveMap=m.map;m.needsUpdate=true;shadowDirty=true;
+}
+async function sky53(){try{const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');const {data,origin}=await bytes53('sky');const url=URL.createObjectURL(new Blob([data]));try{const hdr=await new RGBELoader().loadAsync(url);hdr.mapping=T.EquirectangularReflectionMapping;const pmrem=new T.PMREMGenerator(renderer);const next=pmrem.fromEquirectangular(hdr);scene.environment=next.texture;hdr.dispose();pmrem.dispose();env.dispose();assetState53('sky','ok',origin);}finally{URL.revokeObjectURL(url)}}catch(e){console.warn('V56 HDRI',e);assetState53('sky','fallback');}}
+async function loadAssets53(){assetState53('wc','pending');let loader;try{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');loader=new GLTFLoader();}catch(e){for(const k of ['wc','vanity','sofa','chair','bed','floorlamp'])assetState53(k,'fallback');}const tasks=[()=>surface53('floor',floor,1.44/1.7,2.45/1.7,.58,.35),()=>surface53('ceiling',ceiling,1.44/1.8,2.45/1.8,.86,.10),()=>surface53('wall',white,1,1,.95,.07),()=>surface53('facade',facade,1,1,.95,.16),()=>sky53(),...(loader?['wc','vanity','sofa','chair','bed','floorlamp'].map(k=>()=>model53(k,loader)):[])];let i=0;async function worker(){while(i<tasks.length){const j=i++;try{await tasks[j]();}catch(e){console.warn(e);}}}await Promise.all([worker(),worker(),worker()]);}
+loadAssets53();
+</script></body></html>
