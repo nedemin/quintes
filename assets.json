@@ -166,5 +166,13 @@
     "license": "Original, incluida con la visualización",
     "kind": "jpg",
     "localOnly": true
+  },
+  "imac": {
+    "path": "models/imac_2021.glb",
+    "source": "https://sketchfab.com/3d-models/imac-2021-304cb06ffb554883a7a642b2b56754c1",
+    "author": "DatSketch",
+    "license": "CC-BY-4.0",
+    "kind": "glb",
+    "localOnly": true
   }
 }
