@@ -1,8 +1,8 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asturias · Visita 3D V70 · GLB/PBR</title><style>body{margin:0;background:#b9c9d1;font:14px system-ui;color:#fff;overflow:hidden}canvas{display:block}#ui{position:absolute;top:15px;left:15px;background:#202927e8;padding:15px;border-radius:12px;max-width:330px}button{background:#fff;color:#26332e;border:0;border-radius:6px;padding:10px;margin:4px;cursor:pointer}#hint{position:absolute;bottom:15px;left:15px;background:#202927dd;padding:10px;border-radius:8px}#touch{position:absolute;bottom:65px;right:15px;display:grid;grid-template-columns:repeat(3,48px)}#touch button{touch-action:none}#cross{position:absolute;left:50%;top:50%;pointer-events:none;color:white}small{color:#cbd7d1}#lighting{margin-top:12px;border-top:1px solid #ffffff30;padding-top:10px}#lighting input{width:100%;accent-color:#e8bc78}#timeRow{display:flex;justify-content:space-between;align-items:center}#timeMarks{display:flex;justify-content:space-between;font-size:11px;color:#cbd7d1}#lighting button{padding:5px 8px;font-size:11px}#ui{z-index:2}#hint{pointer-events:none}@media(max-width:600px){#ui{max-width:260px;padding:10px;top:8px;left:8px}#hint{font-size:11px;max-width:65%}}#tourLabel{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);width:min(440px,78vw);background:#17221eea;padding:16px 20px;border-radius:12px;pointer-events:none;opacity:0;transition:opacity .45s}#tourLabel.show{opacity:1}#tourLabel h2{margin:4px 0;font-size:23px}#tourLabel p{margin:5px 0;color:#e5e9e3}#tourProgress{height:3px;background:#ffffff30;margin-top:12px}#tourBar{height:100%;background:#e8bc78;width:0}#tourStart{background:#e8bc78;font-weight:bold}body.touring #touch,body.touring #hint,body.touring #cross{display:none!important}canvas{touch-action:none}#welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(120deg,#172b25f5,#30463cdb);padding:24px;box-sizing:border-box;overflow:auto}#welcome[hidden]{display:none}#welcome article{width:min(490px,100%);box-sizing:border-box;padding:32px;border:1px solid #ffffff35;border-radius:20px;background:#17241f;color:#fff;box-shadow:0 20px 70px #0005}#welcome h1{font-size:clamp(28px,6vw,48px);line-height:1.05;margin:18px 0}#welcome p{line-height:1.5;color:#d4ded7}#welcome .primary{background:#e8bc78;width:100%;margin:12px 0;font-weight:700;font-size:17px}#levelSelect{padding:9px;border-radius:7px;max-width:100%}#touch{z-index:4}#touch button{min-height:44px;user-select:none}#ui{max-height:65dvh;overflow:auto}#ui.collapsed #tools{display:none}#toggleTools{float:right;padding:5px 9px}#hint{max-width:55vw}@media(pointer:coarse){#cross{display:none!important}#touch{bottom:18px;right:12px}#hint{bottom:12px;max-width:42vw}#ui{max-width:calc(100vw - 32px);max-height:48dvh}#tourLabel{bottom:12px;width:75vw}button,select{min-height:40px}}@media(pointer:fine){#touch{display:none}} #vrButton{position:absolute!important;right:16px!important;bottom:16px!important;left:auto!important;top:auto!important;background:#e8bc78!important;color:#26332e!important;border:0!important;border-radius:999px!important;padding:12px 18px!important;font:700 14px system-ui!important;opacity:.96!important;z-index:25!important}body.xr #welcome{display:none!important}</style></head><body><section id="welcome"><article><small>VISITA 3D</small><h1>Asturias<br>Vivienda contemporánea</h1><p><strong>319,09 m²</strong> útiles · 3 dormitorios · 2 despachos</p><button class="primary" id="welcomeStart">Comenzar visita</button><button id="welcomeFree">Explorar libremente</button></article></section><div id="ui"><button id="toggleTools" aria-label="Mostrar u ocultar controles">☰</button><b>ASTURIAS / V70 · GLB/PBR</b><br><small>A01–A03 · 319,09 m² útiles</small><br><div id="tools"><button id="mode">Casa de muñecas</button><button id="level" hidden>Planta baja</button><select id="levelSelect" aria-label="Seleccionar planta"><option value="-1">Sótano</option><option value="0">Planta baja</option><option value="1">Bajocubierta</option><option value="2">Tres plantas</option></select><button id="exterior">Exterior</button><button id="reset">Entrada</button><button id="tourStart">Iniciar visita / Start Tour</button><button id="mute" aria-pressed="false">Silenciar música</button><label>Calidad <select id="quality"><option value="1">Fluida</option><option value="2" selected>Cine · escritorio</option><option value="3">Ultra · GPU potente</option></select></label><small id="visualStatus">Preparando materiales…</small><small id="assetStatus" style="display:block;color:#f1d0a0;margin:6px 0" role="status">Recursos GLB/PBR pendientes</small><button id="assetDetails" type="button">Estado de recursos</button><details id="assetReport"><summary>Detalle de carga</summary><div id="assetLog" style="font-size:11px;overflow-wrap:anywhere"></div></details><label>Vista <select id="shot"><option value="">Elegir encuadre</option><option value="living">Salón y TV</option><option value="dining">Comedor</option><option value="kitchen">Cocina</option><option value="sink">Fregadero</option><option value="appliances">Electrodomésticos</option><option value="kitchenCorner">Encuentro de armarios</option><option value="peninsula">Península</option><option value="reading">Zona de lectura</option><option value="bed">Dormitorio principal</option><option value="office">Despacho</option><option value="facade">Fachada de entrada</option><option value="porch">Porche</option><option value="garageOutside">Portón desde rampa</option><option value="puma">Puma en la rampa</option></select></label><button id="photo">Guardar imagen</button><div id="status">Primera persona · pulsa en la escena</div><div id="lighting"><div id="timeRow"><b>Hora del día</b><output id="timeValue">10:00</output></div><input id="daytime" aria-label="Hora del día" type="range" min="7" max="24" step="0.05" value="10"><div id="timeMarks"><span>07:00</span><span>Mediodía</span><span>Ocaso</span><span>00:00</span></div><button data-time="8">Mañana</button><button data-time="19.5">Atardecer</button><button data-time="23">Noche</button><small id="lightState"></small><br><label>Iluminación interior y exterior <select id="lightMode"><option value="auto">Automática</option><option value="on">Encendida</option><option value="off">Apagada</option></select></label></div></div></div><section id="tourLabel" aria-live="polite"><small id="tourCount"></small><h2 id="tourName"></h2><p id="tourArea"></p><p id="tourPoint"></p><div id="tourProgress"><div id="tourBar"></div></div></section><div id="cross">+</div><div id="hint">WASD / flechas · ratón · Esc libera el cursor · arrastra para mirar en móvil · Quest 2: botón Entrar en VR</div><div id="touch"><span></span><button data-k="w">▲</button><span></span><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div><style>#ui{backdrop-filter:blur(16px);background:#172420d9;max-width:345px}#tools select{border:1px solid #ffffff45;border-radius:6px;padding:7px;background:#23332d;color:#fff}#visualStatus{display:block;color:#cad9cc;font-size:11px;margin:6px 0}#errorBox{position:fixed;inset:auto 16px 16px;z-index:30;background:#42251e;color:white;padding:16px;border-radius:10px;display:none}body.photo #ui,body.photo #hint,body.photo #cross,body.photo #touch,body.photo #tourLabel{display:none!important}</style><div id="errorBox" role="alert"></div><script>window.addEventListener('error',function(e){if(!document.querySelector('canvas')){const b=document.querySelector('#errorBox');b.style.display='block';b.textContent='No se pudo iniciar el visor. Comprueba WebGL 2 y la conexión a Internet.';}});</script><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script type="module">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Asturias · Visita 3D V76 · GLB/PBR</title><style>body{margin:0;background:#b9c9d1;font:14px system-ui;color:#fff;overflow:hidden}canvas{display:block}#ui{position:absolute;top:15px;left:15px;background:#202927e8;padding:15px;border-radius:12px;max-width:330px}button{background:#fff;color:#26332e;border:0;border-radius:6px;padding:10px;margin:4px;cursor:pointer}#hint{position:absolute;bottom:15px;left:15px;background:#202927dd;padding:10px;border-radius:8px}#touch{position:absolute;bottom:65px;right:15px;display:grid;grid-template-columns:repeat(3,48px)}#touch button{touch-action:none}#cross{position:absolute;left:50%;top:50%;pointer-events:none;color:white}small{color:#cbd7d1}#lighting{margin-top:12px;border-top:1px solid #ffffff30;padding-top:10px}#lighting input{width:100%;accent-color:#e8bc78}#timeRow{display:flex;justify-content:space-between;align-items:center}#timeMarks{display:flex;justify-content:space-between;font-size:11px;color:#cbd7d1}#lighting button{padding:5px 8px;font-size:11px}#ui{z-index:2}#hint{pointer-events:none}@media(max-width:600px){#ui{max-width:260px;padding:10px;top:8px;left:8px}#hint{font-size:11px;max-width:65%}}#tourLabel{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);width:min(440px,78vw);background:#17221eea;padding:16px 20px;border-radius:12px;pointer-events:none;opacity:0;transition:opacity .45s}#tourLabel.show{opacity:1}#tourLabel h2{margin:4px 0;font-size:23px}#tourLabel p{margin:5px 0;color:#e5e9e3}#tourProgress{height:3px;background:#ffffff30;margin-top:12px}#tourBar{height:100%;background:#e8bc78;width:0}#tourStart{background:#e8bc78;font-weight:bold}body.touring #touch,body.touring #hint,body.touring #cross{display:none!important}canvas{touch-action:none}#welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(120deg,#172b25f5,#30463cdb);padding:24px;box-sizing:border-box;overflow:auto}#welcome[hidden]{display:none}#welcome article{width:min(490px,100%);box-sizing:border-box;padding:32px;border:1px solid #ffffff35;border-radius:20px;background:#17241f;color:#fff;box-shadow:0 20px 70px #0005}#welcome h1{font-size:clamp(28px,6vw,48px);line-height:1.05;margin:18px 0}#welcome p{line-height:1.5;color:#d4ded7}#welcome .primary{background:#e8bc78;width:100%;margin:12px 0;font-weight:700;font-size:17px}#levelSelect{padding:9px;border-radius:7px;max-width:100%}#touch{z-index:4}#touch button{min-height:44px;user-select:none}#ui{max-height:65dvh;overflow:auto}#ui.collapsed #tools{display:none}#toggleTools{float:right;padding:5px 9px}#hint{max-width:55vw}@media(pointer:coarse){#cross{display:none!important}#touch{bottom:18px;right:12px}#hint{bottom:12px;max-width:42vw}#ui{max-width:calc(100vw - 32px);max-height:48dvh}#tourLabel{bottom:12px;width:75vw}button,select{min-height:40px}}@media(pointer:fine){#touch{display:none}} #vrButton{position:absolute!important;right:16px!important;bottom:16px!important;left:auto!important;top:auto!important;background:#e8bc78!important;color:#26332e!important;border:0!important;border-radius:999px!important;padding:12px 18px!important;font:700 14px system-ui!important;opacity:.96!important;z-index:25!important}body.xr #welcome{display:none!important}</style></head><body><section id="welcome"><article><small>VISITA 3D</small><h1>Asturias<br>Vivienda contemporánea</h1><p><strong>319,09 m²</strong> útiles · 3 dormitorios · 2 despachos</p><button class="primary" id="welcomeStart">Comenzar visita</button><button id="welcomeFree">Explorar libremente</button></article></section><div id="ui"><button id="toggleTools" aria-label="Mostrar u ocultar controles">☰</button><b>ASTURIAS / V76 · GLB/PBR</b><br><small>A01–A03 · 319,09 m² útiles</small><br><div id="tools"><button id="mode">Casa de muñecas</button><button id="level" hidden>Planta baja</button><select id="levelSelect" aria-label="Seleccionar planta"><option value="-1">Sótano</option><option value="0">Planta baja</option><option value="1">Bajocubierta</option><option value="2">Tres plantas</option></select><button id="exterior">Exterior</button><button id="reset">Entrada</button><button id="tourStart">Iniciar visita / Start Tour</button><button id="mute" aria-pressed="false">Silenciar música</button><label>Calidad <select id="quality"><option value="1">Fluida</option><option value="2" selected>Cine · escritorio</option><option value="3">Ultra · GPU potente</option></select></label><small id="visualStatus">Preparando materiales…</small><small id="assetStatus" style="display:block;color:#f1d0a0;margin:6px 0" role="status">Recursos GLB/PBR pendientes</small><button id="assetDetails" type="button">Estado de recursos</button><details id="assetReport"><summary>Detalle de carga</summary><div id="assetLog" style="font-size:11px;overflow-wrap:anywhere"></div></details><label>Vista <select id="shot"><option value="">Elegir encuadre</option><option value="living">Salón y TV</option><option value="dining">Comedor</option><option value="kitchen">Cocina</option><option value="sink">Fregadero</option><option value="appliances">Electrodomésticos</option><option value="kitchenCorner">Encuentro de armarios</option><option value="peninsula">Península</option><option value="reading">Zona de lectura</option><option value="bed">Dormitorio principal</option><option value="office">Despacho</option><option value="facade">Fachada de entrada</option><option value="porch">Porche</option><option value="garageOutside">Portón desde rampa</option><option value="puma">Puma en la rampa</option><option value="finca">Entrada a la finca</option><option value="camino">Camino exterior</option><option value="acceso">Acceso asfaltado</option><option value="parcela">Vista de toda la parcela</option></select></label><button id="photo">Guardar imagen</button><div id="status">Primera persona · pulsa en la escena</div><div id="lighting"><div id="timeRow"><b>Hora del día</b><output id="timeValue">10:00</output></div><input id="daytime" aria-label="Hora del día" type="range" min="7" max="24" step="0.05" value="10"><div id="timeMarks"><span>07:00</span><span>Mediodía</span><span>Ocaso</span><span>00:00</span></div><button data-time="8">Mañana</button><button data-time="19.5">Atardecer</button><button data-time="23">Noche</button><small id="lightState"></small><br><label>Iluminación interior y exterior <select id="lightMode"><option value="auto">Automática</option><option value="on">Encendida</option><option value="off">Apagada</option></select></label></div></div></div><section id="tourLabel" aria-live="polite"><small id="tourCount"></small><h2 id="tourName"></h2><p id="tourArea"></p><p id="tourPoint"></p><div id="tourProgress"><div id="tourBar"></div></div></section><div id="cross">+</div><div id="hint">WASD / flechas · ratón · Esc libera el cursor · arrastra para mirar en móvil · Quest 2: botón Entrar en VR</div><div id="touch"><span></span><button data-k="w">▲</button><span></span><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div><style>#ui{backdrop-filter:blur(16px);background:#172420d9;max-width:345px}#tools select{border:1px solid #ffffff45;border-radius:6px;padding:7px;background:#23332d;color:#fff}#visualStatus{display:block;color:#cad9cc;font-size:11px;margin:6px 0}#errorBox{position:fixed;inset:auto 16px 16px;z-index:30;background:#42251e;color:white;padding:16px;border-radius:10px;display:none}body.photo #ui,body.photo #hint,body.photo #cross,body.photo #touch,body.photo #tourLabel{display:none!important}</style><div id="errorBox" role="alert"></div><script>window.addEventListener('error',function(e){if(!document.querySelector('canvas')){const b=document.querySelector('#errorBox');b.style.display='block';b.textContent='No se pudo iniciar el visor. Comprueba WebGL 2 y la conexión a Internet.';}});</script><script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script><script type="module">
 import * as T from 'three';
 import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
-const scene=new T.Scene();scene.background=new T.Color(0xc5d5df);scene.fog=new T.Fog(0xc5d5df,35,100);const renderer=new T.WebGLRenderer({antialias:true,powerPreference:"high-performance",alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');document.body.appendChild(renderer.domElement);const vrButton=VRButton.createButton(renderer,{optionalFeatures:['local-floor']});vrButton.id='vrButton';vrButton.textContent='Entrar en VR';document.body.appendChild(vrButton);const camera=new T.PerspectiveCamera(58,innerWidth/innerHeight,.04,150);camera.rotation.order='YXZ';const xrRig=new T.Group();scene.add(xrRig);xrRig.add(camera);
+const scene=new T.Scene();scene.background=new T.Color(0xc5d5df);scene.fog=new T.Fog(0xc5d5df,35,100);const renderer=new T.WebGLRenderer({antialias:true,powerPreference:"high-performance",alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');document.body.appendChild(renderer.domElement);const vrButton=VRButton.createButton(renderer,{optionalFeatures:['local-floor']});vrButton.id='vrButton';vrButton.textContent='Entrar en VR';document.body.appendChild(vrButton);const camera=new T.PerspectiveCamera(58,innerWidth/innerHeight,.04,150);camera.rotation.order='YXZ';const xrRig=new T.Group();scene.add(xrRig);xrRig.add(camera);
 const basement=new T.Group(),ground=new T.Group(),upper=new T.Group(),roof=new T.Group(),garden=new T.Group();scene.add(basement,ground,upper,roof,garden);const controllerModelFactory=new XRControllerModelFactory();const controller1=renderer.xr.getController(0),controller2=renderer.xr.getController(1),controllerGrip1=renderer.xr.getControllerGrip(0),controllerGrip2=renderer.xr.getControllerGrip(1);controllerGrip1.add(controllerModelFactory.createControllerModel(controllerGrip1));controllerGrip2.add(controllerModelFactory.createControllerModel(controllerGrip2));const rayGeometry=new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(0,0,-1)]),rayMaterial=new T.LineBasicMaterial({color:0xe8bc78,transparent:true,opacity:.8});[controller1,controller2].forEach(c=>{const ray=new T.Line(rayGeometry,rayMaterial);ray.name='ray';ray.scale.z=3.5;c.add(ray);xrRig.add(c);});xrRig.add(controllerGrip1,controllerGrip2);let group=ground;const coll=[];const mat=(c,r=.85,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});const RAL9010=0xf1ece1;const white=mat(RAL9010),dark=mat(0x383e42),steel=mat(0xa6a9a8,.32,.75),beige=mat(0xc9bca9),ginger=mat(0xa99279),stone=mat(0xe4ded0),black=mat(0x151719),glass=new T.MeshPhysicalMaterial({color:0xbad9e2,transparent:true,opacity:.19,roughness:.13,depthWrite:false,side:T.DoubleSide});
 // Procedural PBR surfaces. The patterns are embedded in this HTML, not manufacturer scans.
 function random(seed){return ()=>((seed=seed*16807%2147483647)/2147483647)}
@@ -54,7 +54,78 @@ const facadeFacesUpper=new Map([
 ]);
 function finishOuter(o,face){const materials=Array(6).fill(white);materials[face]=facade;o.material=materials;return o;}
 function finishSlabEdges(o,faces){const materials=Array(6).fill(o.material);for(const face of faces)materials[face]=facade;o.material=materials;return o;}
-function segment(x1,z1,x2,z2,y,h,t,open=[],exteriorFace=null){let horizontal=Math.abs(z2-z1)<.001,L=horizontal?x2-x1:z2-z1;let at=0;function part(a,b,base,height,m=white,solid=true){if(b-a<.001||height<=0)return;let x=horizontal?x1+(a+b)/2:x1,z=horizontal?z1:z1+(a+b)/2;const o=box(x,z,horizontal?b-a:t,horizontal?t:b-a,base,height,m,solid);if(m===white&&exteriorFace!==null)finishOuter(o,exteriorFace);}for(let [a,b,sill,head,type] of open){part(at,a,y,h);part(a,b,y,sill);part(a,b,y+head,h-head);if(type==='garage'){const panel=mat(0x45494c,.68,.25), seam=mat(0x292d30,.85), frame=mat(0x383c40,.65,.25);const H=head-sill, row=H/5, base=y+sill, edge=.065;for(let i=0;i<4;i++){part(a+edge,b-edge,base+i*row+.008,row-.016,panel,false);part(a+edge,b-edge,base+i*row,.008,seam,false);}const top=base+4*row, rim=.085, gap=.11, pane=(b-a-2*edge-2*rim-2*gap)/3;part(a+edge,b-edge,top,rim,panel,false);part(a+edge,b-edge,top+row-rim,rim,panel,false);let start=a+edge+rim;part(a+edge,start,top+rim,row-2*rim,panel,false);for(let i=0;i<3;i++){let l=start+i*(pane+gap),r=l+pane;part(l,r,top+rim,row-2*rim,glass,false);if(i<2)part(r,r+gap,top+rim,row-2*rim,panel,false);}part(start+3*pane+2*gap,b-edge,top+rim,row-2*rim,panel,false);part(a,a+edge,base,H,frame,false);part(b-edge,b,base,H,frame,false);}else if(type==='entry'&&horizontal){
+// V73 — automatic architectural doors. Every moving leaf starts closed.
+// The frame, opening dimensions, wall collision and original hinge side remain fixed.
+const autoDoors73=[];
+function registerAuto73(d){
+ d.progress=0;d.amount=0;d.active=false;d.hold=0;d.request=false;
+ d.openRadius=d.openRadius??.95;d.keepRadius=d.keepRadius??1.20;
+ d.openTime=d.openTime??.58;d.closeTime=d.closeTime??.85;
+ d.apply(0);autoDoors73.push(d);return d;
+}
+function segmentDistance73(x,z,x0,z0,x1,z1){
+ const dx=x1-x0,dz=z1-z0,den=dx*dx+dz*dz;
+ const t=den?T.MathUtils.clamp(((x-x0)*dx+(z-z0)*dz)/den,0,1):0;
+ return Math.hypot(x-x0-t*dx,z-z0-t*dz);
+}
+function closedDistance73(d,x,z){return segmentDistance73(x,z,d.x0,d.z0,d.x1,d.z1);}
+function sameFloor73(d,feet){return Math.abs(feet-d.y)<.64;}
+function hingeDoor73({name,x,z,y,len,height,closed,turn,material,parent=group,offset=0,existingPivot=null,localA=0,localB=len,openRadius=.95,keepRadius=1.20}){
+ const pivot=existingPivot||new T.Group();if(!existingPivot){pivot.position.set(x,y,z);parent.add(pivot);pivot.name=name;
+  box((localA+localB)/2,0,len,.045,.02,height,material,false,pivot).name='Hoja abatible';
+  const handleX=localB-.12;
+  for(const sign of [-1,1]){box(handleX,sign*.038,.047,.034,.975,.06,black,false,pivot);box(handleX-.035,sign*.053,.105,.025,1.00,.025,black,false,pivot);}
+ }
+ const ax=x+Math.cos(closed)*localA,az=z-Math.sin(closed)*localA,bx=x+Math.cos(closed)*localB,bz=z-Math.sin(closed)*localB;
+ return registerAuto73({name,kind:'hinge',x0:ax,z0:az,x1:bx,z1:bz,y,height,pivot,localA,localB,closed,turn,openRadius,keepRadius,
+  apply(t){pivot.rotation.y=closed+turn*t;},
+  leaf(t){const a=closed+turn*t,c=Math.cos(a),s=Math.sin(a);return [x+c*localA,z-s*localA,x+c*localB,z-s*localB];}});
+}
+function slidingDoor73({name,x0,z0,x1,z1,y,height,dx,dz,apply,openRadius=1.2,keepRadius=1.55,openTime=.82,closeTime=1.05,fixed=null,kind='slide'}){
+ return registerAuto73({name,kind,x0,z0,x1,z1,y,height,openRadius,keepRadius,openTime,closeTime,fixed,apply,
+  leaf(t){return [x0+dx*t,z0+dz*t,x1+dx*t,z1+dz*t];}});
+}
+// Moving architectural doors have a dynamic footprint. Static wall and furniture
+// collisions are unchanged. Closed doors request opening on contact, even if the
+// viewer has stopped moving because the leaf is blocking the next step.
+function doorBlocks73(x,z,feet,request=true){
+ let hit=false;
+ for(const d of autoDoors73){
+  if(!sameFloor73(d,feet))continue;
+  const near=closedDistance73(d,x,z);
+  if(d.fixed&&segmentDistance73(x,z,...d.fixed)<.17){hit=true;}
+  if(d.kind==='roll'){
+   if(near<.18&&d.amount*d.height<1.88){hit=true;if(request)d.request=true;}continue;
+  }
+  const seg=d.leaf(d.amount);
+  if(segmentDistance73(x,z,...seg)<(d.kind==='gate'?.18:.17)){
+   hit=true;if(request&&near<d.keepRadius)d.request=true;
+  }
+ }
+ return hit;
+}
+
+function segment(x1,z1,x2,z2,y,h,t,open=[],exteriorFace=null){let horizontal=Math.abs(z2-z1)<.001,L=horizontal?x2-x1:z2-z1;let at=0;function part(a,b,base,height,m=white,solid=true){if(b-a<.001||height<=0)return;let x=horizontal?x1+(a+b)/2:x1,z=horizontal?z1:z1+(a+b)/2;const o=box(x,z,horizontal?b-a:t,horizontal?t:b-a,base,height,m,solid);if(m===white&&exteriorFace!==null)finishOuter(o,exteriorFace);return o;}for(let [a,b,sill,head,type] of open){part(at,a,y,h);part(a,b,y,sill);part(a,b,y+head,h-head);if(type==='garage'){
+ // Keep all five original lamas and the three glazed top panels. Roll the leaf
+ // vertically into the header; a world-space clipping plane hides the stored
+ // section behind the lintel instead of pushing geometry into the house above.
+ const panel=mat(0x45494c,.68,.25),seam=mat(0x292d30,.85),frame=mat(0x383c40,.65,.25);
+ const H=head-sill,row=H/5,base=y+sill,edge=.065,lintel=y+head;
+ const roller=new T.Group();roller.name='Portón garaje · hoja enrollable';group.add(roller);
+ const clip=new T.Plane(new T.Vector3(0,-1,0),lintel);
+ const paneGlass=glass.clone();
+ for(const m of [panel,seam,paneGlass]){m.clippingPlanes=[clip];m.clipShadows=true;}
+ function movingPart(l,r,b0,h0,m){const obj=part(l,r,b0,h0,m,false);if(obj){roller.add(obj);if(m===paneGlass)obj.castShadow=false;}return obj;}
+ for(let i=0;i<4;i++){movingPart(a+edge,b-edge,base+i*row+.008,row-.016,panel);movingPart(a+edge,b-edge,base+i*row,.008,seam);}
+ const top=base+4*row,rim=.085,gap=.11,pane=(b-a-2*edge-2*rim-2*gap)/3;
+ movingPart(a+edge,b-edge,top,rim,panel);movingPart(a+edge,b-edge,top+row-rim,rim,panel);
+ const start=a+edge+rim;movingPart(a+edge,start,top+rim,row-2*rim,panel);
+ for(let i=0;i<3;i++){const l=start+i*(pane+gap),r=l+pane;movingPart(l,r,top+rim,row-2*rim,paneGlass);if(i<2)movingPart(r,r+gap,top+rim,row-2*rim,panel);}
+ movingPart(start+3*pane+2*gap,b-edge,top+rim,row-2*rim,panel);
+ part(a,a+edge,base,H,frame,false);part(b-edge,b,base,H,frame,false);
+ registerAuto73({name:'Portón del garaje',kind:'roll',x0:horizontal?x1+a+edge:x1,z0:horizontal?z1:z1+a+edge,x1:horizontal?x1+b-edge:x1,z1:horizontal?z1:z1+b-edge,y:base,height:H,openRadius:3.3,keepRadius:4.15,openTime:1.55,closeTime:2.05,
+  apply(t){roller.position.y=t*(H+.012);roller.visible=t<.999;}});
+}else if(type==='entry'&&horizontal){
  // A02 gives a 2.15 m opening containing a pivoting wooden leaf and a single fixed sidelight.
  const start=x1+a+.043,end=x1+b-.043,split=x1+a+(b-a)*.66,doorEnd=split-.025,leafW=doorEnd-start,leafH=head-.07,pivotX=start+leafW*.30;
  const f=.043;
@@ -72,41 +143,142 @@ function segment(x1,z1,x2,z2,y,h,t,open=[],exteriorFace=null){let horizontal=Mat
  const pullX=doorEnd-pivotX-pitch*.50;
  box(pullX,.045,.026,.038,.44,1.44,black,false,pivot);
  box(pullX,-.045,.026,.038,.91,.26,black,false,pivot);
- entryDoor={pivot,mid:(start+doorEnd)/2,z:z1};
-}else if(type==='kitchenPorchSlide'&&!horizontal){
- // Separate two thin glazed panels, anthracite runners and stiles instead of a window with a solid sill.
- // Traversable, just as the other sliding patio door in this interactive model.
- const door=new T.Group();door.name='kitchenPorchGlazedSlidingDoor';door.position.set(x1,y,z1);group.add(door);
+ entryDoor=hingeDoor73({name:'Puerta principal de iroko',x:pivotX,z:z1,y,len:leafW,height:leafH,closed:0,turn:Math.PI/2,material:iroko,parent:group,existingPivot:pivot,localA:start-pivotX,localB:doorEnd-pivotX,openRadius:1.35,keepRadius:1.65});
+}else if(type==='kitchenPorchHinge'&&!horizontal){
+ // User-confirmed arrangement: one inward-hinged glass door and a fixed
+ // sidelight toward the peninsula, in the same exterior opening.
+ // The real hinged opening differs from the original sliding detail in A02.
+ // An estimated .60m painted return leaves a full inward sweep between the
+ // existing counter and peninsula, without moving either cabinet.
+ const returnWidth=.60;
+ part(a,a+returnWidth,y,head,white,true);
+ const start=a+returnWidth+.035,end=b-.035,width=1.05,hinge=start+width,H=head-.065,f=.045;
+ const y0=y,z0=z1+hinge,pivot=new T.Group();pivot.name='Puerta cocina-porche · abatible hacia dentro';pivot.position.set(x1,y,z0);group.add(pivot);
+ for(const zz of [start-.018,hinge,end+.018])box(x1,z1+zz,.11,.050,y,head,dark,false);
+ box(x1,z1+(start+end)/2,.115,end-start+.04,y+head-.04,.04,dark,false);
+ box(x1,z1+(start+end)/2,.115,end-start+.04,y,.025,dark,false);
+ const fixedStart=hinge+.027,fixedEnd=end-.025;
+ box(x1,z1+(fixedStart+fixedEnd)/2,.018,fixedEnd-fixedStart,y+.052,head-.112,glass,true).name='Fijo de cristal junto a la puerta de cocina';
+ box(x1,z1+(fixedStart+fixedEnd)/2,.045,fixedEnd-fixedStart,y+.025,.04,dark,false);
+ const len=width-.027;
+ box(len/2,0,len-2*f,.018,.025+f,H-2*f,glass,false,pivot).name='Vidrio de puerta abatible';
+ for(const x of [f/2,len-f/2])box(x,0,f,.052,.025,H,dark,false,pivot);
+ box(len/2,0,len,.052,.025,f,dark,false,pivot);box(len/2,0,len,.052,.025+H-f,f,dark,false,pivot);
+ for(const sign of [-1,1])box(len-.11,sign*.042,.03,.03,.90,.245,black,false,pivot);
+ hingeDoor73({name:pivot.name,x:x1,z:z0,y,len,height:H,closed:Math.PI/2,turn:Math.PI/2,material:glass,parent:group,existingPivot:pivot,openRadius:1.0,keepRadius:1.30});
+}else if(type==='slide'&&horizontal){
+ // Two leaves: one fixed, one on the original parallel runner. Slide only the
+ // operable leaf over the fixed panel, keeping the complete frame stationary.
+ const door=new T.Group();door.name='Corredera salón-porche';door.position.set(x1,y,z1);group.add(door);
  const start=a+.035,end=b-.035,mid=(start+end)/2,H=head-.06,frame=.045;
- for(const zz of [start-.012,end+.012])box(0,zz,.11,.050,0,head,dark,false,door);
- box(0,(start+end)/2,.115,end-start+.04,head-.04,.04,dark,false,door);
- box(0,(start+end)/2,.115,end-start+.04,0,.025,dark,false,door);
- for(const [xx,lo,hi] of [[-.027,start,mid+.014],[.027,mid-.014,end]]){
-  const pane=box(xx,(lo+hi)/2,.018,hi-lo-2*frame,.052,head-.112,glass,false,door);pane.name='glazedDoorPanel';
-  for(const zz of [lo+frame/2,hi-frame/2])box(xx,zz,.045,frame,.025,H,dark,false,door);
-  box(xx,(lo+hi)/2,.045,hi-lo,.025,.040,dark,false,door);
-  box(xx,(lo+hi)/2,.045,hi-lo,head-.065,.040,dark,false,door);
+ function localBox(u,v,w,d,base,height,m,parent){return horizontal?box(v,u,d,w,base,height,m,false,parent):box(u,v,w,d,base,height,m,false,parent);}
+ for(const zz of [start-.012,end+.012])localBox(0,zz,.11,.050,0,head,dark,door);
+ localBox(0,mid,.115,end-start+.04,head-.04,.04,dark,door);
+ localBox(0,mid,.115,end-start+.04,0,.025,dark,door);
+ const leaf=new T.Group();leaf.name='Hoja corredera móvil';door.add(leaf);
+ for(const [xx,lo,hi,parent] of [[-.027,start,mid+.014,leaf],[.027,mid-.014,end,door]]){
+  localBox(xx,(lo+hi)/2,.018,hi-lo-2*frame,.052,head-.112,glass,parent).name='Vidrio corredera';
+  for(const zz of [lo+frame/2,hi-frame/2])localBox(xx,zz,.045,frame,.025,H,dark,parent);
+  localBox(xx,(lo+hi)/2,.045,hi-lo,.025,.040,dark,parent);
+  localBox(xx,(lo+hi)/2,.045,hi-lo,head-.065,.040,dark,parent);
  }
- // A narrow black pull on the interior face, marking the operable panel.
- box(-.061,mid-.075,.026,.026,.90,.245,black,false,door).name='kitchenPorchDoorHandle';
-}else if(type==='win'||type==='fixed'||type==='slide'||type==='singleWin'){part(a,b,y+sill,head-sill,glass,type!=='slide');for(let p of ((type==='fixed'||type==='singleWin')?[a+.035,b-.035]:[a+.035,b-.035,(a+b)/2]))part(p-.025,p+.025,y+sill,head-sill,dark,false);part(a,b,y+sill,.045,dark,false);part(a,b,y+head-.045,.045,dark,false)}else{part(a,a+.045,y,head,dark,false);part(b-.045,b,y,head,dark,false);part(a,b,y+head-.045,.045,white,false);let len=b-a-.1;const leaf=type==='entry'?iroko:doorWhite;let reverse=type==='doorReverse';if(type==='upperBathDoor'&&!horizontal){const o=box(x1-len/2-.025,z1+b-.05,len,.045,y+.02,head-.07,leaf,false);o.name='Puerta aseo superior · apertura interior A03';box(x1-len+.04,z1+b-.05,.08,.09,y+1,.05,black);at=b;continue;}let o=box(horizontal?x1+(reverse?b-.05:a+.05):x1+len/2,horizontal?z1+len/2:z1+a+.05,horizontal?.045:len,horizontal?len:.045,y+.02,head-.07,leaf,false);box(o.position.x+(horizontal?0:len*.38),o.position.z+(horizontal?len*.38:0),.09,.09,y+1,.05,black)}at=b}part(at,L,y,h)}
+ localBox(-.061,mid-.075,.026,.026,.90,.245,black,leaf).name='Tirador negro corredera';
+ const travel=end-mid-.020,ax=horizontal?x1+start:x1,az=horizontal?z1:z1+start,bx=horizontal?x1+mid:x1,bz=horizontal?z1:z1+mid;
+ slidingDoor73({name:door.name,x0:ax,z0:az,x1:bx,z1:bz,y,height:H,dx:horizontal?travel:0,dz:horizontal?0:travel,
+  fixed:horizontal?[x1+mid,z1,x1+end,z1]:[x1,z1+mid,x1,z1+end],
+  apply(t){if(horizontal)leaf.position.x=travel*t;else leaf.position.z=travel*t;}});
+}else if(type==='win'||type==='fixed'||type==='slide'||type==='singleWin'){part(a,b,y+sill,head-sill,glass,type!=='slide');for(let p of ((type==='fixed'||type==='singleWin')?[a+.035,b-.035]:[a+.035,b-.035,(a+b)/2]))part(p-.025,p+.025,y+sill,head-sill,dark,false);part(a,b,y+sill,.045,dark,false);part(a,b,y+head-.045,.045,dark,false)}else{
+ part(a,a+.045,y,head,dark,false);part(b-.045,b,y,head,dark,false);part(a,b,y+head-.045,.045,white,false);
+ const len=b-a-.10,leaf=type==='entry'?iroko:doorWhite,reverse=type==='doorReverse'||type==='doorNorthRight',north=type==='doorNorthRight',upperBath=type==='upperBathDoor'&&!horizontal,leftHigh=type==='doorLeftHigh',leftLow=type==='doorLeftLow';
+ const hx=horizontal?x1+(reverse?b-.05:a+.05):x1-(upperBath?.025:0);
+ const hz=horizontal?z1:z1+((upperBath||leftHigh)?b-.05:a+.05);
+ const closed=horizontal?(reverse?Math.PI:0):(upperBath||leftHigh)?Math.PI/2:-Math.PI/2;
+ const turn=horizontal?(reverse?(north?-Math.PI/2:Math.PI/2):-Math.PI/2):(leftLow?-Math.PI/2:Math.PI/2);
+ hingeDoor73({name:upperBath?'Puerta aseo superior · apertura interior A03':reverse?'Puerta interior · bisagra derecha':'Puerta interior',x:hx,z:hz,y,len,height:head-.07,closed,turn,material:leaf,parent:group});
+ }at=b}part(at,L,y,h)}
 function pwall(a,b,c,d,h,t,opens=[],up=false){let f=up?U:X,k=up?V:Z;let horizontal=b===d;let origin=horizontal?a:b;segment(f(a),k(b),f(c),k(d),up?2.97:0,h,t,opens.map(([s,e,l,j,type])=>[(s-origin)/75.1,(e-origin)/75.1,l,j,type]),(up?facadeFacesUpper:facadeFacesGround).get([a,b,c,d].join(','))??null)}
 // Ground floor slabs and walls. Exterior 350 mm, interior partitions traced.
 finishSlabEdges(slab(X(89),Z(64),X(479),Z(1137),0),[0, 1, 4, 5]);finishSlabEdges(slab(X(479),Z(443),X(555),Z(840)-4.05,0),[5]);finishSlabEdges(slab(X(479),Z(840),X(555),Z(1032),0),[4]);finishSlabEdges(slab(X(555),Z(248),X(919),Z(840)-4.05,0),[0, 1, 5]);finishSlabEdges(slab(X(555),Z(840),X(919),Z(1032),0),[4]);slab(X(479)+1.05,Z(840)-4.05,X(919),Z(840),0);finishSlabEdges(slab(X(919),Z(623),X(1144),Z(1032),0),[0, 4, 5]);const porchSlab=slab(X(919),Z(248),X(1144),Z(623),-.025,tile);porchSlab.material=[tile,tile,tile,paintedCeiling,tile,tile];porchSlab.name='Porche · cara inferior blanca hacia garaje';
-pwall(102,77,466,77,2.55,.35,[[335,466,.85,2.45,'win']]);pwall(102,77,102,1124,2.55,.35,[[181,233,.9,2.1,'singleWin'],[443,496,.9,2.1,'singleWin'],[597,732,.9,2.1,'win'],[833,886,.9,2.1,'singleWin']]);pwall(102,1124,466,1124,2.55,.35,[[224,344,.8,2.25,'win']]);pwall(466,77,466,469,2.55,.35,[[77,158,.85,2.45,'win']]);pwall(466,916,466,1124,2.55,.35);pwall(466,456,568,456,2.97,.35,[[479,554,0,2.35,'fixed']]);pwall(568,261,568,456,4.65,.35);pwall(568,261,906,261,4.65,.35,[[769,892,.95,2.35,'win']]);pwall(906,261,906,636,4.65,.35,[[274,473,0,2.35,'kitchenPorchSlide']]);pwall(906,636,1131,636,4.65,.35,[[919,1131,0,2.45,'slide']]);pwall(1131,636,1131,1019,4.65,.35,[[741,940,0,2.55,'fixed']]);pwall(466,1019,1131,1019,4.65,.35,[[481,642,0,2.35,'entry'],[994,1039,.10,2.35,'fixed']]);box(X(1131),Z(261),.35,.35,0,4.79,facade,true).name='Pilar del porche Beissier 31409';
-pwall(115,289,378,289,2.55,.10);pwall(115,439,375,439,2.55,.10,[[300,366,0,2.05,'door']]);pwall(375,439,375,920,2.55,.10,[[680,746,0,2.05,'door'],[806,872,0,2.05,'door']]);pwall(115,559,375,559,2.55,.10);pwall(115,799,375,799,2.55,.10);pwall(115,920,466,920,2.55,.10,[[383,449,0,2.05,'door']]);pwall(375,439,466,439,2.55,.10,[[383,449,0,2.05,'door']]);
+pwall(102,77,466,77,2.55,.35,[[335,466,.85,2.45,'win']]);pwall(102,77,102,1124,2.55,.35,[[181,233,.9,2.1,'singleWin'],[443,496,.9,2.1,'singleWin'],[597,732,.9,2.1,'win'],[833,886,.9,2.1,'singleWin']]);pwall(102,1124,466,1124,2.55,.35,[[224,344,.8,2.25,'win']]);pwall(466,77,466,469,2.55,.35,[[77,158,.85,2.45,'win']]);pwall(466,916,466,1124,2.55,.35);pwall(466,456,568,456,2.97,.35,[[479,554,0,2.35,'fixed']]);pwall(568,261,568,456,4.65,.35);pwall(568,261,906,261,4.65,.35,[[769,892,.95,2.35,'win']]);pwall(906,261,906,636,4.65,.35,[[274,473,0,2.35,'kitchenPorchHinge']]);pwall(906,636,1131,636,4.65,.35,[[919,1131,0,2.45,'slide']]);pwall(1131,636,1131,1019,4.65,.35,[[741,940,0,2.55,'fixed']]);pwall(466,1019,1131,1019,4.65,.35,[[481,642,0,2.35,'entry'],[994,1039,.10,2.35,'fixed']]);box(X(1131),Z(261),.35,.35,0,4.79,facade,true).name='Pilar del porche Beissier 31409';
+pwall(115,289,378,289,2.55,.10);pwall(115,439,375,439,2.55,.10,[[300,366,0,2.05,'doorReverse']]);pwall(375,439,375,920,2.55,.10,[[680,746,0,2.05,'doorLeftHigh'],[806,872,0,2.05,'doorLeftLow']]);pwall(115,559,375,559,2.55,.10);pwall(115,799,375,799,2.55,.10);pwall(115,920,466,920,2.55,.10,[[383,449,0,2.05,'doorReverse']]);pwall(375,439,466,439,2.55,.10,[[383,449,0,2.05,'doorNorthRight']]);
+// V75 — make the exterior wall unions rectangular, not recessed.
+// The wall segments follow their traced centre lines. At a convex junction
+// they overlap in the interior quadrant but leave the OUTER quadrant empty.
+// Add only that missing quarter of the existing wall thickness.
+function facadeFaces75(mesh,faces){const materials=Array(6).fill(mesh.material);for(const face of faces)materials[face]=facade;mesh.material=materials;return mesh;}
+function outerFaces75(sx,sz){return [sx>0?0:1,sz>0?4:5];}
+function cornerBlock75(x,z,sx,sz,thickness,y,h,parent,name='Esquina de fachada · unión completa'){
+ const half=thickness/2;
+ const o=box(x+sx*half/2,z+sz*half/2,half,half,y,h,white,true,parent);
+ facadeFaces75(o,outerFaces75(sx,sz));o.name=name;return o;
+}
+// Ground floor and bedroom wing. The bedroom's north-east L-shaped glazing
+// remains open between sill and head: only the opaque strips are joined there.
+cornerBlock75(X(102),Z(77),-1,-1,.35,0,2.55,ground);
+cornerBlock75(X(466),Z(77),1,-1,.35,0,.85,ground,'Esquina acristalada principal · antepecho');
+cornerBlock75(X(466),Z(77),1,-1,.35,2.45,.10,ground,'Esquina acristalada principal · dintel');
+cornerBlock75(X(568),Z(261),-1,-1,.35,0,4.65,ground);
+cornerBlock75(X(906),Z(261),1,-1,.35,0,4.65,ground);
+cornerBlock75(X(1131),Z(636),1,-1,.35,0,4.65,ground);
+cornerBlock75(X(1131),Z(1019),1,1,.35,0,4.65,ground);
+cornerBlock75(X(466),Z(1124),1,1,.35,0,2.55,ground);
+cornerBlock75(X(102),Z(1124),-1,1,.35,0,2.55,ground);
+
 // V35: continuous opaque facade band at the bedroom/office intermediate floor.
 // Match the existing exterior wall faces; keep the stair aperture and interior heights unchanged.
 {const x0=X(102),x1=X(466),z0=Z(77),z1=Z(1124),t=.35,y=2.55,h=2.97-y;
-finishOuter(box(x0,(z0+z1)/2,t,z1-z0+t,y,h,white,false,upper),1).name="facadeBand";
-finishOuter(box(x1,(z0+z1)/2,t,z1-z0+t,y,h,white,false,upper),0).name="facadeBand";
+facadeFaces75(box(x0,(z0+z1)/2,t,z1-z0+t,y,h,white,false,upper),[1,4,5]).name="facadeBand";
+facadeFaces75(box(x1,(z0+z1)/2,t,z1-z0+t,y,h,white,false,upper),[0,4,5]).name="facadeBand";
 finishOuter(box((x0+x1)/2,z0,x1-x0-t,t,y,h,white,false,upper),5).name="facadeBand";
 finishOuter(box((x0+x1)/2,z1,x1-x0-t,t,y,h,white,false,upper),4).name="facadeBand";
 }
 // Upper floor footprint and landing, open to living room.
-group=upper;finishSlabEdges(slab(U(94),V(79),U(484),V(1152),2.97),[0, 1, 4, 5]);finishSlabEdges(slab(U(484),V(458),U(560),Z(840)-4.05,2.97),[5]);pwall(107,92,471,92,1.95,.35,[[230,350,.65,1.95,'win']],true);pwall(107,92,107,1139,1.75,.35,[],true);pwall(107,1139,471,1139,1.95,.35,[[230,350,.65,1.95,'win']],true);pwall(471,92,471,484,1.75,.35,[],true);pwall(471,692,471,1139,1.75,.35,[],true);pwall(471,471,573,471,1.75,.35,[[484,559,0,1.55,'fixed']],true);pwall(120,480,279,480,2.25,.10,[],true);pwall(279,480,471,480,2.35,.10,[[301,365,0,2.05,'door']],true);pwall(279,480,279,692,2.25,.10,[[553,618,0,2.05,'upperBathDoor']],true);pwall(120,691,471,691,2.35,.10,[[301,365,0,2.05,'door']],true);
+group=upper;finishSlabEdges(slab(U(94),V(79),U(484),V(1152),2.97),[0, 1, 4, 5]);finishSlabEdges(slab(U(484),V(458),U(560),Z(840)-4.05,2.97),[5]);pwall(107,92,471,92,1.95,.35,[[230,350,.65,1.95,'win']],true);pwall(107,92,107,1139,1.75,.35,[],true);pwall(107,1139,471,1139,1.95,.35,[[230,350,.65,1.95,'win']],true);pwall(471,92,471,484,1.75,.35,[],true);pwall(471,692,471,1139,1.75,.35,[],true);pwall(471,471,573,471,2.25,.35,[[484,559,0,2.20,'fixed']],true);pwall(120,480,279,480,2.25,.10,[],true);pwall(279,480,279,692,2.25,.10,[[553,618,0,2.05,'upperBathDoor']],true);pwall(120,691,279,691,2.35,.10,[],true);
 // Stair rises toward top of plan. Landing and guardrails.
-group=ground;const sx=X(479),sw=1.05,sz=Z(840),run=4.05;for(let i=0;i<17;i++){let h=(i+1)*2.97/17;box(sx+sw/2,sz-(i+.5)*run/17,sw,run/17+.012,h-.17,.17,floor)}function rail(x,z1,z2,y1,y2,g){let len=Math.hypot(z2-z1,y2-y1);let o=box(x,(z1+z2)/2,.045,len,(y1+y2)/2-.025,.05,steel,false,g);o.rotation.x=-Math.atan2(y2-y1,z2-z1);for(let i=0;i<=Math.ceil(Math.abs(z2-z1)/.8);i++){let t=i/Math.ceil(Math.abs(z2-z1)/.8);box(x,z1+(z2-z1)*t,.035,.035,y1+(y2-y1)*t-.95,.95,steel,false,g)}}rail(sx+sw,sz,sz-run,1,3.97,ground);rail(sx+sw+.025,sz-run,sz,1.05,1.05,ground);rail(sx,Z(552),Z(692),3.97,3.97,upper);
+group=ground;const sx=X(479),sw=1.05,sz=Z(840),run=4.05;
+// V76: one watertight stepped stair mesh, with mutually exclusive materials.
+// The former facing blocks shared coplanar faces with the white stair body.
+// Assign finishes directly to the outer triangles: wood-look porcelain on
+// every tread and riser, smooth RAL 9010 on the soffit and both side faces.
+// Identical 17 tread elevations, width, run, navigation and guardrails.
+{
+ const n=17,step=run/n,rise=2.97/n,z0=sz-run;
+ const profile=new T.Shape();profile.moveTo(z0,2.97);
+ for(let i=0;i<n;i++){
+  const z=z0+(i+1)*step,top=(n-i)*rise;
+  profile.lineTo(z,top);
+  if(i<n-1)profile.lineTo(z,top-rise);
+ }
+ profile.lineTo(sz,-.17);profile.lineTo(z0,2.97-.17);profile.closePath();
+ const geo=new T.ExtrudeGeometry(profile,{depth:sw,bevelEnabled:false,steps:1});
+ geo.rotateY(-Math.PI/2);geo.translate(sx+sw,0,0);
+ // Classify the existing faces; no overlay, polygon offset or extra surfaces.
+ // +Y is the walking surface and +Z the risers (facing the hall).
+ const positions=geo.attributes.position,normals=geo.attributes.normal,uv=geo.attributes.uv;
+ const plasterIndices=[],porcelainIndices=[];
+ for(let i=0;i<positions.count;i+=3){
+  const porcelain=normals.getY(i)>.99||normals.getZ(i)>.99;
+  const target=porcelain?porcelainIndices:plasterIndices;
+  target.push(i,i+1,i+2);
+  // Same world-aligned mapping as the existing house floor and plaster.
+  for(let j=i;j<i+3;j++){
+   const nx=Math.abs(normals.getX(j)),ny=Math.abs(normals.getY(j)),nz=Math.abs(normals.getZ(j));
+   const u=nx>ny&&nx>nz?positions.getZ(j):positions.getX(j);
+   const v=ny>=nx&&ny>=nz?positions.getZ(j):positions.getY(j);
+   uv.setXY(j,u/(porcelain?1.44:1.5),v/(porcelain?2.45:1.5));
+  }
+ }
+ uv.needsUpdate=true;
+ geo.clearGroups();geo.setIndex(plasterIndices.concat(porcelainIndices));
+ geo.addGroup(0,plasterIndices.length,0);
+ geo.addGroup(plasterIndices.length,porcelainIndices.length,1);
+ geo.computeBoundingBox();geo.computeBoundingSphere();
+ const stair=new T.Mesh(geo,[paintedCeiling,floor]);
+ stair.name='Escalera subida · porcelánico integrado e intradós blanco liso';
+ stair.castShadow=true;stair.receiveShadow=true;ground.add(stair);
+}
+
+function rail(x,z1,z2,y1,y2,g){let len=Math.hypot(z2-z1,y2-y1);let o=box(x,(z1+z2)/2,.045,len,(y1+y2)/2-.025,.05,steel,false,g);o.rotation.x=-Math.atan2(y2-y1,z2-z1);for(let i=0;i<=Math.ceil(Math.abs(z2-z1)/.8);i++){let t=i/Math.ceil(Math.abs(z2-z1)/.8);box(x,z1+(z2-z1)*t,.035,.035,y1+(y2-y1)*t-.95,.95,steel,false,g)}}rail(sx+sw,sz,sz-run,1,3.97,ground);rail(sx+sw+.025,sz-run,sz,1.05,1.05,ground);rail(sx,Z(552),Z(692),3.97,3.97,upper);
 // V56: track exact furniture meshes, not spatial guesses. Retain all V51 collision volumes.
 const substitutions=[];
 function recordAsset(key,g,x,z,y,w,h,d,rot,build){const before=new Set(g.children);build();const old=g.children.filter(o=>!before.has(o));const entry={key,g,x,z,y,w,h,d,rot,old};substitutions.push(entry);return entry;}
@@ -276,6 +448,13 @@ group=upper;for(let z of [2.4,10.8]){table(2.6,z,1.8,.8,2.97);chair(2.6,z-.75,2.
 const red=grain('terracotta',0xa44e39,.86,.006);red.side=T.DoubleSide;const rc=surfaceCanvas(1024),rx=rc.getContext('2d'),rr=random(68);rx.fillStyle='#a4513b';rx.fillRect(0,0,1024,1024);for(let row=0;row<8;row++)for(let col=-1;col<8;col++){let x=col*128+(row%2)*64,y=row*128,shade=155+rr()*33;const grad=rx.createLinearGradient(x,y,x+128,y);grad.addColorStop(0,`rgb(${shade-30},${shade*.40},${shade*.30})`);grad.addColorStop(.5,`rgb(${shade+10},${shade*.52},${shade*.40})`);grad.addColorStop(1,`rgb(${shade-24},${shade*.37},${shade*.28})`);rx.fillStyle=grad;rx.fillRect(x,y,128,128);rx.fillStyle='#49261c65';rx.fillRect(x,y+124,128,4)}red.map=texture(rc);red.map.repeat.set(3,3);function roofFace(points,m=ceiling,offset=0){let geo=new T.BufferGeometry(),pos=[],uv=[];for(let i=1;i<points.length-1;i++)for(let p of [points[0],points[i],points[i+1]]){pos.push(p[0],p[1]+offset,p[2]);uv.push(p[0]/1.44,p[2]/2.45)}geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();let o=new T.Mesh(geo,m);o.receiveShadow=true;o.castShadow=true;roof.add(o)}
 function beam(a,b,w=.08,h=.12,m=ceiling){let A=new T.Vector3(...a),B=new T.Vector3(...b),o=new T.Mesh(new T.BoxGeometry(w,A.distanceTo(B),h),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());o.castShadow=true;roof.add(o);return o}
 const e=4.52,r=e+3.4*.45, A=[-.8,e,-.8],B=[2.6,r,-.8],C=[6,e,-.8],D=[-.8,e,15.1],E=[2.6,r,15.1],F=[6,e,15.1],J=[2.6,r,7.15],N=[6,e,1.65],S=[6,e,13.2],NE=[14.85,e,1.65],SE=[14.85,e,13.2],K=[10.4,r,7.15];for(const face of [[A,B,E,D],[B,C,N,J],[J,S,F,E],[J,N,NE,K],[J,K,SE,S],[K,NE,SE]]){roofFace(face);roofFace(face,red,.19);for(let i=0;i<face.length;i++){const member=beam(face[i],face[(i+1)%face.length],.20,.24);if(face[i]===B&&face[(i+1)%face.length]===E)member.name='officeRidgeBeam';}}for(let z=-.5;z<15;z+=.6)beam([-.8,e,z],[2.6,r,z]);for(let z=-.5;z<1.6;z+=.6)beam([2.6,r,z],[6,e,z]);for(let z=13.3;z<15;z+=.6)beam([2.6,r,z],[6,e,z]);for(let x=6;x<10.4;x+=.6){beam([x,r,7.15],[x,e,1.65]);const p=beam([x,r,7.15],[x,e,13.2]);if(Math.abs(x-9)<.001)p.name='diningPendantPonton';if(Math.abs(x-7.8)<.001)p.name='tvTrackPontonLeft';if(Math.abs(x-10.2)<.001)p.name='tvTrackPontonRight';}
+// V75: restore the missing visible 8 cm ponton next to the upper stair window.
+// Same roof plane, slope and 60 cm spacing as the existing x=6 member;
+// clipped to the original diagonal hip, with no change to the exterior roof.
+{const x=5.4,zStart=1.65+(6-x)*(7.15-1.65)/(6-2.6);
+ const yStart=e+(r-e)*(zStart-1.65)/(7.15-1.65);
+ beam([x,r,7.15],[x,yStart,zStart]).name='Pontón izquierdo del fijo superior';
+}
 // E04: continue the 8 cm wide, 60 cm spaced rafters toward the diagonal hip to support the reading-zone lighting.
 for(let x=10.8;x<14.85;x+=.6){const t=(x-10.4)/(14.85-10.4),h=r+(e-r)*t,zn=7.15+(1.65-7.15)*t,zs=7.15+(13.2-7.15)*t;beam([x,h,zn],[x,e,1.65]);const p=beam([x,h,zs],[x,e,13.2]);if(Math.abs(x-12)<.001)p.name='readingTrackPonton';}
 box(2.6,7.15,5.2,14.3,2.55,.12,paintedCeiling,false,roof);box(5.7,5.55,1,1,2.55,.12,paintedCeiling,false,roof);
@@ -314,10 +493,81 @@ box(2.6,7.15,5.2,14.3,2.55,.12,paintedCeiling,false,roof);box(5.7,5.55,1,1,2.55,
   if(outerVerts.length){geo.addGroup(0,verts.length/3,0);geo.addGroup(verts.length/3,outerVerts.length/3,1);}
   const mesh=new T.Mesh(geo,outerVerts.length?[innerMaterial,facade]:innerMaterial);mesh.name=name;mesh.castShadow=true;mesh.receiveShadow=true;target.add(mesh);
  }
- for(const [a,b,c,d,h,t] of [[107,92,471,92,1.95,.35],[107,1139,471,1139,1.95,.35],[107,92,107,1139,1.75,.35],[471,92,471,484,1.75,.35],[471,692,471,1139,1.75,.35],[471,471,573,471,1.75,.35],[120,480,279,480,2.25,.10],[279,480,471,480,2.35,.10],[279,480,279,692,2.25,.10],[120,691,471,691,2.35,.10]])head(U(a),V(b),U(c),V(d),t,2.97+h,facadeFacesUpper.get([a,b,c,d].join(','))??null);
+ for(const [a,b,c,d,h,t] of [[107,92,471,92,1.95,.35],[107,1139,471,1139,1.95,.35],[107,92,107,1139,1.75,.35],[471,92,471,484,1.75,.35],[471,692,471,1139,1.75,.35],[471,471,573,471,2.25,.35],[120,480,279,480,2.25,.10],[279,480,279,692,2.25,.10],[120,691,279,691,2.35,.10]])head(U(a),V(b),U(c),V(d),t,2.97+h,facadeFacesUpper.get([a,b,c,d].join(','))??null);
+ // V73: glazed office fronts only; the adjoining bathroom stays private.
+ // Floor-to-timber glazing follows the existing pitched underside, not the roof mesh.
+ const officeGlass73=glass.clone();officeGlass73.name='Vidrio transparente · mamparas despachos';officeGlass73.color.set(0xdce9e9);officeGlass73.opacity=.19;officeGlass73.roughness=.07;officeGlass73.depthWrite=false;officeGlass73.side=T.DoubleSide;
+ const officeFrame73=mat(0x303638,.39,.45);
+ function glazedOfficeFront73(a,b,zz,ds,de,north){
+  const y=2.97,z=V(zz),left=U(a),right=U(b),doorStart=U(ds),doorEnd=U(de),f=.035,len=doorEnd-doorStart-2*f,leafHead=y+2.05;
+  const openingLeft=doorStart+f,openingRight=doorEnd-f;
+  function upright(x,base,top){if(top>base)box(x,z,f,.055,base,top-base,officeFrame73,false,upper);}
+  function railBetween(x0,h0,x1,h1){const dx=x1-x0,dy=h1-h0,mesh=box((x0+x1)/2,z,Math.hypot(dx,dy)+.01,.055,(h0+h1)/2-f/2,f,officeFrame73,false,upper);mesh.rotation.z=Math.atan2(dy,dx);}
+  function pane(x0,x1,base,topLimit=null){
+   if(x1-x0<.04)return;const n=Math.max(1,Math.ceil((x1-x0)/.17)),v=[],indices=[];
+   for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,top=Math.max(base,topLimit===null?roofY(x,z)-.018:Math.min(roofY(x,z)-.018,topLimit));v.push(x,base,z,x,top,z);if(i){const a=(i-1)*2,b=i*2;indices.push(a,b,a+1,a+1,b,b+1);}}
+   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.setIndex(indices);geo.computeVertexNormals();const mesh=new T.Mesh(geo,officeGlass73);mesh.name='Mampara acristalada fija · despacho';mesh.castShadow=false;mesh.receiveShadow=true;upper.add(mesh);
+   // Exact static partition collision only where glass exists, never across doorway.
+   coll.push({x:(x0+x1)/2,z,w:x1-x0,d:.045,y:base,h:Math.max(.05,Math.max(roofY(x0,z),roofY(x1,z))-base)});
+  }
+  function fixedZone(l,r){
+   const count=Math.max(1,Math.ceil((r-l)/1.12));for(let i=0;i<count;i++){const x0=l+(r-l)*i/count,x1=l+(r-l)*(i+1)/count;pane(x0+f/2,x1-f/2,y+f);upright(x0,y,roofY(x0,z)-.015);}
+   upright(r,y,roofY(r,z)-.015);box((l+r)/2,z,r-l,.055,y,f,officeFrame73,false,upper);
+  }
+  fixedZone(left,doorStart);fixedZone(doorEnd,right);
+  // Fine top profile follows the sloping timber, including the transom above the leaf.
+  const n=Math.ceil((right-left)/.25);for(let i=0;i<n;i++){const x0=left+(right-left)*i/n,x1=left+(right-left)*(i+1)/n;railBetween(x0,roofY(x0,z)-.028,x1,roofY(x1,z)-.028);}
+  box((doorStart+doorEnd)/2,z,doorEnd-doorStart,.06,leafHead-f,f,officeFrame73,false,upper);
+  if(Math.min(roofY(doorStart,z),roofY(doorEnd,z))>leafHead+.035)pane(doorStart+f/2,doorEnd-f/2,leafHead);
+  const pivot=new T.Group();pivot.position.set(openingLeft,y,z);pivot.name=north?'Despacho 1 · puerta acristalada':'Despacho 2 · puerta acristalada';upper.add(pivot);
+  const H=2.05-.065;
+  box(len/2,0,len-2*f,.014,.025+f,H-2*f,officeGlass73,false,pivot).name='Hoja transparente despacho';
+  for(const x of [f/2,len-f/2])box(x,0,f,.043,.025,H,officeFrame73,false,pivot);
+  box(len/2,0,len,.043,.025,f,officeFrame73,false,pivot);box(len/2,0,len,.043,.025+H-f,f,officeFrame73,false,pivot);
+  for(const sign of [-1,1]){box(len-.10,sign*.044,.03,.033,.91,.26,black,false,pivot);box(len-.10,sign*.025,.026,.04,.925,.022,black,false,pivot);}
+  hingeDoor73({name:pivot.name,x:openingLeft,z,y,len,height:H,closed:0,turn:north?Math.PI/2:-Math.PI/2,material:officeGlass73,parent:upper,existingPivot:pivot,openRadius:.95,keepRadius:1.20});
+ }
+ glazedOfficeFront73(279,471,480,301,365,true);
+ glazedOfficeFront73(279,471,691,301,365,false);
+
  // V63: continue the kitchen-facing and lounge-facing porch walls to the sloping roof.
  // Wall caps retain the 35 cm wall thickness and separate interior/exterior finishes.
  for(const [a,b,c,d] of [[906,261,906,636],[906,636,1131,636]])head(X(a),Z(b),X(c),Z(d),.35,4.65,facadeFacesGround.get([a,b,c,d].join(',')),ground,'porchRoofWallHead',white);
+ // V75: corner infills above the straight sections follow the existing
+ // underside profile. No modification of roofing planes or eaves.
+ function pitchedCorner75(x,z,sx,sz,t,base,parent,name){
+  const half=t/2,x0=Math.min(x,x+sx*half),x1=Math.max(x,x+sx*half),z0=Math.min(z,z+sz*half),z1=Math.max(z,z+sz*half);
+  const corners=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],top=corners.map(([xx,zz])=>Math.max(base,roofY(xx,zz)+.008));
+  if(Math.max(...top)<=base+.001)return;
+  // Same world-aligned material mapping as the neighbouring facade faces;
+  // the mesh carries two painted exterior faces and white hidden return faces.
+  const positions=[],uv=[],groups=[];function triangle(a,b,c,material,axis){
+   const start=positions.length/3;
+   for(const p of [a,b,c]){positions.push(...p);uv.push((axis==='x'?p[2]:p[0])/1.5,(axis==='y'?p[2]:p[1])/1.5);}
+   groups.push([start,3,material]);}
+  const bottom=corners.map(([xx,zz])=>[xx,base,zz]),high=corners.map(([xx,zz],i)=>[xx,top[i],zz]);
+  for(let i=0;i<4;i++){const j=(i+1)%4;
+   // sides in order: north (-z), east (+x), south (+z), west (-x).
+   const exterior=(i===0&&sz<0)||(i===1&&sx>0)||(i===2&&sz>0)||(i===3&&sx<0);
+   const id=exterior?1:0,axis=i%2?'x':'z';
+   triangle(bottom[i],high[i],high[j],id,axis);triangle(bottom[i],high[j],bottom[j],id,axis);
+  }
+  triangle(high[0],high[3],high[2],0,'y');triangle(high[0],high[2],high[1],0,'y');
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+  for(const [start,count,material] of groups)geo.addGroup(start,count,material);
+  const mesh=new T.Mesh(geo,[white,facade]);mesh.name=name;mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);
+ }
+ // Upper bedroom/office wing: the same external corners run continuously
+ // from the intermediate strip to the sloping timber roof.
+ for(const [a,b,sx,sz] of [[107,92,-1,-1],[471,92,1,-1],[471,1139,1,1],[107,1139,-1,1]]){
+  cornerBlock75(U(a),V(b),sx,sz,.35,2.97,1.75,upper,'Esquina exterior bajocubierta');
+  pitchedCorner75(U(a),V(b),sx,sz,.35,2.97+1.75,upper,'Remate de esquina bajocubierta hasta cubierta');
+ }
+ // Where the porch wall caps already rise above 4.65 m, close their corner
+ // returns with the same roof profile.
+ pitchedCorner75(X(906),Z(261),1,-1,.35,4.65,ground,'Remate alto de esquina cocina-porche');
+ pitchedCorner75(X(1131),Z(636),1,-1,.35,4.65,ground,'Remate alto de esquina salón-porche');
+
 }
 
 // V28: continuous basement ceiling, including garage areas outside the ground-floor footprint.
@@ -348,7 +598,10 @@ rail(sx+sw+.025,7.6,sz,1.05-3/17-(7.6-(sz-run))*3/run,1.05-3,basement);
 segment(sx+sw,7.6,13.75,7.6,by,2.87,.15,[[6.75-(sx+sw),7.59-(sx+sw),0,2.05,'door']]);
 // V25: close the garage partition beneath the descending stair, joining the right-side wall.
 {const z=7.6,t=.15,step=Math.floor((z+t/2-(sz-run))/(run/17)),underside=-(step+1)*3/17-.17;wall(sx-.075,z,sx+sw,z,by,underside-by,t,white);}
-segment(sx-.075,sz,sx-.075,12.75,by,bh,.15);segment(7.9,7.6,7.9,12.75,by,bh,.12,[[.4,1.24,0,2.05,'door'],[2.8,3.64,0,2.05,'door']]);segment(7.9,10.15,13.75,10.15,by,bh,.12);segment(5.05,11.4,7.9,11.4,by,bh,.12,[[1.8,2.64,0,2.05,'doorReverse']]);// V56: monolithic white concrete stair soffit, not a row of wooden blocks.
+segment(sx-.075,sz,sx-.075,12.75,by,bh,.15);segment(7.9,7.6,7.9,12.75,by,bh,.12,[[.4,1.24,0,2.05,'door'],[2.8,3.64,0,2.05,'door']]);segment(7.9,10.15,13.75,10.15,by,bh,.12);segment(5.05,11.4,7.9,11.4,by,bh,.12,[[1.8,2.64,0,2.05,'doorReverse']]);// V75: identical quarter-wall unions at the basement perimeter, including
+// the two exposed garage-ramp corners. Existing garage opening stays intact.
+for(const [x,z,sx,sz] of [[.15,.15,-1,-1],[5.05,.15,1,-1],[13.9,2.6,1,-1],[13.9,12.75,1,1],[5.05,14.15,1,1],[.15,14.15,-1,1]])cornerBlock75(x,z,sx,sz,.30,by,bh,basement,'Esquina exterior del sótano');
+// V56: monolithic white concrete stair soffit, not a row of wooden blocks.
 {
  const n=17,d=run/n,r=3/n,z0=sz-run,finish=.022;
  const profile=new T.Shape();profile.moveTo(z0,-r-finish);
@@ -387,32 +640,164 @@ group=previous;}
 for(let [x,z,y] of [[4.0,5.05,1.05],[3.75,8.15,1.05],[3.75,10.8,1.05],[6.4,12.68,1.05],[9.1,12.65,.45],[9.1,12.65,1.15],[8.2,2.8,1.1]])box(x,z,.085,.025,y,.085,black);group=upper;for(let z of [5.1,8.2])box(3.6,z,.085,.025,4.02,.085,black);group=ground;
 // Garden and soft lighting
 // Exterior terrain only: exclude the entire L-shaped basement footprint.
-const grassMat=grain("grass",0x71884d,.95,.008);
-// V26: west-side driveway, descending toward decreasing Z; garage on right.
-const rampX=-4.5,rampEnd=0,rampFlat=7.15,rampTop=rampFlat+2.75/.18;
-const rampMat=grain("driveway",0x96948e,.92,.004);
+// V71: perimeter traced from the anonymous site plan, in existing house coordinates.
+// Closed plot is about 2524 m². Gate opening is recess edge 12 -> 13.
+const plot71=[[-7.80,-42.28],[26.68,-31.94],[26.35,-18.51],[27.17,-7.70],[28.85,6.48],[32.93,22.95],[32.25,28.39],[23.52,29.33],[17.35,31.24],[10.88,33.20],[6.77,34.35],[2.16,35.85],[-.11,33.12],[-4.62,33.00],[-7.74,36.40]];
+const gateLeft71=plot71[13],gateRight71=plot71[12],gateWidth71=Math.hypot(gateRight71[0]-gateLeft71[0],gateRight71[1]-gateLeft71[1]);
+const grassMat=new T.MeshStandardMaterial({color:0x668447,vertexColors:true,roughness:.97,metalness:0,envMapIntensity:.22});
+const rampMat=new T.MeshStandardMaterial({color:0x4c4a47,roughness:.91,metalness:0,envMapIntensity:.23});
+// Preserve the existing garage and grade elevations; adopt the 4.80 m width,
+// 8.46 m lower landing and 18.08 m incline from the site plan.
+const rampX=-4.80,rampEnd=0,rampFlat=8.46,rampTop=rampFlat+18.08;
 function rampSurface(x,z){return -3+T.MathUtils.clamp((z-rampFlat)/(rampTop-rampFlat),0,1)*2.75;}
-function drivewayMesh(x1,x2,z1,z2,y1,y2){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([x1,y1,z1,x2,y1,z1,x1,y2,z2,x2,y2,z2],3));geo.setAttribute('uv',new T.Float32BufferAttribute([0,0,x2-x1,0,0,z2-z1,x2-x1,z2-z1],2));geo.setIndex([0,2,1,1,2,3]);geo.computeVertexNormals();const mesh=new T.Mesh(geo,rampMat);mesh.receiveShadow=true;garden.add(mesh);}
-drivewayMesh(rampX,0,rampEnd,rampFlat,-3,-3);
-drivewayMesh(rampX,0,rampFlat,rampTop,-3,-.25);
+function pavedQuad71(a,b,c,d,name){const verts=[a,b,c,d],geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts.flat(),3));geo.setAttribute('uv',new T.Float32BufferAttribute(verts.flatMap(p=>[p[0]/.85,p[2]/.85]),2));geo.setIndex([0,2,1,1,2,3]);geo.computeVertexNormals();geo.computeBoundingSphere();const mesh=new T.Mesh(geo,rampMat);mesh.name=name;mesh.receiveShadow=true;garden.add(mesh);return mesh;}
+function drivewayMesh(x1,x2,z1,z2,y1,y2,name){return pavedQuad71([x1,y1,z1],[x2,y1,z1],[x1,y2,z2],[x2,y2,z2],name);}
+drivewayMesh(rampX,0,rampEnd,rampFlat,-3,-3,'Asfalto · rellano inferior');
+drivewayMesh(rampX,0,rampFlat,rampTop,-3,-.25,'Asfalto · rampa');
+const asphaltY71=-.245;
+// The driveway runs continuously from the top of the ramp to the gate.
+// The flared entry apron follows the two angled boundary returns.
+pavedQuad71([rampX,-.249,rampTop],[0,-.249,rampTop],[gateLeft71[0],asphaltY71,gateLeft71[1]],[gateRight71[0],asphaltY71,gateRight71[1]],'Asfalto · prolongación hasta portón');
+pavedQuad71([gateLeft71[0],asphaltY71,gateLeft71[1]],[gateRight71[0],asphaltY71,gateRight71[1]],[plot71[14][0],asphaltY71,plot71[14][1]],[plot71[11][0],asphaltY71,plot71[11][1]],'Asfalto · embocadura exterior');
+// V72: rural lane outside the parcel, continuous with the existing flared entrance.
+// Near the portón its tangent follows the mouth of the access. The path eases
+// along the frontage and bends away at both ends, beyond normal viewing distance.
+// All dimensions are local scene coordinates, not geographical positions.
+const roadWidth72=4.0;
+const roadLeft72=plot71[14],roadRight72=plot71[11];
+const mouthSlope72=(roadRight72[1]-roadLeft72[1])/(roadRight72[0]-roadLeft72[0]);
+// Monotone cubic Hermite segments with common end slopes: no kinks or abruptly
+// terminating roadway. The frontage on the right stays outside the existing fence.
+const roadKnots72=[
+ [-145,82,-.22],[-85,59,-.40],[-46,44,-.30],[-22,37.7,-.14],
+ [roadLeft72[0],roadLeft72[1],mouthSlope72],
+ [roadRight72[0],roadRight72[1],mouthSlope72],
+ [8,34.9,-.24],[21,31.7,-.25],[34,29.8,-.05],
+ [51,31.8,.24],[78,43,.48],[115,66,.53],[145,79,.30]
+];
+function roadProfile72(x){
+ let i=0;while(i<roadKnots72.length-2&&x>roadKnots72[i+1][0])i++;
+ const a=roadKnots72[i],b=roadKnots72[i+1],dx=b[0]-a[0],t=T.MathUtils.clamp((x-a[0])/dx,0,1),t2=t*t,t3=t2*t;
+ return {z:(2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*dx*a[2]+(-2*t3+3*t2)*b[1]+(t3-t2)*dx*b[2],
+   slope:((6*t2-6*t)*a[1]+(3*t2-4*t+1)*dx*a[2]+(-6*t2+6*t)*b[1]+(3*t2-2*t)*dx*b[2])/dx};
+}
+function lane72(){
+ // Sample the curve in ~0.6m steps, with the two exact mouth vertices retained.
+ // The inner road edge and the existing apron share these vertices and height.
+ const p=[],uv=[],idx=[],samples=[];
+ for(let k=0;k<roadKnots72.length-1;k++){
+  const a=roadKnots72[k],b=roadKnots72[k+1],n=Math.ceil((b[0]-a[0])/.6);
+  for(let i=0;i<n;i++)samples.push(a[0]+(b[0]-a[0])*i/n);
+ }
+ samples.push(roadKnots72[roadKnots72.length-1][0]);
+ for(const x of samples){
+  const {z,slope}=roadProfile72(x),normal=Math.hypot(slope,1),dx=-slope*roadWidth72/normal,dz=roadWidth72/normal;
+  for(const [px,pz] of [[x,z],[x+dx,z+dz]]){p.push(px,asphaltY71,pz);uv.push(px/.85,pz/.85);}
+ }
+ for(let i=0;i<samples.length-1;i++){const a=i*2,b=a+1,c=a+2,d=c+1;idx.push(a,b,c,c,b,d);}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingSphere();
+ const mesh=new T.Mesh(geo,rampMat);mesh.name='Camino rural asfaltado · curvas suaves';mesh.receiveShadow=true;garden.add(mesh);
+ return {mesh,samples};
+}
+const ruralLane72=lane72();
+// Surroundings only: extend the grass beyond the old scenery edge so the road
+// fades with distance rather than ending at a visible terrain border.
+// Keep the original close terrain unchanged and use coarse off-site strips.
+function distantTerrain72(){
+ const bounds=[[-180,-160,-48,160],[56,-160,180,160],[-48,-160,56,-57],[-48,57,56,160]];
+ for(const [x0,z0,x1,z1] of bounds){
+  const nx=Math.ceil((x1-x0)/4),nz=Math.ceil((z1-z0)/4),p=[],uv=[],col=[],idx=[];
+  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+   const x=x0+(x1-x0)*i/nx,z=z0+(z1-z0)*j/nz,m=.88+.055*Math.sin(x*.72+z*.48)+.055*Math.cos(x*.29-z*.38);
+   p.push(x,-.25,z);uv.push(x/1.35,z/1.35);col.push(m*.98,m,m*.96);
+  }
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+1,c=a+nx+1,d=c+1;idx.push(a,c,b,b,c,d);}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingSphere();
+  const mesh=new T.Mesh(geo,grassMat);mesh.name='Césped · entorno lejano del camino';mesh.receiveShadow=true;garden.add(mesh);
+ }
+}
+distantTerrain72();
+
 // Retaining walls, stepped only at their buried lower edges.
 for(let i=0;i<64;i++){const a=rampEnd+(rampTop-rampEnd)*i/64,b=rampEnd+(rampTop-rampEnd)*(i+1)/64,y=rampSurface(rampX,a)-.12,h=-.25-y;if(h>.01){box(rampX-.125,(a+b)/2,.25,b-a+.002,y,h,concrete,true,garden);if(a>=14.3)box(.125,(a+b)/2,.25,b-a+.002,y,h,concrete,true,garden);}}
 box(rampX/2,-.125,-rampX,.25,-3,2.75,concrete,true,garden);
-// Guardrail along the exposed outer edge and lower end.
+// Existing ramp guardrails, extended to the new end of the incline.
 for(let z=0;z<=rampTop;z+=1.2)box(rampX-.125,z,.045,.045,-.25,1.05,steel,false,garden);
 for(let y of [.05,.4,.78])box(rampX-.125,rampTop/2,.045,rampTop,y,.045,steel,false,garden);
 for(let x=rampX;x<=0;x+=1.1)box(x,-.125,.045,.045,-.25,1.05,steel,false,garden);
 for(let y of [.05,.4,.78])box(rampX/2,-.125,-rampX,.045,y,.045,steel,false,garden);
-// V37: guardrail on the house-side exposed retaining wall, beyond the facade.
 const innerRailStart=14.3,innerRailEnd=rampTop,innerRailX=.125;
 const innerRailN=Math.ceil((innerRailEnd-innerRailStart)/1.2);
 for(let i=0;i<=innerRailN;i++)box(innerRailX,innerRailStart+(innerRailEnd-innerRailStart)*i/innerRailN,.045,.045,-.25,1.05,steel,false,garden);
 for(const y of [.05,.4,.78])box(innerRailX,(innerRailStart+innerRailEnd)/2,.045,innerRailEnd-innerRailStart,y,.045,steel,false,garden);
-
-
-for(const [x1,z1,x2,z2] of [[-38,-38,-4.75,52],[-4.75,-38,0,-.25],[-4.75,22.4277777778,0,52],[14.05,-38,52,52],[0,-38,14.05,0],[0,14.3,14.05,52],[5.2,0,14.05,2.45],[5.2,12.9,14.05,14.3]]){
-  box((x1+x2)/2,(z1+z2)/2,x2-x1,z2-z1,-.35,.2,grassMat,false,garden);
+function insidePolygon71(x,z,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
+const driveExtension71=[[rampX,rampTop],[0,rampTop],gateRight71,gateLeft71],driveApron71=[gateLeft71,gateRight71,plot71[11],plot71[14]];
+function terrainHole71(x,z){return (x>=0&&x<=5.2&&z>=0&&z<=14.3)||(x>=5.2&&x<=14.05&&z>=2.45&&z<=12.9)||(x>=rampX-.25&&x<=0&&z>=-.25&&z<rampTop);}
+function lawnAt71(x,z){return insidePolygon71(x,z,plot71)&&!terrainHole71(x,z)&&!insidePolygon71(x,z,driveExtension71)&&!insidePolygon71(x,z,driveApron71);}
+function terrain71(){
+ const coords=(lo,hi,edges)=>Array.from(new Set([...Array.from({length:Math.ceil((hi-lo)/2)+1},(_,i)=>Math.min(hi,lo+i*2)),...edges])).sort((a,b)=>a-b);
+ const xs=coords(-48,56,[rampX-.25,0,5.2,14.05]),zs=coords(-57,57,[-.25,0,2.45,12.9,14.3,rampTop]);
+ const p=[],uv=[],col=[],idx=[];
+ for(const z of zs)for(const x of xs){p.push(x,-.25,z);uv.push(x/1.35,z/1.35);const m=.88+.055*Math.sin(x*.72+z*.48)+.055*Math.cos(x*.29-z*.38);col.push(m*.98,m,m*.96);}
+ for(let j=0;j<zs.length-1;j++)for(let i=0;i<xs.length-1;i++){if(terrainHole71((xs[i]+xs[i+1])/2,(zs[j]+zs[j+1])/2))continue;const a=j*xs.length+i,b=a+1,c=a+xs.length,d=c+1;idx.push(a,c,b,b,c,d);}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingSphere();const m=new T.Mesh(geo,grassMat);m.name='Césped · superficie continua';m.receiveShadow=true;garden.add(m);return m;
 }
+const turf71=terrain71();
+// A local-detail layer of short individual blades, instanced and culled by distance.
+// A fixed 4m tile bounds draw calls; far lawn is the textured mesh above.
+function grassTufts71(){
+ const rr=random(717731),verts=[],colors=[],indices=[];const bladeCount=7;
+ for(let a=0;a<bladeCount;a++){
+  const angle=rr()*Math.PI*2,dx=Math.cos(angle),dz=Math.sin(angle),nx=-dz,nz=dx,h=.033+rr()*.048,w=.0025+rr()*.004,lean=.018+rr()*.028,bx=(rr()-.5)*.032,bz=(rr()-.5)*.032,k=verts.length/3;
+  verts.push(bx+nx*w/2,0,bz+nz*w/2,bx-nx*w/2,0,bz-nz*w/2,bx+dx*lean*.35+nx*w*.32,h*.55,bz+dz*lean*.35+nz*w*.32,bx+dx*lean*.35-nx*w*.32,h*.55,bz+dz*lean*.35-nz*w*.32,bx+dx*lean,h,bz+dz*lean);colors.push(.44,.55,.31,.44,.55,.31,.70,.84,.48,.70,.84,.48,.89,.98,.69);indices.push(k,k+1,k+2,k+2,k+1,k+3,k+2,k+3,k+4);
+ }
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere();
+ const mat=new T.MeshStandardMaterial({color:0x5d783d,vertexColors:true,roughness:.94,side:T.DoubleSide,envMapIntensity:.16});
+ const tiles=[],pivot=new T.Object3D(),c=new T.Color(),n=240;for(let z=-44;z<40;z+=4)for(let x=-8;x<36;x+=4){
+  const points=[];for(let j=0;j<n;j++){const px=x+rr()*4,pz=z+rr()*4;if(lawnAt71(px,pz))points.push([px,pz]);}if(!points.length)continue;
+  const mesh=new T.InstancedMesh(geo,mat,points.length);for(let i=0;i<points.length;i++){const [px,pz]=points[i],s=.7+rr()*.7; pivot.position.set(px,-.248,pz);pivot.rotation.set(0,rr()*Math.PI*2,0);pivot.scale.set(s,.7+rr()*.7,s);pivot.updateMatrix();mesh.setMatrixAt(i,pivot.matrix);c.setRGB(.66+rr()*.3,.75+rr()*.24,.62+rr()*.28);mesh.setColorAt(i,c);}mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();mesh.receiveShadow=true;mesh.castShadow=false;mesh.visible=false;mesh.name='Hierba 3D · detalle cercano';garden.add(mesh);tiles.push({mesh,x:x+2,z:z+2,full:points.length});
+ }
+ let q=1,lastX=Infinity,lastZ=Infinity,lastY=Infinity,elapsed=1;return{tiles,setQuality(n){q=n;lastX=Infinity;for(const t of tiles)t.mesh.count=q===1?Math.ceil(t.full*.43):q===2?Math.ceil(t.full*.75):t.full;},update(x,y,z,dt,overview){elapsed+=dt;if(elapsed<.2&&Math.abs(lastX-x)<2&&Math.abs(lastZ-z)<2&&Math.abs(lastY-y)<2)return;elapsed=0;lastX=x;lastZ=z;lastY=y;const range=q===1?7:q===2?11:15;for(const t of tiles)t.mesh.visible=!overview&&y<8&&Math.abs(t.x-x)<range&&Math.abs(t.z-z)<range&&Math.hypot(t.x-x,t.z-z)<range;}};
+}
+const grassDetail71=grassTufts71();
+// 1.50 m green welded mesh: 50 x 200 mm cells, 5 mm wires,
+// 3 folded stiffening ribs. All wires and posts are instanced, no per-wire objects.
+const fenceSegments71=plot71.flatMap((a,i)=>i===12?[]:[{a,b:plot71[(i+1)%plot71.length]}]);
+function fenceBlocks71(x,z,feet){if(feet<-.6||feet>1.25)return false;return fenceSegments71.some(({a,b})=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=T.MathUtils.clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<.15;});}
+function fence71(){
+ const material=new T.MeshStandardMaterial({color:0x28553b,roughness:.64,metalness:.22,side:T.DoubleSide,envMapIntensity:.32});
+ const postMat=new T.MeshStandardMaterial({color:0x28553b,roughness:.55,metalness:.30,envMapIntensity:.38});
+ const profile=[[.025,0],[.27,0],[.30,.025],[.33,0],[.72,0],[.75,.025],[.78,0],[1.17,0],[1.20,.025],[1.23,0],[1.50,0]];
+ const v=[],idx=[],r=.0025;for(const [y,z] of profile){v.push(-r,y,z,r,y,z,0,y,z-r,0,y,z+r);}
+ for(let i=0;i<profile.length-1;i++){const a=i*4,b=a+4;idx.push(a,b,a+1,a+1,b,b+1,a+2,b+2,a+3,a+3,b+2,b+3);}
+ const vertGeo=new T.BufferGeometry();vertGeo.setAttribute('position',new T.Float32BufferAttribute(v,3));vertGeo.setIndex(idx);vertGeo.computeVertexNormals();
+ const vertical=[],horizontal=[],posts=[],seen=new Set(),p=new T.Object3D();function matrix(x,y,z,theta,sx=1,sy=1,sz=1){p.position.set(x,y,z);p.rotation.set(0,theta,0);p.scale.set(sx,sy,sz);p.updateMatrix();return p.matrix.clone();}
+ for(const {a,b} of fenceSegments71){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),theta=-Math.atan2(dz,dx),ux=dx/L,uz=dz/L,nx=-uz,nz=ux,np=Math.ceil(L/2.5);
+  for(let k=0;k<=np;k++){const x=a[0]+dx*k/np,z=a[1]+dz*k/np,key=x.toFixed(3)+','+z.toFixed(3);if(seen.has(key)||Math.hypot(x-gateLeft71[0],z-gateLeft71[1])<.01||Math.hypot(x-gateRight71[0],z-gateRight71[1])<.01)continue;seen.add(key);posts.push(matrix(x,.50,z,theta,.06,1.50,.045));}
+  const n=Math.ceil(L/.05);for(let k=0;k<=n;k++){let s=L*k/n;vertical.push(matrix(a[0]+ux*s,-.25,a[1]+uz*s,theta));}
+  for(const [h,off] of [[.025,0],[.225,0],[.425,0],[.625,0],[.825,0],[1.025,0],[1.225,0],[1.425,0],[1.50,0],[.30,.025],[.75,.025],[1.20,.025]])horizontal.push(matrix((a[0]+b[0])/2+nx*off,-.25+h,(a[1]+b[1])/2+nz*off,theta,L,.005,.005));
+ }
+ const batch=(name,g,m,arr,shadow)=>{const mesh=new T.InstancedMesh(g,m,arr.length);mesh.name=name;for(let i=0;i<arr.length;i++)mesh.setMatrixAt(i,arr[i]);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=shadow;mesh.receiveShadow=true;garden.add(mesh);return mesh;};
+ return {vertical:batch('Hércules · hilos verticales plegados',vertGeo,material,vertical,false),horizontal:batch('Hércules · hilos horizontales',new T.BoxGeometry(1,1,1),material,horizontal,false),posts:batch('Hércules · postes verdes',new T.BoxGeometry(1,1,1),postMat,posts,true)};
+}
+const perimeter71=fence71();
+// 4.51 m sliding slat gate; an anthracite finish matching the house joinery.
+// Kept passable in walkthrough, like the existing garage door.
+const gate71=new T.Group();gate71.name='Portón corredero · acceso finca';gate71.position.set(gateLeft71[0],-.25,gateLeft71[1]);gate71.rotation.y=-Math.atan2(gateRight71[1]-gateLeft71[1],gateRight71[0]-gateLeft71[0]);garden.add(gate71);
+const gateMat71=new T.MeshStandardMaterial({color:0x30383b,roughness:.45,metalness:.40,envMapIntensity:.55});
+const gatePanel71=new T.Group();gatePanel71.name='Hoja corredera de lamas';gate71.add(gatePanel71);
+box(gateWidth71/2,0,gateWidth71-.14,.065,.045,.075,gateMat71,false,gatePanel71);
+box(gateWidth71/2,0,gateWidth71-.14,.065,1.405,.065,gateMat71,false,gatePanel71);
+for(const x of [.095,gateWidth71-.095])box(x,0,.065,.065,.11,1.30,gateMat71,false,gatePanel71);
+const slats71=Math.floor((gateWidth71-.20)/.105);for(let i=0;i<slats71;i++){const x=.13+(i+.5)*(gateWidth71-.26)/slats71;box(x,0,.063,.045,.11,1.30,gateMat71,false,gatePanel71);}
+for(const x of [0,gateWidth71])box(x,0,.13,.13,0,1.50,gateMat71,false,gate71);
+box(gateWidth71/2,0,gateWidth71,.062,.007,.015,gateMat71,false,gate71);
+const gateUx73=(gateRight71[0]-gateLeft71[0])/gateWidth71,gateUz73=(gateRight71[1]-gateLeft71[1])/gateWidth71;
+const gateTravel73=gateWidth71+.03;
+slidingDoor73({name:'Portón corredero de la finca',kind:'gate',x0:gateLeft71[0],z0:gateLeft71[1],x1:gateRight71[0],z1:gateRight71[1],y:-.25,height:1.50,dx:gateUx73*gateTravel73,dz:gateUz73*gateTravel73,openRadius:2.65,keepRadius:3.30,openTime:1.65,closeTime:2.05,
+ apply(t){gatePanel71.position.x=gateTravel73*t;gatePanel71.position.z=-.09*Math.min(1,t*8);}});
+
+
 // V65: non-stylized 3D deciduous trees, original garden positions.
 // Irregular branch meshes with their own bark PBR material and alpha-cut leaf sprays.
 // Deterministic generation, no servers, no downloaded/licensed model or personal imagery.
@@ -504,7 +889,7 @@ function vegetation65(){
   }
  }
  for(let i=0;i<24;i++){
-  const a=i*2.399,x=7+Math.cos(a)*(18+i%4),z=7+Math.sin(a)*(18+i%4),height=4.8+rng()*2.2,broad=.79+rng()*.35,root=V(x,-.25,z);
+  const a=i*2.399,x=i===14?4.8:7+Math.cos(a)*(18+i%4),z=i===14?20:7+Math.sin(a)*(18+i%4),height=4.8+rng()*2.2,broad=.79+rng()*.35,root=V(x,-.25,z);
   const lean=V((rng()-.5)*.78,0,(rng()-.5)*.78),diam=.16+rng()*.075,hue=i%3===0?[.83,.94,.79]:i%3===1?[1,.92,.75]:[.89,.99,.87];
   const trunkAt=f=>root.clone().add(V(lean.x*f*f+.14*Math.sin(f*5+i)*f,height*f,lean.z*f*f+.12*Math.sin(f*6+2*i)*f));
   const trunk=Array.from({length:9},(_,j)=>trunkAt(j/8));
@@ -566,7 +951,48 @@ function kitchenDownlight61(x,z,power,index){
 }
 // I02: two aligned rows of three. Adjust the second row to the front edge of the modeled suspended ceiling as requested.
 for(const [row,z] of [[0,3.72],[1,6.02]])for(const [i,x] of [7.44,8.79,10.13].entries())kitchenDownlight61(x,z,row===0?16:14,row*3+i+1);
-for(const [x,z] of [[2,2],[2,4.3],[2,5.55],[2,7.8],[2,10.35],[2,12.4],[4.4,6.1],[4.4,9.3]])fixture(x,z,2.55,ground,13);for(const [x,z,y] of [[1.6,6.1,4.75],[3.8,6.3,4.8]])fixture(x,z,y,upper,20);
+for(const [x,z] of [[2,2],[2,4.3],[2,5.55],[2,7.8],[2,10.35],[2,12.4],[4.4,6.1],[4.4,9.3]])fixture(x,z,2.55,ground,13);fixture(1.6,6.1,4.75,upper,20);
+// V74: the landing light is on the hall-facing side of the bathroom wall,
+// centered above its doorway. Decorative opal glass globe with a discreet
+// wall mount; no dark shade, billboard or vertical screen. Same light power.
+{
+ const wallX=U(279)+.05,z=V((553+618)/2),y=2.97+2.05+.19;
+ const g=new T.Group();g.name='Aplique esfera opal sobre puerta del aseo superior';g.position.set(wallX,y,z);upper.add(g);
+ const holder=mat(0x25282a,.52,.28);
+ function fitting(name,x,r0,r1,h){const m=new T.Mesh(new T.CylinderGeometry(r0,r1,h,32),holder);m.name=name;m.rotation.z=-Math.PI/2;m.position.x=x;m.castShadow=true;g.add(m);}
+ fitting('Base mural antracita',.012,.052,.052,.024);
+ fitting('Soporte corto de la esfera',.044,.020,.024,.044);
+ const bulbMat=new T.MeshPhysicalMaterial({color:0xfff8ed,roughness:.31,clearcoat:.22,clearcoatRoughness:.35,emissive:0xffbd73,emissiveIntensity:0});bulbMat.name='Vidrio opal blanco cálido';
+ const bulb=new T.Mesh(new T.SphereGeometry(.075,40,28),bulbMat);bulb.name='Esfera luminosa de vidrio opal · 15 cm';bulb.position.x=.139;g.add(bulb);
+ const l=new T.PointLight(0xffd5a0,0,7,2);l.name='Luz cálida del distribuidor superior';l.position.x=.222;g.add(l);
+ lamps.push({l,m:bulbMat,sp:null,power:20});
+}
+// V75: a matching decorative opal globe above the now taller fixed landing
+// window. Exact window centre, between the visible rafters at x=5.4 and 6.0.
+// Mounted on the hall-facing side (+Z), not on the glass or the roof.
+{
+ const x=U((484+559)/2),z=V(471)+.175,y=5.35;
+ const g=new T.Group();g.name='Aplique esfera opal sobre fijo superior escalera';g.position.set(x,y,z);g.rotation.y=-Math.PI/2;upper.add(g);
+ const holder=mat(0x25282a,.52,.28);
+ function fitting(name,x,r0,r1,h){const m=new T.Mesh(new T.CylinderGeometry(r0,r1,h,32),holder);m.name=name;m.rotation.z=-Math.PI/2;m.position.x=x;m.castShadow=true;g.add(m);}
+ fitting('Base mural antracita',.012,.052,.052,.024);fitting('Soporte corto de la esfera',.044,.020,.024,.044);
+ const bulbMat=new T.MeshPhysicalMaterial({color:0xfff8ed,roughness:.31,clearcoat:.22,clearcoatRoughness:.35,emissive:0xffbd73,emissiveIntensity:0});bulbMat.name='Vidrio opal blanco cálido';
+ const bulb=new T.Mesh(new T.SphereGeometry(.075,40,28),bulbMat);bulb.name='Esfera luminosa de vidrio opal · 15 cm';bulb.position.x=.139;g.add(bulb);
+ const l=new T.PointLight(0xffd5a0,0,7,2);l.name='Luz cálida de fijo superior escalera';l.position.x=.222;g.add(l);
+ lamps.push({l,m:bulbMat,sp:null,power:17});
+}
+// V75: ceiling LED between the lower fixed window and the stair end.
+// Under the existing flat plaster ceiling (y=2.55); runs across X, parallel to steps.
+{
+ const x=(X(479)+X(554))/2,z=(Z(456)+sz-run)/2,y=2.55,w=.92;
+ const trim=mat(0xfaf8f5,.55,.18),lens=new T.MeshStandardMaterial({color:0xffefda,roughness:.36,emissive:0xffc58a,emissiveIntensity:0});
+ box(x,z,w,.034,y-.012,.012,trim,false,ground).name='Perfil fino de tira LED bajo descansillo';
+ box(x,z,w-.016,.023,y-.015,.004,lens,false,ground).name='Difusor LED lineal · paralelo a los peldaños';
+ for(const offset of [-.30,0,.30]){
+  const l=new T.PointLight(0xffd5a0,0,3.8,2);l.name='Luz tira LED escalera inferior';l.position.set(x+offset,y-.055,z);ground.add(l);lamps.push({l,m:lens,sp:null,power:5});
+ }
+}
+
 // V66: exterior lighting traced from I02 (4 facade symbols + 1 porch ceiling point).
 // The garage linear luminaire is an additional explicit request; no guessed ramp fixtures.
 // Housing colour matches the simulated anthracite window and door frames.
@@ -653,7 +1079,7 @@ function lighting(dt){actualTime+=(targetTime-actualTime)*(1-Math.exp(-dt*9));if
  for(const {l,lens,power} of kitchenDownlights61){lens.emissiveIntensity=.08+1.82*art;l.intensity=power*art*groundWeight;l.visible=art*groundWeight>.005;}
  const mins=Math.round(h*60)%1440;timeValue.value=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');lightState.textContent=art>.7?'Luces encendidas':gold>.4?'Luz dorada':'Luz natural';if(shadowDirty||Math.abs(h-lastShadowTime)>.035){renderer.shadowMap.needsUpdate=true;lastShadowTime=h;shadowDirty=false;}}
 // Navigation
-let mode=false,level=0,yaw=0,pitch=0,keys={},pos=new T.Vector3(6.2,1.65,12.25),drag=false,lastX=0,lastY=0;const status=document.querySelector('#status'),canvas=renderer.domElement;function reset(){pos.set(6.2,1.65,12.25);yaw=0;pitch=0;level=0;update()}function update(){shadowDirty=true;roof.visible=!mode;basement.visible=!mode||level===-1||level===2;garden.visible=!mode||level===0;upper.visible=!mode||level===1||level===2;ground.visible=!mode||level===0||level===2;roof.visible=!mode;document.querySelector('#mode').textContent=mode?'Primera persona':'Casa de muñecas';document.querySelector('#levelSelect').value=String(level);document.querySelector('#level').textContent=level===2?'Tres plantas':level?'Bajocubierta':'Planta baja';document.querySelector('#cross').style.display=mode?'none':'block';status.textContent=mode?'Vista superior · cambia de planta':'Primera persona · WASD / ratón';if(mode){camera.position.set(7,25,7.15);camera.up.set(0,0,-1);camera.lookAt(7,0,7.15);if(level===2){camera.position.set(19,22,22);camera.up.set(0,1,0);camera.lookAt(6,1.5,7)}}else{camera.up.set(0,1,0)}}document.querySelector('#mode').onclick=()=>{mode=!mode;if(document.pointerLockElement)document.exitPointerLock();update()};document.querySelector('#level').onclick=()=>{level=1-level;if(!mode){pos.set(level?3.6:6.2,level?4.62:1.65,level?6.3:12.25)}update()};document.querySelector('#reset').onclick=()=>{mode=false;reset()};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('blur',()=>keys={});canvas.addEventListener('pointerdown',e=>{if(mode||tour)return;drag=true;lastX=e.clientX;lastY=e.clientY;if(e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch?.(()=>{});else canvas.setPointerCapture(e.pointerId)});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(mode||tour)return;if(document.pointerLockElement===canvas||drag){let dx=document.pointerLockElement?e.movementX:e.clientX-lastX,dy=document.pointerLockElement?e.movementY:e.clientY-lastY;yaw-=dx*.0025;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*.0025));lastX=e.clientX;lastY=e.clientY}});for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.k]=true};b.onpointerup=b.onpointercancel=()=>keys[b.dataset.k]=false}function blocked(x,z,feet){return coll.some(o=>feet+.22<o.y+o.h&&feet+1.45>o.y&&Math.abs(x-o.x)<o.w/2+.16&&Math.abs(z-o.z)<o.d/2+.16)}
+let mode=false,level=0,yaw=0,pitch=0,keys={},pos=new T.Vector3(6.2,1.65,12.25),drag=false,lastX=0,lastY=0;const status=document.querySelector('#status'),canvas=renderer.domElement;function reset(){pos.set(6.2,1.65,12.25);yaw=0;pitch=0;level=0;update()}function update(){scene.fog.near=35;scene.fog.far=100;shadowDirty=true;roof.visible=!mode;basement.visible=!mode||level===-1||level===2;garden.visible=!mode||level===0;upper.visible=!mode||level===1||level===2;ground.visible=!mode||level===0||level===2;roof.visible=!mode;document.querySelector('#mode').textContent=mode?'Primera persona':'Casa de muñecas';document.querySelector('#levelSelect').value=String(level);document.querySelector('#level').textContent=level===2?'Tres plantas':level?'Bajocubierta':'Planta baja';document.querySelector('#cross').style.display=mode?'none':'block';status.textContent=mode?'Vista superior · cambia de planta':'Primera persona · WASD / ratón';if(mode){camera.position.set(7,25,7.15);camera.up.set(0,0,-1);camera.lookAt(7,0,7.15);if(level===2){camera.position.set(19,22,22);camera.up.set(0,1,0);camera.lookAt(6,1.5,7)}}else{camera.up.set(0,1,0)}}document.querySelector('#mode').onclick=()=>{mode=!mode;if(document.pointerLockElement)document.exitPointerLock();update()};document.querySelector('#level').onclick=()=>{level=1-level;if(!mode){pos.set(level?3.6:6.2,level?4.62:1.65,level?6.3:12.25)}update()};document.querySelector('#reset').onclick=()=>{mode=false;reset()};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('blur',()=>keys={});canvas.addEventListener('pointerdown',e=>{if(mode||tour)return;drag=true;lastX=e.clientX;lastY=e.clientY;if(e.pointerType==='mouse')canvas.requestPointerLock?.()?.catch?.(()=>{});else canvas.setPointerCapture(e.pointerId)});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(mode||tour)return;if(document.pointerLockElement===canvas||drag){let dx=document.pointerLockElement?e.movementX:e.clientX-lastX,dy=document.pointerLockElement?e.movementY:e.clientY-lastY;yaw-=dx*.0025;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*.0025));lastX=e.clientX;lastY=e.clientY}});for(let b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.k]=true};b.onpointerup=b.onpointercancel=()=>keys[b.dataset.k]=false}function blocked(x,z,feet){return doorBlocks73(x,z,feet)||fenceBlocks71(x,z,feet)||coll.some(o=>feet+.22<o.y+o.h&&feet+1.45>o.y&&Math.abs(x-o.x)<o.w/2+.16&&Math.abs(z-o.z)<o.d/2+.16)}
 function walkHeight(x,z,feet){if(x<0&&x>rampX&&z>=rampEnd&&z<=rampTop)return rampSurface(x,z);if((x<0||x>14.05||z<0||z>14.3)&&feet>-.6)return -.25;const inFlight=x>sx-.04&&x<sx+sw+.04&&z>=sz-run-.12&&z<=sz+.12;if(inFlight){const up=T.MathUtils.clamp((sz-z)/run,0,1)*2.97;const down=-T.MathUtils.clamp((z-(sz-run))/run,0,1)*3;return Math.abs(feet-up)<Math.abs(feet-down)?up:down;}return feet< -1.5?-3:feet>1.45?2.97:0;}
 const xrF=new T.Vector3(),xrS=new T.Vector3(),xrUp=new T.Vector3(0,1,0);function floorBaseY(){return level===1?2.97:level===-1?-3:0}function xrAxes(src){const a=src?.gamepad?.axes||[];if(a.length>=4){const m0=Math.hypot(a[0],a[1]),m1=Math.hypot(a[2],a[3]);return m1>m0?[a[2],a[3]]:[a[0],a[1]]}return[a[0]||0,a[1]||0]}function vrTick(dt){let moveX=0,moveY=0;const session=renderer.xr.getSession();if(session)for(const src of session.inputSources){if(!src.gamepad)continue;const [ax,ay]=xrAxes(src);if(src.handedness==='left'){moveX=ax;moveY=ay;break}else if(src.handedness!=='right'&&Math.hypot(ax,ay)>Math.hypot(moveX,moveY)){moveX=ax;moveY=ay}}xrF.set(0,0,-1).applyQuaternion(camera.quaternion);xrF.y=0;if(xrF.lengthSq()<1e-6)xrF.set(0,0,-1);xrF.normalize();xrS.crossVectors(xrF,xrUp).normalize();const speed=1.65,baseY=pos.y;const dx=(xrS.x*moveX+xrF.x*(-moveY))*dt*speed,dz=(xrS.z*moveX+xrF.z*(-moveY))*dt*speed;if(!blocked(pos.x+dx,pos.z,baseY))pos.x+=dx;if(!blocked(pos.x,pos.z+dz,baseY))pos.z+=dz;pos.y=walkHeight(pos.x,pos.z,baseY);const next=pos.y<-.15?-1:pos.y>1.45?1:0;if(next!==level){level=next;update()}xrRig.position.copy(pos)}
 // Guided tour: waypoints in the same plan coordinate system as the existing model.
@@ -665,7 +1091,7 @@ stop('Salón','60,78 m² · zona de día compartida','Techo de madera vista y es
 stop('Comedor','Incluido en los 60,78 m²','Espacio abierto conectado con la cocina y el porche.',[g(650,750),g(650,650)],v(9.1,7.9,1.1));
 stop('Cocina','Incluida en los 60,78 m²','Península para desayunos y comidas informales.',[g(650,550),g(650,420)],v(9.4,4.2,1.2));
 stop('Porche','15,00 m²','Comedor exterior cubierto con vistas al jardín.',[g(650,650),g(950,680),g(980,600),g(980,540)],v(12.5,4.8,1));
-stop('Distribuidor','6,30 m²','Zona privada independiente con librería integrada.',[g(980,680),g(650,680),g(650,950),g(420,950),g(420,760)],g(420,450));
+stop('Distribuidor','6,30 m²','Zona privada independiente con librería integrada.',[g(980,680),g(650,680),g(650,906),g(420,906),g(420,760)],g(420,450));
 stop('Dormitorio 1','20,35 m²','Suite principal con vestidor y baño privado.',[g(420,460),g(420,410),g(420,245),g(310,220)],v(1.9,1.90,1));
 stop('Baño 1','5,10 m²','Baño privado junto al vestidor.',[g(420,245),g(420,410),g(333,410),g(333,480)],v(1.4,5.55,1));
 stop('Dormitorio 2','10,54 m²','Habitación independiente con luz natural.',[g(333,410),g(420,410),g(420,460),g(420,710),g(340,710)],v(1.65,7.8,1));
@@ -681,7 +1107,8 @@ function aim(target,dt){lookM.lookAt(camera.position,target,upVec);desiredQ.setF
 function showStop(s){document.querySelector('#tourCount').textContent=`VISITA GUIADA · ${idx+1} / ${stops.length}`;document.querySelector('#tourName').textContent=s.name;document.querySelector('#tourArea').textContent=s.area;document.querySelector('#tourPoint').textContent=s.point;label.classList.add('show');}
 function startTour(){if(tour){endTour(false);return}mode=false;level=0;update();keys={};drag=false;if(document.pointerLockElement)document.exitPointerLock();tour=true;idx=0;leg=0;hold=0;phase='walk';camera.position.copy(stops[0].path[0]);camera.up.set(0,1,0);camera.lookAt(stops[0].path[1]);document.body.classList.add('touring');tourButton.textContent='Detener visita';status.textContent='Visita guiada automática';label.classList.remove('show');startMusic();}
 function endTour(final){tour=false;document.body.classList.remove('touring');tourButton.textContent='Iniciar visita / Start Tour';stopMusic();if(!final){label.classList.remove('show');mode=false;pos.copy(camera.position);const e=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=e.y;pitch=e.x;update();}else{mode=true;level=2;update();status.textContent='Vista completa · tres plantas';}}
-function tourTick(dt){const s=stops[idx];if(phase==='walk'){const dest=s.path[leg];const dist=camera.position.distanceTo(dest);if(dist<.035){camera.position.copy(dest);leg++;if(leg>=s.path.length){phase='hold';hold=0;showStop(s);}return;}lookTarget.copy(dest);lookTarget.y=camera.position.y; if(dist>.15)aim(lookTarget,dt);camera.position.lerp(dest,Math.min(1,dt*.72/dist));}else if(phase==='hold'){hold+=dt;aim(s.look,dt);if(hold>=5){label.classList.remove('show');idx++;leg=0;if(idx>=stops.length){idx=stops.length-1;phase='rise';rise=0;from.copy(camera.position);startQ.copy(camera.quaternion);roof.visible=false;shadowDirty=true;}else phase='walk';}}else{rise+=dt;const t=Math.min(1,rise/7),e=t*t*(3-2*t);camera.position.lerpVectors(from,v(19,22,22),e);lookM.lookAt(v(19,22,22),v(6,7,1.5),new T.Vector3(0,1,0));desiredQ.setFromRotationMatrix(lookM);camera.quaternion.copy(startQ).slerp(desiredQ,e);if(t===1){document.querySelector('#tourName').textContent='Asturias · vivienda completa';document.querySelector('#tourArea').textContent='319,09 m² útiles';document.querySelector('#tourPoint').textContent='Tres plantas conectadas por un espacio a doble altura.';document.querySelector('#tourCount').textContent='FIN DE LA VISITA';label.classList.add('show');endTour(true);}}document.querySelector('#tourBar').style.width=(100*(idx+(phase==='hold'?hold/5:0))/stops.length)+'%';}
+function tourTick(dt){const s=stops[idx];if(phase==='walk'){const dest=s.path[leg];const dist=camera.position.distanceTo(dest);if(dist<.035){camera.position.copy(dest);leg++;if(leg>=s.path.length){phase='hold';hold=0;showStop(s);}return;}lookTarget.copy(dest);lookTarget.y=camera.position.y; if(dist>.15)aim(lookTarget,dt);const step=Math.min(1,dt*.72/dist),nx=T.MathUtils.lerp(camera.position.x,dest.x,step),nz=T.MathUtils.lerp(camera.position.z,dest.z,step),ny=T.MathUtils.lerp(camera.position.y,dest.y,step);
+ if(!doorBlocks73(nx,nz,ny-1.65))camera.position.set(nx,ny,nz);}else if(phase==='hold'){hold+=dt;aim(s.look,dt);if(hold>=5){label.classList.remove('show');idx++;leg=0;if(idx>=stops.length){idx=stops.length-1;phase='rise';rise=0;from.copy(camera.position);startQ.copy(camera.quaternion);roof.visible=false;shadowDirty=true;}else phase='walk';}}else{rise+=dt;const t=Math.min(1,rise/7),e=t*t*(3-2*t);camera.position.lerpVectors(from,v(19,22,22),e);lookM.lookAt(v(19,22,22),v(6,7,1.5),new T.Vector3(0,1,0));desiredQ.setFromRotationMatrix(lookM);camera.quaternion.copy(startQ).slerp(desiredQ,e);if(t===1){document.querySelector('#tourName').textContent='Asturias · vivienda completa';document.querySelector('#tourArea').textContent='319,09 m² útiles';document.querySelector('#tourPoint').textContent='Tres plantas conectadas por un espacio a doble altura.';document.querySelector('#tourCount').textContent='FIN DE LA VISITA';label.classList.add('show');endTour(true);}}document.querySelector('#tourBar').style.width=(100*(idx+(phase==='hold'?hold/5:0))/stops.length)+'%';}
 // V69: original upbeat instrumental "Paseo de luz" — 112 BPM, 4/4.
 // Bright electric-piano plucks, a mellow bass, understated percussion and
 // alternating melodic phrases. Everything is synthesized locally in Web Audio.
@@ -796,12 +1223,34 @@ muteButton.onclick=()=>{muted=!muted;muteButton.textContent=muted?'Activar músi
 for(const id of ['mode','level','reset']){const el=document.querySelector('#'+id),old=el.onclick;el.onclick=()=>{if(tour)endTour(false);label.classList.remove('show');if(level===2)level=0;old();};}
 addEventListener('keydown',e=>{if(tour&&e.key==='Escape')endTour(false);});
 
-function updateEntryDoor(dt){
- if(!entryDoor)return;const p=tour?camera.position:pos,feet=renderer.xr.isPresenting?p.y:p.y-1.65;
- const near=!mode&&Math.abs(feet)<.70&&Math.hypot(p.x-entryDoor.mid,p.z-entryDoor.z)<2.05;
- const target=near?Math.PI/2:0,old=entryDoor.pivot.rotation.y;let a=old+(target-old)*(1-Math.exp(-dt*7));if(Math.abs(target-a)<.002)a=target;entryDoor.pivot.rotation.y=a;if(Math.abs(a-old)>.002)shadowDirty=true;
+// Proximity, hysteresis and a short clearance hold. A door stays open while
+// the viewer is within its threshold or near the swinging/sliding leaf.
+// Teleports, initial welcome and dollhouse mode do not open doors by themselves.
+let lastDoorViewer73=null;
+function updateAutomaticDoors73(dt){
+ const xr=renderer.xr.isPresenting,p=tour?camera.position:pos,feet=xr&&!tour?p.y:p.y-1.65;
+ const enabled=!mode&&welcome.hidden&&(!tour||phase!=='rise');
+ const last=lastDoorViewer73,travel=last?Math.hypot(p.x-last.x,p.z-last.z):0;
+ const moved=travel>.0005&&travel<.35;
+ for(const d of autoDoors73){
+  const valid=enabled&&sameFloor73(d,feet),dist=closedDistance73(d,p.x,p.z);
+  const oldDist=last&&sameFloor73(d,last.feet)?closedDistance73(d,last.x,last.z):Infinity;
+  const approach=moved&&dist<oldDist-.0002;
+  const nearLeaf=(d.kind==='hinge'||d.kind==='gate')&&d.progress>.05&&segmentDistance73(p.x,p.z,...d.leaf(d.amount))<.38;
+  const nearGateTrack=d.kind==='gate'&&d.progress>.05&&segmentDistance73(p.x,p.z,d.x0,d.z0,...d.leaf(1).slice(2))<.35;
+  if(valid&&(d.request||(dist<d.openRadius&&approach))){d.active=true;d.hold=.40;}
+  if(d.active){
+   if(valid&&(dist<d.keepRadius||nearLeaf||nearGateTrack)){d.hold=.40;}
+   else{d.hold-=dt;if(d.hold<=0||!enabled){d.active=false;d.hold=0;}}
+  }
+  d.request=false;
+  const old=d.progress,delta=dt/(d.active?d.openTime:d.closeTime);
+  d.progress=T.MathUtils.clamp(old+(d.active?delta:-delta),0,1);
+  if(d.progress!==old){d.amount=d.progress*d.progress*(3-2*d.progress);d.apply(d.amount);shadowDirty=true;}
+ }
+ lastDoorViewer73=enabled?{x:p.x,z:p.z,feet}:null;
 }
-let preXRQuality='1';let clock=new T.Clock();function tick(){let dt=Math.min(.05,clock.getDelta());if(renderer.xr.isPresenting){if(tour){tourTick(dt)}else{vrTick(dt)}}else if(tour){tourTick(dt)}else if(!mode){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*2,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*dt*2;let feet=pos.y-1.65;if(!blocked(pos.x+dx,pos.z,feet))pos.x+=dx;if(!blocked(pos.x,pos.z+dz,feet))pos.z+=dz;let oldLevel=level;feet=walkHeight(pos.x,pos.z,feet);level=feet<-.15?-1:feet>1.45?1:0;if(level!==oldLevel)update();pos.y=feet+1.65;camera.position.copy(pos);camera.rotation.set(pitch,yaw,0,'YXZ')}updateEntryDoor(dt);lighting(dt);drawScene(dt)}addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);resizeFX();});renderer.xr.addEventListener('sessionstart',()=>{if(tour)endTour(false);if(document.pointerLockElement)document.exitPointerLock();document.body.classList.add('xr');mode=false;if(level===2)level=0;update();preXRQuality=quality.value;if(Number(quality.value)>1){quality.value='1';quality.onchange()}pos.y=floorBaseY();xrRig.position.copy(pos);camera.position.set(0,0,0);camera.rotation.set(0,0,0);status.textContent='Quest 2 · mira alrededor y muévete con el stick izquierdo';visualStatus.textContent='Modo Quest 2 · calidad optimizada para VR';shadowDirty=true;});renderer.xr.addEventListener('sessionend',()=>{document.body.classList.remove('xr');xrRig.position.set(0,0,0);quality.value=preXRQuality;quality.onchange();pos.y=level===1?4.62:level===-1?-1.35:1.65;camera.position.set(pos.x,pos.y,pos.z);status.textContent='Primera persona · WASD / ratón';visualStatus.textContent='PBR y sombras · efectos avanzados listos';shadowDirty=true;});// Welcome and navigation controls.
+let preXRQuality='1';let clock=new T.Clock();function tick(){let dt=Math.min(.05,clock.getDelta());if(renderer.xr.isPresenting){if(tour){tourTick(dt)}else{vrTick(dt)}}else if(tour){tourTick(dt)}else if(!mode){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*2,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*dt*2;let feet=pos.y-1.65;if(!blocked(pos.x+dx,pos.z,feet))pos.x+=dx;if(!blocked(pos.x,pos.z+dz,feet))pos.z+=dz;let oldLevel=level;feet=walkHeight(pos.x,pos.z,feet);level=feet<-.15?-1:feet>1.45?1:0;if(level!==oldLevel)update();pos.y=feet+1.65;camera.position.copy(pos);camera.rotation.set(pitch,yaw,0,'YXZ')}updateAutomaticDoors73(dt);grassDetail71.update(renderer.xr.isPresenting?pos.x:camera.position.x,renderer.xr.isPresenting?pos.y+1.65:camera.position.y,renderer.xr.isPresenting?pos.z:camera.position.z,dt,mode);lighting(dt);drawScene(dt)}addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);resizeFX();});renderer.xr.addEventListener('sessionstart',()=>{if(tour)endTour(false);if(document.pointerLockElement)document.exitPointerLock();document.body.classList.add('xr');mode=false;if(level===2)level=0;update();preXRQuality=quality.value;if(Number(quality.value)>1){quality.value='1';quality.onchange()}pos.y=floorBaseY();xrRig.position.copy(pos);camera.position.set(0,0,0);camera.rotation.set(0,0,0);status.textContent='Quest 2 · mira alrededor y muévete con el stick izquierdo';visualStatus.textContent='Modo Quest 2 · calidad optimizada para VR';shadowDirty=true;});renderer.xr.addEventListener('sessionend',()=>{document.body.classList.remove('xr');xrRig.position.set(0,0,0);quality.value=preXRQuality;quality.onchange();pos.y=level===1?4.62:level===-1?-1.35:1.65;camera.position.set(pos.x,pos.y,pos.z);status.textContent='Primera persona · WASD / ratón';visualStatus.textContent='PBR y sombras · efectos avanzados listos';shadowDirty=true;});// Welcome and navigation controls.
 const welcome=document.querySelector('#welcome');renderer.xr.addEventListener('sessionstart',()=>{welcome.hidden=true;});document.querySelector('#welcomeStart').onclick=()=>{welcome.hidden=true;startTour();};document.querySelector('#welcomeFree').onclick=()=>{welcome.hidden=true;reset();};document.querySelector('#toggleTools').onclick=()=>document.querySelector('#ui').classList.toggle('collapsed');document.querySelector('#levelSelect').onchange=e=>{const target=Number(e.target.value);if(tour)endTour(false);label.classList.remove('show');level=target;if(target===2)mode=true;if(!mode){if(level===-1)pos.set(2,-1.35,7);else pos.set(level?3.6:6.2,level?4.62:1.65,level?6.3:12.25);}update();};canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('lostpointercapture',()=>drag=false);for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('lostpointercapture',()=>keys[b.dataset.k]=false);document.addEventListener('visibilitychange',()=>{keys={};drag=false;if(document.hidden&&audio)audio.suspend();else if(tour&&audio)audio.resume().catch(()=>{});});for(const [x,z] of [[2,4],[10,4],[2,9],[11,8.8],[11,11.4],[2,13],[6.8,10]])fixture(x,z,-.48,basement,20);document.querySelector('#exterior').onclick=()=>{if(tour)endTour(false);mode=true;level=2;update();roof.visible=true;upper.visible=true;ground.visible=true;basement.visible=true;garden.visible=true;camera.position.set(-23,11,24);camera.up.set(0,1,0);camera.lookAt(6,2,7);shadowDirty=true;};
 const fabric=grain("fabric",0xb5aa9b,.94,.002), linen=grain("fabric",0xe4ded0,.95,.002), olive=mat(0x68735b), bronze=mat(0x806a50,.38,.55);
 function roundPiece(x,z,y,rx,rz,h,m,g=ground){const o=new T.Mesh(new T.CylinderGeometry(1,1,h,48),m);o.scale.set(rx,1,rz);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;}
@@ -1132,17 +1581,17 @@ track58('office2MagneticSurfaceTrack',new T.Vector3(officeRidge58.position.x,off
 const quality=document.querySelector('#quality'),visualStatus=document.querySelector('#visualStatus');let composer=null,gtao=null,fxFailed=false,fxReady=false;
 function resizeFX(){if(composer){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}}
 function drawScene(dt=0){if(renderer.xr.isPresenting){renderer.render(scene,camera);return;}if(composer&&Number(quality.value)>1&&!fxFailed){try{composer.render(dt);return;}catch(err){console.warn('Postprocesado desactivado',err);fxFailed=true;visualStatus.textContent='PBR y sombras · efectos avanzados no disponibles';renderer.setRenderTarget(null);}}renderer.render(scene,camera);}
-quality.onchange=()=>{const q=Number(quality.value),dpr=window.devicePixelRatio||1;naturalTrees65.setQuality(q);outdoorLightQuality66(q);renderer.setPixelRatio(q===1?Math.min(dpr,1):q===2?Math.min(Math.max(dpr,1.25),1.6):Math.min(Math.max(dpr,1.75),2.5));renderer.setSize(innerWidth,innerHeight);const size=Math.min(renderer.capabilities.maxTextureSize,q===1?1024:q===2?4096:8192);sun.shadow.mapSize.set(size,size);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}for(const {l} of accentLights){l.castShadow=q>1;l.shadow.mapSize.set(q===3?2048:1024,q===3?2048:1024);if(l.shadow.map){l.shadow.map.dispose();l.shadow.map=null;}}if(gtao){gtao.updateGtaoMaterial({radius:.28,samples:q===3?24:12});gtao.updatePdMaterial({radius:5,samples:q===3?24:12});}resizeFX();shadowDirty=true;visualStatus.textContent=q===1?'Modo rápido · sin oclusión ambiental':fxReady&&!fxFailed?'PBR · GTAO · sombras '+size+'²':'PBR · sombras '+size+'² · efectos en carga';};
+quality.onchange=()=>{const q=Number(quality.value),dpr=window.devicePixelRatio||1;naturalTrees65.setQuality(q);grassDetail71.setQuality(q);outdoorLightQuality66(q);renderer.setPixelRatio(q===1?Math.min(dpr,1):q===2?Math.min(Math.max(dpr,1.25),1.6):Math.min(Math.max(dpr,1.75),2.5));renderer.setSize(innerWidth,innerHeight);const size=Math.min(renderer.capabilities.maxTextureSize,q===1?1024:q===2?4096:8192);sun.shadow.mapSize.set(size,size);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}for(const {l} of accentLights){l.castShadow=q>1;l.shadow.mapSize.set(q===3?2048:1024,q===3?2048:1024);if(l.shadow.map){l.shadow.map.dispose();l.shadow.map=null;}}if(gtao){gtao.updateGtaoMaterial({radius:.28,samples:q===3?24:12});gtao.updatePdMaterial({radius:5,samples:q===3?24:12});}resizeFX();shadowDirty=true;visualStatus.textContent=q===1?'Modo rápido · sin oclusión ambiental':fxReady&&!fxFailed?'PBR · GTAO · sombras '+size+'²':'PBR · sombras '+size+'² · efectos en carga';};
 async function loadFX(){try{const [{EffectComposer},{RenderPass},{GTAOPass},{OutputPass}]=await Promise.all([import('three/addons/postprocessing/EffectComposer.js'),import('three/addons/postprocessing/RenderPass.js'),import('three/addons/postprocessing/GTAOPass.js'),import('three/addons/postprocessing/OutputPass.js')]);const target=new T.WebGLRenderTarget(innerWidth,innerHeight,{type:T.HalfFloatType,samples:Math.min(4,renderer.capabilities.maxSamples||0)});composer=new EffectComposer(renderer,target);composer.addPass(new RenderPass(scene,camera));gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);gtao.output=GTAOPass.OUTPUT.Default;gtao.blendIntensity=.72;gtao.updateGtaoMaterial({radius:.28,distanceExponent:1.5,thickness:.8,scale:1,samples:12,screenSpaceRadius:false});gtao.updatePdMaterial({radius:5,samples:12});composer.addPass(gtao);composer.addPass(new OutputPass());fxReady=true;quality.onchange();}catch(e){console.warn(e);fxFailed=true;visualStatus.textContent='PBR · postprocesado opcional no disponible';}}
 document.querySelector('#lightMode').onchange=()=>{shadowDirty=true;};
-const shots={living:[6.75,1.62,10.25,9.1,1.43,12.65,0],dining:[6.8,1.62,9.55,9.1,1.25,7.9,0],kitchen:[6.6,1.55,8.7,8.7,2.0,4.6,0],sink:[9.57,1.70,4.23,10.05,.99,3.05,0],appliances:[8.98,1.65,4.13,7.22,1.20,4.14,0],kitchenCorner:[9.27,1.68,4.64,7.48,1.65,3.39,0],peninsula:[9.1,1.65,3.80,9.42,.51,5.2,0],reading:[10.85,1.58,9.45,12.35,.95,10.5,0],bed:[3.7,1.60,2.8,1.9,.95,1.90,0],office:[3.7,4.57,3.85,2.6,3.9,2.4,1],facade:[9.6,1.43,18.6,8.0,1.5,12.9,0],porch:[13.56,1.60,6.77,12.55,2.28,4.9,0],garageOutside:[-3.80,-1.35,7.1,0,-.95,5.025,-1],puma:[-3.80,rampSurface(-3.80,10.45)+1.65,10.45,-2.25,rampSurface(-2.25,15.10)+.67,15.10,-1]};
-document.querySelector('#shot').onchange=e=>{const a=shots[e.target.value];if(!a)return;if(tour)endTour(false);mode=false;level=a[6];pos.set(a[0],a[1],a[2]);camera.position.copy(pos);camera.lookAt(a[3],a[4],a[5]);const er=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=er.y;pitch=er.x;update();e.target.value='';};
-document.querySelector('#photo').onclick=()=>{drawScene(0);try{const a=document.createElement('a');a.download='Asturias_V70_'+Date.now()+'.png';a.href=renderer.domElement.toDataURL('image/png');a.click();}catch(e){visualStatus.textContent='No se pudo guardar la captura.';}};
+const shots={camino:[-19.0,1.40,39.7,-2.36,1.15,33.20,0],finca:[-2.42,1.40,35.65,-2.35,.76,22.5,0],acceso:[-2.5,1.40,29.35,-2.30,-1.2,12.5,0],living:[6.75,1.62,10.25,9.1,1.43,12.65,0],dining:[6.8,1.62,9.55,9.1,1.25,7.9,0],kitchen:[6.6,1.55,8.7,8.7,2.0,4.6,0],sink:[9.57,1.70,4.23,10.05,.99,3.05,0],appliances:[8.98,1.65,4.13,7.22,1.20,4.14,0],kitchenCorner:[9.27,1.68,4.64,7.48,1.65,3.39,0],peninsula:[9.1,1.65,3.80,9.42,.51,5.2,0],reading:[10.85,1.58,9.45,12.35,.95,10.5,0],bed:[3.7,1.60,2.8,1.9,.95,1.90,0],office:[3.7,4.57,3.85,2.6,3.9,2.4,1],facade:[9.6,1.43,18.6,8.0,1.5,12.9,0],porch:[13.56,1.60,6.77,12.55,2.28,4.9,0],garageOutside:[-3.80,-1.35,7.1,0,-.95,5.025,-1],puma:[-3.80,rampSurface(-3.80,10.45)+1.65,10.45,-2.25,rampSurface(-2.25,15.10)+.67,15.10,-1]};
+document.querySelector('#shot').onchange=e=>{if(e.target.value==='parcela'){if(tour)endTour(false);mode=true;level=2;update();roof.visible=true;garden.visible=true;scene.fog.near=105;scene.fog.far=150;camera.position.set(12.5,83,-3);camera.up.set(0,0,-1);camera.lookAt(12.5,-.25,-3);shadowDirty=true;e.target.value='';return;}const a=shots[e.target.value];if(!a)return;if(tour)endTour(false);mode=false;level=a[6];pos.set(a[0],a[1],a[2]);camera.position.copy(pos);camera.lookAt(a[3],a[4],a[5]);const er=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=er.y;pitch=er.x;update();e.target.value='';};
+document.querySelector('#photo').onclick=()=>{drawScene(0);try{const a=document.createElement('a');a.download='Asturias_V76_'+Date.now()+'.png';a.href=renderer.domElement.toDataURL('image/png');a.click();}catch(e){visualStatus.textContent='No se pudo guardar la captura.';}};
 if(matchMedia("(pointer:coarse)").matches)quality.value="1";quality.onchange();let fxRequested=false;function requestFX(){if(!fxRequested&&Number(quality.value)>1){fxRequested=true;loadFX();}}quality.addEventListener("change",requestFX);requestFX();
 update();renderer.setAnimationLoop(tick);
 
 // V56: actual external GLB and PBR assets. No changes to the architecture or collision geometry.
-const ASSETS53={"wc":{"path":"models/wc.glb","url":"https://cdn.mint.gg/owned-artifacts/32746877d863058dab3257abae7a614874c94edc5da59a8afcab4e295ae0ed52","source":"https://mint.gg/free-3d-models/wall-mounted-toilet","license":"CC0-1.0","kind":"glb"},"vanity":{"path":"models/vanity.glb","url":"https://cdn.mint.gg/owned-artifacts/42e8a2c456a47e0a19520e146522a9937aff7b6c9971aef6d8427d0fc8fff960","source":"https://mint.gg/free-3d-models/wooden-bathroom-vanity","license":"CC0-1.0","kind":"glb"},"sofa":{"path":"models/sofa.glb","url":"https://cdn.mint.gg/owned-artifacts/f1f7c923436819e6b5b1126294127dc9a7738f69599c15080b4e4c28db3a6277","source":"https://mint.gg/free-3d-models/modern-gray-sofa","license":"CC0-1.0","kind":"glb"},"chair":{"path":"models/chair.glb","url":"https://cdn.mint.gg/owned-artifacts/89ffe4f75269ff5171f17dc25fa1fd1eba88c22a0a1c57f2d0e73e8347214396","source":"https://mint.gg/free-3d-models/upholstered-dining-chair","license":"CC0-1.0","kind":"glb"},"bed":{"path":"models/bed.glb","url":"https://cdn.mint.gg/owned-artifacts/730c40081716b12f9a7766a5b7a90cb800f14b50db41fa583c8942bf9f780e98","source":"https://mint.gg/free-3d-models/double-bed-with-headboard","license":"CC0-1.0","kind":"glb"},"floorlamp":{"path":"models/floorlamp.glb","url":"https://cdn.mint.gg/owned-artifacts/65c8bb0a8386fbb3398fba39a65fb52b7163667610d7074b5ca606fb1df8128e","source":"https://mint.gg/free-3d-models/modern-floor-lamp","license":"CC0-1.0","kind":"glb"},"floor_diff":{"path":"textures/floor_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"floor_nor_gl":{"path":"textures/floor_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"floor_rough":{"path":"textures/floor_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"ceiling_diff":{"path":"textures/ceiling_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_diff_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"ceiling_nor_gl":{"path":"textures/ceiling_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"ceiling_rough":{"path":"textures/ceiling_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_rough_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"wall_diff":{"path":"textures/wall_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"wall_nor_gl":{"path":"textures/wall_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"wall_rough":{"path":"textures/wall_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"facade_diff":{"path":"textures/facade_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_diff_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"facade_nor_gl":{"path":"textures/facade_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"facade_rough":{"path":"textures/facade_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_rough_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"sky":{"path":"textures/sky.hdr","url":"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/farmland_overcast_1k.hdr","source":"https://polyhaven.com/a/farmland_overcast","license":"CC0-1.0","kind":"hdr"},"puma":{"path":"models/puma_1998_red.glb","source":"Archivo GLB aportado por el usuario y adaptado localmente","license":"No indicada en el archivo aportado","kind":"glb","localOnly":true}};
+const ASSETS53={"wc":{"path":"models/wc.glb","url":"https://cdn.mint.gg/owned-artifacts/32746877d863058dab3257abae7a614874c94edc5da59a8afcab4e295ae0ed52","source":"https://mint.gg/free-3d-models/wall-mounted-toilet","license":"CC0-1.0","kind":"glb"},"vanity":{"path":"models/vanity.glb","url":"https://cdn.mint.gg/owned-artifacts/42e8a2c456a47e0a19520e146522a9937aff7b6c9971aef6d8427d0fc8fff960","source":"https://mint.gg/free-3d-models/wooden-bathroom-vanity","license":"CC0-1.0","kind":"glb"},"sofa":{"path":"models/sofa.glb","url":"https://cdn.mint.gg/owned-artifacts/f1f7c923436819e6b5b1126294127dc9a7738f69599c15080b4e4c28db3a6277","source":"https://mint.gg/free-3d-models/modern-gray-sofa","license":"CC0-1.0","kind":"glb"},"chair":{"path":"models/chair.glb","url":"https://cdn.mint.gg/owned-artifacts/89ffe4f75269ff5171f17dc25fa1fd1eba88c22a0a1c57f2d0e73e8347214396","source":"https://mint.gg/free-3d-models/upholstered-dining-chair","license":"CC0-1.0","kind":"glb"},"bed":{"path":"models/bed.glb","url":"https://cdn.mint.gg/owned-artifacts/730c40081716b12f9a7766a5b7a90cb800f14b50db41fa583c8942bf9f780e98","source":"https://mint.gg/free-3d-models/double-bed-with-headboard","license":"CC0-1.0","kind":"glb"},"floorlamp":{"path":"models/floorlamp.glb","url":"https://cdn.mint.gg/owned-artifacts/65c8bb0a8386fbb3398fba39a65fb52b7163667610d7074b5ca606fb1df8128e","source":"https://mint.gg/free-3d-models/modern-floor-lamp","license":"CC0-1.0","kind":"glb"},"floor_diff":{"path":"textures/floor_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"floor_nor_gl":{"path":"textures/floor_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"floor_rough":{"path":"textures/floor_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg","source":"https://polyhaven.com/a/wood_floor","license":"CC0-1.0","kind":"jpg"},"ceiling_diff":{"path":"textures/ceiling_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_diff_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"ceiling_nor_gl":{"path":"textures/ceiling_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"ceiling_rough":{"path":"textures/ceiling_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_rough_1k.jpg","source":"https://polyhaven.com/a/white_planks_clean","license":"CC0-1.0","kind":"jpg"},"wall_diff":{"path":"textures/wall_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"wall_nor_gl":{"path":"textures/wall_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"wall_rough":{"path":"textures/wall_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg","source":"https://polyhaven.com/a/white_plaster_02","license":"CC0-1.0","kind":"jpg"},"facade_diff":{"path":"textures/facade_diff.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_diff_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"facade_nor_gl":{"path":"textures/facade_nor_gl.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_nor_gl_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"facade_rough":{"path":"textures/facade_rough.jpg","url":"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_rough_1k.jpg","source":"https://polyhaven.com/a/white_stucco","license":"CC0-1.0","kind":"jpg"},"sky":{"path":"textures/sky.hdr","url":"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/farmland_overcast_1k.hdr","source":"https://polyhaven.com/a/farmland_overcast","license":"CC0-1.0","kind":"hdr"},"puma":{"path":"models/puma_1998_red.glb","source":"Archivo GLB aportado por el usuario y adaptado localmente","license":"No indicada en el archivo aportado","kind":"glb","localOnly":true},"grass_diff":{"path":"textures/grass_diff.jpg","source":"Textura procedural original V71","license":"Original, incluida con la visualización","kind":"jpg","localOnly":true},"grass_bump":{"path":"textures/grass_bump.jpg","source":"Textura procedural original V71","license":"Original, incluida con la visualización","kind":"jpg","localOnly":true},"asphalt_diff":{"path":"textures/asphalt_diff.jpg","source":"Textura procedural original V71","license":"Original, incluida con la visualización","kind":"jpg","localOnly":true},"asphalt_bump":{"path":"textures/asphalt_bump.jpg","source":"Textura procedural original V71","license":"Original, incluida con la visualización","kind":"jpg","localOnly":true}};
 const report53=document.querySelector('#assetReport'), log53=document.querySelector('#assetLog'), status53=document.querySelector('#assetStatus');
 document.querySelector('#assetDetails').onclick=()=>report53.open=!report53.open;
 const state53={};
@@ -1190,6 +1639,7 @@ async function surface53(key,m,rx,ry,rough,normalStrength){
  if(r){m.roughnessMap=r;m.roughness=rough;}if(key==='wall'){paintedCeiling.map=m.map;paintedCeiling.bumpMap=m.bumpMap;paintedCeiling.normalMap=m.normalMap;paintedCeiling.normalScale.copy(m.normalScale);paintedCeiling.roughnessMap=m.roughnessMap;paintedCeiling.roughness=m.roughness;paintedCeiling.emissiveMap=m.map;paintedCeiling.needsUpdate=true;}if(key==='ceiling')m.emissiveMap=m.map;m.needsUpdate=true;shadowDirty=true;
 }
 async function sky53(){try{const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');const {data,origin}=await bytes53('sky');const url=URL.createObjectURL(new Blob([data]));try{const hdr=await new RGBELoader().loadAsync(url);hdr.mapping=T.EquirectangularReflectionMapping;const pmrem=new T.PMREMGenerator(renderer);const next=pmrem.fromEquirectangular(hdr);scene.environment=next.texture;hdr.dispose();pmrem.dispose();env.dispose();assetState53('sky','ok',origin);}finally{URL.revokeObjectURL(url)}}catch(e){console.warn('V56 HDRI',e);assetState53('sky','fallback');}}
-async function loadAssets53(){assetState53('wc','pending');let loader;try{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');loader=new GLTFLoader();}catch(e){for(const k of ['wc','vanity','sofa','chair','bed','floorlamp','puma'])assetState53(k,'fallback');}const tasks=[()=>surface53('floor',floor,1.44/1.7,2.45/1.7,.58,.35),()=>surface53('ceiling',ceiling,1.44/1.8,2.45/1.8,.86,.10),()=>surface53('wall',white,1,1,.95,.07),()=>surface53('facade',facade,1,1,.95,.16),()=>sky53(),...(loader?[()=>loadPuma70(loader),...['wc','vanity','sofa','chair','bed','floorlamp'].map(k=>()=>model53(k,loader))]:[])];let i=0;async function worker(){while(i<tasks.length){const j=i++;try{await tasks[j]();}catch(e){console.warn(e);}}}await Promise.all([worker(),worker(),worker()]);}
+async function groundTexture71(key,mat,bump){const [diff,relief]=await Promise.all([tex53(key+"_diff",1,1),tex53(key+"_bump",1,1)]);if(diff){mat.map=diff;mat.color.setHex(0xffffff);}if(relief){mat.bumpMap=relief;mat.bumpScale=bump;}mat.needsUpdate=true;}
+async function loadAssets53(){assetState53('wc','pending');let loader;try{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');loader=new GLTFLoader();}catch(e){for(const k of ['wc','vanity','sofa','chair','bed','floorlamp','puma'])assetState53(k,'fallback');}const tasks=[()=>groundTexture71("grass",grassMat,.018),()=>groundTexture71("asphalt",rampMat,.011),()=>surface53('floor',floor,1.44/1.7,2.45/1.7,.58,.35),()=>surface53('ceiling',ceiling,1.44/1.8,2.45/1.8,.86,.10),()=>surface53('wall',white,1,1,.95,.07),()=>surface53('facade',facade,1,1,.95,.16),()=>sky53(),...(loader?[()=>loadPuma70(loader),...['wc','vanity','sofa','chair','bed','floorlamp'].map(k=>()=>model53(k,loader))]:[])];let i=0;async function worker(){while(i<tasks.length){const j=i++;try{await tasks[j]();}catch(e){console.warn(e);}}}await Promise.all([worker(),worker(),worker()]);}
 loadAssets53();
 </script></body></html>

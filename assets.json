@@ -138,5 +138,33 @@
     "license": "No indicada en el archivo aportado",
     "kind": "glb",
     "localOnly": true
+  },
+  "grass_diff": {
+    "path": "textures/grass_diff.jpg",
+    "source": "Textura procedural original V71",
+    "license": "Original, incluida con la visualización",
+    "kind": "jpg",
+    "localOnly": true
+  },
+  "grass_bump": {
+    "path": "textures/grass_bump.jpg",
+    "source": "Textura procedural original V71",
+    "license": "Original, incluida con la visualización",
+    "kind": "jpg",
+    "localOnly": true
+  },
+  "asphalt_diff": {
+    "path": "textures/asphalt_diff.jpg",
+    "source": "Textura procedural original V71",
+    "license": "Original, incluida con la visualización",
+    "kind": "jpg",
+    "localOnly": true
+  },
+  "asphalt_bump": {
+    "path": "textures/asphalt_bump.jpg",
+    "source": "Textura procedural original V71",
+    "license": "Original, incluida con la visualización",
+    "kind": "jpg",
+    "localOnly": true
   }
 }
