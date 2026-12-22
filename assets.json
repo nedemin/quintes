@@ -1,0 +1,142 @@
+{
+  "wc": {
+    "path": "models/wc.glb",
+    "url": "https://cdn.mint.gg/owned-artifacts/32746877d863058dab3257abae7a614874c94edc5da59a8afcab4e295ae0ed52",
+    "source": "https://mint.gg/free-3d-models/wall-mounted-toilet",
+    "license": "CC0-1.0",
+    "kind": "glb"
+  },
+  "vanity": {
+    "path": "models/vanity.glb",
+    "url": "https://cdn.mint.gg/owned-artifacts/42e8a2c456a47e0a19520e146522a9937aff7b6c9971aef6d8427d0fc8fff960",
+    "source": "https://mint.gg/free-3d-models/wooden-bathroom-vanity",
+    "license": "CC0-1.0",
+    "kind": "glb"
+  },
+  "sofa": {
+    "path": "models/sofa.glb",
+    "url": "https://cdn.mint.gg/owned-artifacts/f1f7c923436819e6b5b1126294127dc9a7738f69599c15080b4e4c28db3a6277",
+    "source": "https://mint.gg/free-3d-models/modern-gray-sofa",
+    "license": "CC0-1.0",
+    "kind": "glb"
+  },
+  "chair": {
+    "path": "models/chair.glb",
+    "url": "https://cdn.mint.gg/owned-artifacts/89ffe4f75269ff5171f17dc25fa1fd1eba88c22a0a1c57f2d0e73e8347214396",
+    "source": "https://mint.gg/free-3d-models/upholstered-dining-chair",
+    "license": "CC0-1.0",
+    "kind": "glb"
+  },
+  "bed": {
+    "path": "models/bed.glb",
+    "url": "https://cdn.mint.gg/owned-artifacts/730c40081716b12f9a7766a5b7a90cb800f14b50db41fa583c8942bf9f780e98",
+    "source": "https://mint.gg/free-3d-models/double-bed-with-headboard",
+    "license": "CC0-1.0",
+    "kind": "glb"
+  },
+  "floorlamp": {
+    "path": "models/floorlamp.glb",
+    "url": "https://cdn.mint.gg/owned-artifacts/65c8bb0a8386fbb3398fba39a65fb52b7163667610d7074b5ca606fb1df8128e",
+    "source": "https://mint.gg/free-3d-models/modern-floor-lamp",
+    "license": "CC0-1.0",
+    "kind": "glb"
+  },
+  "floor_diff": {
+    "path": "textures/floor_diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "floor_nor_gl": {
+    "path": "textures/floor_nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "floor_rough": {
+    "path": "textures/floor_rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "ceiling_diff": {
+    "path": "textures/ceiling_diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_diff_1k.jpg",
+    "source": "https://polyhaven.com/a/white_planks_clean",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "ceiling_nor_gl": {
+    "path": "textures/ceiling_nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_nor_gl_1k.jpg",
+    "source": "https://polyhaven.com/a/white_planks_clean",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "ceiling_rough": {
+    "path": "textures/ceiling_rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_planks_clean/white_planks_clean_rough_1k.jpg",
+    "source": "https://polyhaven.com/a/white_planks_clean",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "wall_diff": {
+    "path": "textures/wall_diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg",
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "wall_nor_gl": {
+    "path": "textures/wall_nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg",
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "wall_rough": {
+    "path": "textures/wall_rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg",
+    "source": "https://polyhaven.com/a/white_plaster_02",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "facade_diff": {
+    "path": "textures/facade_diff.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_diff_1k.jpg",
+    "source": "https://polyhaven.com/a/white_stucco",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "facade_nor_gl": {
+    "path": "textures/facade_nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_nor_gl_1k.jpg",
+    "source": "https://polyhaven.com/a/white_stucco",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "facade_rough": {
+    "path": "textures/facade_rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_rough_1k.jpg",
+    "source": "https://polyhaven.com/a/white_stucco",
+    "license": "CC0-1.0",
+    "kind": "jpg"
+  },
+  "sky": {
+    "path": "textures/sky.hdr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/farmland_overcast_1k.hdr",
+    "source": "https://polyhaven.com/a/farmland_overcast",
+    "license": "CC0-1.0",
+    "kind": "hdr"
+  },
+  "puma": {
+    "path": "models/puma_1998_red.glb",
+    "source": "Archivo GLB aportado por el usuario y adaptado localmente",
+    "license": "No indicada en el archivo aportado",
+    "kind": "glb",
+    "localOnly": true
+  }
+}
