@@ -174,5 +174,29 @@
     "license": "CC-BY-4.0",
     "kind": "glb",
     "localOnly": true
+  },
+  "opal_glass": {
+    "path": "models/opal_glass_v80.glb",
+    "source": "https://mint.gg/free-3d-models/globe-ceiling-lamp",
+    "author": "Mint",
+    "license": "CC0-1.0; malla exterior adaptada a esfera y materiales PBR ajustados",
+    "kind": "glb",
+    "localOnly": true
+  },
+  "flos_profile": {
+    "path": "models/flos_profile_visual_v80.glb",
+    "source": "https://professional.flos.com/es/global/product/the-running-magnet-suspension-updown-feed-unit-profile-06.1617.14a/",
+    "author": "Flos Architectural",
+    "license": "CAD público del fabricante convertido para visualización privada; licencia abierta de redistribución no indicada",
+    "kind": "glb",
+    "localOnly": true
+  },
+  "flos_spot": {
+    "path": "models/flos_anthony_visual_v80.glb",
+    "source": "https://professional.flos.com/en/global/product/anthony-spot-track-dali-version-03.6275.14bda/",
+    "author": "Flos Architectural / Antonio Citterio",
+    "license": "CAD público del fabricante convertido para visualización privada; licencia abierta de redistribución no indicada",
+    "kind": "glb",
+    "localOnly": true
   }
 }
